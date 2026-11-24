@@ -14,8 +14,9 @@ import { ZoomPanel } from "@/components/hero/ZoomPanel";
  * No celular as colunas empilham: título, painel, cérebro.
  */
 export const Hero = () => {
-  const { state, actions, engineRef, pending, sectorsOn, peopleInSector } = useHero();
-  const { view, sec, has } = state;
+  const { state, profile, actions, engineRef, pending, sectorsOn, peopleInSector } = useHero();
+  const { view, sec } = state;
+  const { has } = profile;
   const brainState = useMemo(() => ({ view, sec, has }), [view, sec, has]);
   const inCore = view === "core";
 
@@ -34,8 +35,8 @@ export const Hero = () => {
           )}
           {view === "over" && state.build && (
             <BuilderPanel
-              seg={state.seg}
-              size={state.size}
+              seg={profile.seg}
+              size={profile.size}
               has={has}
               onClose={actions.closeBuild}
               onPickSeg={actions.pickSeg}

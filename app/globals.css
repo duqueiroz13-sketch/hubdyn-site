@@ -92,6 +92,27 @@
 
   --aspect-stage: 5 / 4;
 
+  /* Seções */
+  --text-marquee: clamp(34px, 4.6vw, 64px);
+  --text-section: clamp(38px, 5.6vw, 84px);
+  --text-section--line-height: 0.98;
+  --text-clock: clamp(48px, 6vw, 84px);
+  --text-clock--line-height: 1;
+  --text-lead: 20px;
+  --text-lead--line-height: 1.45;
+  --text-stat: 40px;
+  --text-stat--line-height: 1;
+
+  --tracking-marquee: -0.02em;
+  --tracking-clock: -0.03em;
+
+  --shadow-hard-12: 12px 12px 0 var(--ink);
+  --shadow-purple-4: 4px 4px 0 #6741d9;
+
+  --container-title: 820px;
+  --container-lead: 620px;
+  --container-note: 360px;
+
   --breakpoint-nav: 820px;
 
   --container-page: 1320px;
@@ -180,6 +201,155 @@
   }
   .lede-box {
     min-height: 5.6em;
+  }
+
+  /* Faixa de frases */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 26s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Um dia na sua empresa: relógio */
+  .clock {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .clock::-webkit-slider-runnable-track {
+    height: 6px;
+    background: var(--ink);
+  }
+  .clock::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 28px;
+    height: 28px;
+    margin-top: -11px;
+    background: #00d4c8;
+    border: 3px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .clock::-moz-range-track {
+    height: 6px;
+    background: var(--ink);
+  }
+  .clock::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    background: #00d4c8;
+    border: 3px solid var(--ink);
+    border-radius: 0;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .clock:focus-visible {
+    outline: 4px solid #244ad9;
+    outline-offset: 4px;
+  }
+
+  /* Linha do tempo: grade de 140 px de rótulo + faixa */
+  .lane {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+  }
+  .lane-scroll {
+    min-width: 640px;
+  }
+  .day-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  }
+  .day-clock {
+    min-width: 3.2em;
+  }
+  .day-scrub {
+    flex: 1 1 320px;
+  }
+  .day-time {
+    flex: none;
+    width: 3.2em;
+  }
+  .day-who {
+    flex: none;
+    width: 110px;
+  }
+  .day-text {
+    flex: 1 1 260px;
+  }
+
+  /* Marcas dos eventos */
+  .mk {
+    position: absolute;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border: 2px solid var(--mut);
+    background: var(--bg);
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .mk.auto {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .mk.fdec {
+    border-color: #6741d9;
+  }
+  .mk.wait {
+    background: #6741d9;
+    border-color: var(--ink);
+    animation: wait-pulse 1s ease-in-out infinite;
+  }
+  .mk.ok {
+    background: #106c40;
+    border-color: #106c40;
+    transform: scale(1.15);
+  }
+  .now-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    margin-left: -1px;
+    background: #6741d9;
+  }
+
+  /* Contador "esperando você" */
+  .wait-cell {
+    background: var(--bg);
+    color: var(--ink);
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+  .wait-cell .wait-label {
+    color: var(--mut);
+  }
+  .wait-cell.on {
+    background: #6741d9;
+    color: #ffffff;
+  }
+  .wait-cell.on .wait-label {
+    color: #ffffff;
+  }
+
+  .day-feed {
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .day-feed.need {
+    border-color: #6741d9;
+    box-shadow: 5px 5px 0 #6741d9;
   }
 
   /* Botões de sombra dura */
@@ -333,6 +503,16 @@
     transform: none;
   }
 }
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes wait-pulse {
+  50% {
+    transform: scale(1.6);
+  }
+}
 @keyframes blink {
   50% {
     opacity: 0.25;
@@ -362,6 +542,17 @@
 .pop {
   animation: pop 0.45s var(--ease-pop) both;
 }
+
+/* Entrada ao rolar. Só esconde depois que o JS confirma que está fora da tela. */
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(36px);
+}
+[data-reveal] {
+  transition:
+    opacity 0.7s ease calc(var(--reveal-delay, 0) * 1s),
+    transform 0.8s var(--ease-out) calc(var(--reveal-delay, 0) * 1s);
+}
 .blink {
   animation: blink 1.2s steps(2) infinite;
 }
@@ -372,8 +563,15 @@
   }
   .word > span,
   .pop,
-  .blink {
+  .blink,
+  .marquee-track,
+  .mk.wait {
     animation: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
   .word > span.hl {
     background-size: 100% 100% !important;
