@@ -1,0 +1,9 @@
+:root {
+  --hubdyn-purple: #6741D9;
+  --hubdyn-blue: #244AD9;
+  --hubdyn-cyan: #00D4C8;
+  --hubdyn-ink: #0B1020;
+  --hubdyn-white: #FFFFFF;
+  --hubdyn-font: "Urbanist", system-ui, sans-serif;
+  --hubdyn-mono: "JetBrains Mono", ui-monospace, monospace;
+}

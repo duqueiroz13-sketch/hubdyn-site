@@ -1,0 +1,1719 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Hubdyn — Home B, ousada</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+[data-theme="light"] { --bg: #FFFFFF; --bg2: #F5F7FB; --ink: #0B1020; --mut: #4E5D75; --line2: #E3E7EF; --acc: #6741D9; --acc2: #00756E; --ok: #106C40; --blu: #244AD9; }
+[data-theme="dark"] { --bg: #0B1020; --bg2: #141B2D; --ink: #F4F6FC; --mut: #B8C2D9; --line2: #293449; --acc: #9A85FF; --acc2: #00D4C8; --ok: #69D8A1; --blu: #85A5FF; }
+[data-thx="true"] * { transition: background-color .4s ease, color .4s ease, border-color .4s ease, box-shadow .4s ease !important; }
+.w6 > span.hl { color: #0B1020; }
+.only-sm { display: none; }
+.mnav { display: none; }
+.lg-l { display: block; }
+.lg-d { display: none; }
+[data-theme="dark"] .lg-l { display: none; }
+[data-theme="dark"] .lg-d { display: block; }
+body { margin: 0; font-family: "Urbanist", system-ui, sans-serif; background: #FFFFFF; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: #00D4C8; color: #0B1020; }
+.mono { font-variant-numeric: tabular-nums; }
+.arr { display: inline-block; transition: transform .2s ease; }
+.hard:hover .arr, .ulink:hover .arr { transform: translateX(6px); }
+@keyframes hl {
+  to { background-size: 100% 100%; }
+}
+.w6 > span.hl { background: linear-gradient(#00D4C8, #00D4C8) left center / 0% 100% no-repeat; animation: wordUp .8s cubic-bezier(.2,.8,.2,1) .4s both, hl .7s cubic-bezier(.7,0,.2,1) 1.150s both; }
+.spydot { display: block; position: relative; width: 10px; height: 10px; background: #FFFFFF; opacity: .45; transition: height .35s cubic-bezier(.2,.8,.2,1), opacity .3s ease; }
+.spydot::after { content: ""; position: absolute; inset: -6px -16px; }
+.spydot:hover { opacity: 1; }
+.spydot.on { height: 36px; opacity: 1; }
+.spydot:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 4px; }
+.js-rv .rv .grow { transform: scaleX(0); transition: transform 1.100s cubic-bezier(.2,.8,.2,1) .25s; }
+.js-rv .rv.in .grow { transform: none; }
+.modbtn .go { opacity: 0; transform: translateX(-12px); transition: opacity .25s ease, transform .25s ease; }
+.modbtn[aria-pressed="true"] .go { opacity: 1; transform: none; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: inherit; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.hard { transition: transform .15s ease, box-shadow .15s ease; }
+.hard:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink) !important; }
+.hard:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink) !important; }
+.hard-w:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink) !important; }
+.hard-w:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink) !important; }
+.hard:focus-visible, .hard-w:focus-visible, .modbtn:focus-visible, .sw:focus-visible, .ulink:focus-visible, summary:focus-visible { outline: 4px solid #244AD9; outline-offset: 4px; }
+input:focus-visible { outline: 4px solid #00D4C8; outline-offset: 2px; }
+.ulink { background: linear-gradient(var(--ink), var(--ink)) left bottom / 0 2px no-repeat; transition: background-size .25s ease; padding-bottom: 3px; }
+.ulink:hover { background-size: 100% 2px; }
+.ulink-w { background-image: linear-gradient(var(--ink), var(--ink)); background-position: left 78%; background-size: 0 2px; background-repeat: no-repeat; transition: background-size .25s ease; }
+.ulink-w:hover { background-size: 100% 2px; }
+.ulink-w:focus-visible { outline: 3px solid #00D4C8; outline-offset: 3px; }
+.chip { transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .15s ease; }
+.chip:hover { border-color: #00D4C8 !important; }
+.chip:active { transform: scale(.97); }
+.chip[aria-pressed="true"] { background: var(--ink) !important; color: var(--bg) !important; border-color: var(--ink) !important; }
+.chip .box { transition: background-color .2s ease, border-color .2s ease; }
+.chip[aria-pressed="true"] .box { background: #6741D9; border-color: #6741D9 !important; }
+.chip:focus-visible { outline: 3px solid #00D4C8; outline-offset: 3px; }
+.clock { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; }
+.clock::-webkit-slider-runnable-track { height: 6px; background: var(--ink); }
+.clock::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; background: #00D4C8; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+.clock::-moz-range-track { height: 6px; background: var(--ink); }
+.clock::-moz-range-thumb { width: 22px; height: 22px; background: #00D4C8; border: 3px solid var(--ink); border-radius: 0; box-shadow: 3px 3px 0 var(--ink); }
+.clock:focus-visible { outline: 4px solid #244AD9; outline-offset: 4px; }
+.mk { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; box-sizing: border-box; border: 2px solid var(--mut); background: var(--bg); transition: background-color .3s ease, border-color .3s ease, transform .3s cubic-bezier(.3,1.400,.5,1); }
+.mk.auto { background: var(--ink); border-color: var(--ink); }
+.mk.fdec { border-color: #6741D9; }
+.mk.wait { background: #6741D9; border-color: var(--ink); animation: waitp 1s ease-in-out infinite; }
+.mk.ok { background: #106C40; border-color: #106C40; transform: scale(1.15); }
+@keyframes waitp {
+  50% { transform: scale(1.6); }
+}
+.nowl { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #6741D9; }
+.wc { background: var(--bg); color: var(--ink); transition: background-color .3s ease, color .3s ease; }
+.wc .wl { color: var(--mut); }
+.wc.on { background: #6741D9; color: #FFFFFF; }
+.wc.on .wl { color: #FFFFFF; }
+.dfeed { transition: border-color .25s ease, box-shadow .25s ease; }
+.dfeed.need { border-color: #6741D9 !important; box-shadow: 5px 5px 0 #6741D9; }
+.pchip { transition: background-color .2s ease, color .2s ease, transform .15s ease; }
+.pchip:hover { background: var(--bg2) !important; }
+.pchip:active { transform: scale(.97); }
+.pchip[aria-pressed="true"] { background: var(--ink) !important; color: var(--bg) !important; }
+.pchip:focus-visible { outline: 4px solid #244AD9; outline-offset: 3px; }
+.xbtn { transition: background-color .2s ease, color .2s ease; }
+.xbtn:hover { background: var(--ink) !important; color: var(--bg) !important; }
+.xbtn:focus-visible { outline: 4px solid #244AD9; outline-offset: 3px; }
+@keyframes nodeIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+@keyframes lineIn {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ringP {
+  0% { transform: scale(1); opacity: .9; }
+  100% { transform: scale(1.900); opacity: 0; }
+}
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+.nline { stroke-dasharray: 100; animation: lineIn .9s cubic-bezier(.2,.8,.2,1) both; }
+.norbit { transform-origin: 50px 50px; animation: orbit 60s linear infinite; }
+.nring { animation: ringP 2.400s ease-out infinite; }
+.nring2 { animation-delay: 1.200s; }
+.nnode { position: absolute; transform: translate(-50%, -50%); width: 22%; min-width: 150px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 12px; box-sizing: border-box; animation: nodeIn .55s cubic-bezier(.2,.8,.2,1) both; }
+.nnode .nlabel { background-image: linear-gradient(#00D4C8, #00D4C8); background-position: left 92%; background-size: 0 3px; background-repeat: no-repeat; transition: background-size .25s ease; padding-bottom: 2px; }
+.nnode:hover .nlabel, .nnode.here .nlabel { background-size: 100% 3px; }
+.nnode:focus-visible { outline: 3px solid #00D4C8; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .nstage { aspect-ratio: auto !important; display: flex; flex-direction: column; gap: 6px; }
+  .nlines, .ncore { display: none !important; }
+  .nnode { position: static !important; transform: none !important; width: 100% !important; align-items: flex-start !important; text-align: left !important; border-bottom: 1px solid var(--line2); animation: pop .45s cubic-bezier(.2,.7,.2,1) both !important; }
+}
+@keyframes wordUp {
+  from { transform: translateY(110%); }
+  to { transform: none; }
+}
+.w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; }
+.w > span { display: inline-block; animation: wordUp .8s cubic-bezier(.2,.8,.2,1) both; }
+.w2 > span { animation-delay: .08s; }
+.w3 > span { animation-delay: .16s; }
+.w4 > span { animation-delay: .24s; }
+.w5 > span { animation-delay: .32s; }
+.w6 > span { animation-delay: .40s; }
+@keyframes marq {
+  to { transform: translateX(-50%); }
+}
+.marq { display: flex; width: max-content; animation: marq 26s linear infinite; }
+.marqwrap:hover .marq { animation-play-state: paused; }
+@keyframes pop {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.pop { animation: pop .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes popB {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.popB { animation: popB .45s cubic-bezier(.2,.7,.2,1) both; }
+.sec { transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .15s ease; }
+.sec:hover { border-color: #00D4C8 !important; transform: translateY(-2px); }
+.sec[aria-pressed="true"] { background: #00D4C8 !important; color: #0B1020 !important; border-color: #00D4C8 !important; }
+.sec:focus-visible { outline: 4px solid #9A85FF; outline-offset: 3px; }
+@keyframes blink {
+  50% { opacity: .25; }
+}
+.blink { animation: blink 1.200s steps(2) infinite; }
+.cmp .old { transition: color .4s ease; background: linear-gradient(var(--ink), var(--ink)) left 55% / 0 3px no-repeat; transition: background-size .5s ease, color .4s ease; }
+.cmp[data-on="true"] .old { color: var(--mut) !important; background-size: 100% 3px; }
+.cmp .new { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .5s ease, opacity .5s ease .1s; }
+.cmp .new > span { overflow: hidden; }
+.cmp[data-on="true"] .new { grid-template-rows: 1fr; opacity: 1; }
+.cmp .sx .old { color: var(--mut) !important; background-size: 100% 3px; }
+.cmp .sx .new { grid-template-rows: 1fr; opacity: 1; }
+.cmp .r2 .new, .cmp .r2 .old { transition-delay: .08s; }
+.cmp .r3 .new, .cmp .r3 .old { transition-delay: .16s; }
+.cmp .r4 .new, .cmp .r4 .old { transition-delay: .24s; }
+.sw .knob { transition: transform .3s cubic-bezier(.3,1.400,.5,1); }
+.sw[aria-checked="true"] { background: #00D4C8 !important; }
+.sw[aria-checked="true"] .knob { transform: translateX(64px); }
+.modbtn { transition: color .2s ease, padding-left .3s ease; }
+.modbtn:hover { color: #FFFFFF !important; padding-left: 14px !important; }
+.modbtn[aria-pressed="true"] { color: #FFFFFF !important; padding-left: 14px !important; }
+.cell { transition: background-color .25s ease, color .25s ease; }
+.cell:hover { background-color: var(--ink) !important; color: var(--bg) !important; }
+.cell:hover p { color: var(--bg) !important; }
+.js-rv .rv { opacity: 0; transform: translateY(36px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+.js-rv .rv.in { opacity: 1; transform: none; }
+.js-rv .rv.d1 { transition-delay: .1s; }
+.js-rv .rv.d2 { transition-delay: .2s; }
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .chev { transform: rotate(45deg); }
+.chev { transition: transform .2s ease; }
+@media (max-width: 820px) {
+  .hide-sm { display: none !important; }
+  .only-sm { display: inline !important; }
+  .hdr { padding: 12px 16px !important; gap: 10px !important; }
+  .hdr img { width: 124px !important; }
+  .hdr-r { gap: 10px !important; }
+  .mnav { display: flex !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .w > span, .marq, .pop, .popB, .blink { animation: none !important; }
+  .w6 > span.hl { background-size: 100% 100% !important; }
+  .js-rv .rv .grow { transform: none; transition: none; }
+  .mk.wait, .nline, .norbit, .nring, .nnode { animation: none !important; }
+  .js-rv .rv { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</helmet>
+<div data-theme="{{theme}}" data-thx="{{thx}}" style="color: var(--ink); background: var(--bg); overflow-x: hidden">
+
+<div id="cur" aria-hidden="true" style="position: fixed; left: 0; top: 0; width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #FFFFFF; mix-blend-mode: difference; pointer-events: none; z-index: 60; opacity: 0; transform: translate(-100px, -100px); will-change: transform"></div>
+
+<!-- barra de progresso da rolagem -->
+<div aria-hidden="true" style="position: fixed; top: 0; left: 0; right: 0; height: 6px; z-index: 30; pointer-events: none">
+<div id="prog" style="height: 100%; background: #6741D9; transform-origin: left center; transform: scaleX(0)"></div>
+</div>
+
+<nav class="hide-sm" aria-label="Seções da página" style="position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 25; display: flex; flex-direction: column; gap: 12px; mix-blend-mode: difference">
+<a class="spydot" data-spy="topo" href="#topo" aria-label="Início"></a>
+<a class="spydot" data-spy="dia" href="#dia" aria-label="Um dia na sua empresa"></a>
+<a class="spydot" data-spy="diferenca" href="#diferenca" aria-label="Por que Hubdyn"></a>
+<a class="spydot" data-spy="modulos" href="#modulos" aria-label="Módulos"></a>
+<a class="spydot" data-spy="seguranca" href="#seguranca" aria-label="Segurança"></a>
+<a class="spydot" data-spy="implantacao" href="#implantacao" aria-label="Implantação"></a>
+<a class="spydot" data-spy="demo" href="#demo" aria-label="Agendar demonstração"></a>
+</nav>
+
+<!-- EXPLORAR: navegação pelo cérebro -->
+<sc-if value="{{navOpen}}" hint-placeholder-val="{{false}}">
+<div role="dialog" aria-modal="true" aria-label="Explorar o site" style="position: fixed; inset: 0; z-index: 40; background: var(--bg); color: var(--ink); overflow-y: auto; padding: 24px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<span class="mono" style="font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--acc2)">Explorar a Hubdyn</span>
+<button class="hard-w" type="button" onClick="{{navClose}}" aria-label="Fechar" style="min-height: 48px; padding: 0 18px; border: 2px solid var(--ink); background: transparent; color: var(--ink); font: 700 16px 'Urbanist', system-ui, sans-serif; cursor: pointer; box-shadow: 4px 4px 0 var(--ink); display: inline-flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="square"><path d="M2 2l10 10M12 2L2 12"></path></svg><span>Fechar</span></button>
+</div>
+<div class="nstage" style="position: relative; width: 100%; max-width: 820px; aspect-ratio: 1 / 1; margin: 0 auto; flex: none">
+<svg class="nlines" aria-hidden="true" viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<circle cx="50" cy="50" r="38" fill="none" stroke="#293449" stroke-width=".3" stroke-dasharray="1 1.600"></circle>
+<circle class="norbit" cx="50" cy="50" r="44" fill="none" stroke="#65748F" stroke-width=".25" stroke-dasharray="0.600 3"></circle>
+<path class="nline" d="{{navPath}}" pathLength="100" fill="none" stroke="#00D4C8" stroke-width=".35"></path>
+</svg>
+<div class="ncore" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 22%; aspect-ratio: 1 / 1; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center">
+<span class="nring" style="position: absolute; inset: 0; border: 2px solid #00D4C8; border-radius: 50%"></span>
+<span class="nring nring2" style="position: absolute; inset: 0; border: 2px solid #6741D9; border-radius: 50%"></span>
+<img src="/_blob/55307a50fe1644a30cb229c220d90f10" alt="" style="width: 46%; height: auto; display: block">
+</div>
+<sc-for list="{{navItems}}" as="n" hint-placeholder-count="8">
+<a class="nnode {{n.cls}}" href="{{n.href}}" onClick="{{n.go}}" style="left: {{n.x}}%; top: {{n.y}}%; animation-delay: {{n.delay}}s">
+<span class="mono" style="font-size: 13px; color: var(--acc2)">{{n.num}}</span>
+<span class="nlabel" style="font-size: clamp(18px, 2.300vw, 28px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05">{{n.name}}</span>
+<span style="font-size: 14px; color: var(--mut); line-height: 1.3">{{n.desc}}</span>
+</a>
+</sc-for>
+</div>
+<div class="mnav" style="flex-direction: column; gap: 14px; padding: 16px 12px 28px">
+<a class="hard" href="#demo" onClick="{{navDemo}}" style="min-height: 56px; padding: 0 20px; background: #6741D9; color: #FFFFFF; font-weight: 700; font-size: 18px; box-shadow: 5px 5px 0 var(--ink); display: flex; align-items: center; justify-content: center; box-sizing: border-box">Agendar demonstração</a>
+<a href="#topo" style="min-height: 52px; padding: 0 20px; border: 2px solid var(--ink); color: var(--ink); font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: center; box-sizing: border-box">Entrar</a>
+</div>
+</div>
+</sc-if>
+
+<!-- NAV -->
+<header style="position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 2px solid var(--ink)">
+<div class="hdr" style="max-width: 1320px; margin: 0 auto; padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="#topo" aria-label="Hubdyn, início" style="display: flex; align-items: center"><img class="lg-l" src="/_blob/f7845076cc15725ceaa6eb7cdebd82f8" alt="Hubdyn" style="width: 172px; height: auto"><img class="lg-d" src="/_blob/6f2e9409e1101202e4bae00c9ffd1d94" alt="Hubdyn" style="width: 172px; height: auto"></a>
+<nav class="hide-sm" aria-label="Principal" style="display: flex; gap: 36px; font-size: 17px; font-weight: 600">
+<a class="ulink" href="#modulos">Módulos</a>
+<a class="ulink" href="#diferenca">Por que Hubdyn</a>
+<a class="ulink" href="#seguranca">Segurança</a>
+<a class="ulink" href="#implantacao">Implantação</a>
+</nav>
+<div class="hdr-r" style="display: flex; gap: 20px; align-items: center">
+<button class="xbtn" type="button" role="switch" aria-checked="{{isDark}}" aria-label="Tema escuro" onClick="{{themeToggle}}" style="width: 46px; min-height: 46px; padding: 0; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; justify-content: center">
+<sc-if value="{{isDark}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="square"><rect x="8" y="8" width="8" height="8"></rect><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.200 4.200l2.100 2.100M17.700 17.700l2.100 2.100M4.200 19.800l2.100-2.100M17.700 6.300l2.100-2.100"></path></svg></sc-if>
+<sc-if value="{{isLight}}" hint-placeholder-val="{{true}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="miter"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"></path></svg></sc-if>
+</button>
+<button class="xbtn" type="button" onClick="{{navOpenFn}}" aria-label="Explorar o site" style="min-height: 46px; padding: 0 14px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); font: 700 16px 'Urbanist', system-ui, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 10px"><img src="/_blob/55307a50fe1644a30cb229c220d90f10" alt="" style="width: 20px; height: auto; display: block"><span class="hide-sm">Explorar</span><span class="only-sm">Menu</span></button>
+<a class="ulink hide-sm" href="#topo" style="font-weight: 600; font-size: 17px">Entrar</a>
+<a class="hard hide-sm" href="#demo" style="padding: 13px 20px; background: var(--ink); color: var(--bg); font-weight: 700; font-size: 16px; box-shadow: 5px 5px 0 #00D4C8">Agendar demonstração</a>
+</div>
+</div>
+</header>
+
+<!-- HERO -->
+<section id="topo" style="padding: 44px 28px 72px; box-sizing: border-box">
+<div id="heroIn" style="max-width: 1720px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: flex-start; transform-origin: left top; will-change: transform, opacity">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 28px; padding-top: 12px">
+<div class="mono" style="display: flex; align-items: center; gap: 12px; font-size: 14px; letter-spacing: .04em; text-transform: uppercase">
+<span class="blink" style="width: 12px; height: 12px; background: #6741D9; display: inline-block"></span>
+<span>Plataforma de gestão · além do ERP · para todo tipo de empresa</span>
+</div>
+<h1 style="margin: 0; font-size: clamp(44px, 5.600vw, 96px); line-height: .92; font-weight: 800; letter-spacing: -0.045em">
+<span class="w"><span>Sua</span></span> <span class="w w2"><span>operação</span></span> <span class="w w3"><span>não</span></span> <span class="w w4"><span>espera</span></span> <span class="w w5"><span>o</span></span> <span class="w w6"><span class="hl" style="padding: 0 .12em">relatório.</span></span>
+</h1>
+<sc-if value="{{isIntro}}" hint-placeholder-val="{{true}}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 24px">
+<div role="group" aria-label="Ver a página como" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span class="mono" style="font-size: 13px; text-transform: uppercase; letter-spacing: .04em; margin-right: 6px">Ver como</span>
+<sc-for list="{{personas}}" as="pp" hint-placeholder-count="4">
+<button class="pchip" type="button" aria-pressed="{{pp.on}}" onClick="{{pp.pick}}" style="min-height: 44px; padding: 0 16px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); font: 700 16px 'Urbanist', system-ui, sans-serif; cursor: pointer">{{pp.n}}</button>
+</sc-for>
+</div>
+<p class="{{heroCls}}" aria-live="polite" style="margin: 0; font-size: clamp(18px, 1.500vw, 22px); line-height: 1.4; font-weight: 500; text-wrap: pretty; min-height: 5.6em">{{heroText}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center">
+<a class="hard" href="#demo" style="padding: 18px 26px; background: #6741D9; color: #FFFFFF; font-weight: 700; font-size: 19px; box-shadow: 6px 6px 0 var(--ink)">Agendar demonstração <span class="arr" aria-hidden="true">→</span></a>
+<button class="hard" type="button" onClick="{{openBuild}}" style="min-height: 60px; padding: 0 24px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); font: 700 19px 'Urbanist', system-ui, sans-serif; cursor: pointer; box-shadow: 6px 6px 0 var(--ink)">Monte a sua empresa</button>
+</div>
+<span class="mono" style="font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--mut)">Clique no cérebro ou em um setor para ver o trabalho acontecendo</span>
+</div>
+</sc-if>
+<sc-if value="{{isBuild}}" hint-placeholder-val="{{false}}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span class="mono" style="font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--acc2)">Monte a sua empresa</span><button class="hard-w" type="button" onClick="{{closeBuild}}" style="min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); background: transparent; color: var(--ink); font: 700 15px 'Urbanist', system-ui, sans-serif; cursor: pointer; box-shadow: 3px 3px 0 var(--ink)">Fechar</button></div>
+<h2 style="margin: 0; font-size: clamp(24px, 2.200vw, 34px); line-height: .98; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance">Monte a sua empresa. Veja ela funcionando.</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.45; color: var(--mut); max-width: 520px">Escolha o segmento, o tamanho e os setores. O cérebro se reorganiza com a sua realidade, e a demonstração já chega preparada.</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="mono" style="font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--mut)">1 · Segmento</span>
+<div role="group" aria-label="Segmento" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{segs}}" as="g" hint-placeholder-count="5">
+<button class="chip" type="button" aria-pressed="{{g.on}}" onClick="{{g.pick}}" style="min-height: 44px; padding: 0 16px; border: 2px solid var(--mut); background: transparent; color: var(--ink); font: 600 16px 'Urbanist', system-ui, sans-serif; cursor: pointer">{{g.n}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="mono" style="font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--mut)">2 · Tamanho</span>
+<div role="group" aria-label="Tamanho da empresa" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{sizes}}" as="z" hint-placeholder-count="3">
+<button class="chip" type="button" aria-pressed="{{z.on}}" onClick="{{z.pick}}" style="min-height: 44px; padding: 0 16px; border: 2px solid var(--mut); background: transparent; color: var(--ink); font: 600 16px 'Urbanist', system-ui, sans-serif; cursor: pointer">{{z.n}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="mono" style="font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--mut)">3 · Setores que você usa</span>
+<div role="group" aria-label="Setores que você usa" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{secToggles}}" as="x" hint-placeholder-count="7">
+<button class="chip" type="button" aria-pressed="{{x.on}}" onClick="{{x.toggle}}" style="min-height: 44px; padding: 0 14px; border: 2px solid var(--mut); background: transparent; color: var(--ink); font: 600 16px 'Urbanist', system-ui, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 10px"><span class="box" aria-hidden="true" style="width: 12px; height: 12px; border: 2px solid var(--mut); display: inline-block; box-sizing: border-box"></span><span>{{x.name}}</span></button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding-top: 4px">
+<button class="hard-w" type="button" onClick="{{enterCore}}" style="min-height: 50px; padding: 0 20px; border: 2px solid #00D4C8; background: #00D4C8; color: #0B1020; font: 800 16px 'Urbanist', system-ui, sans-serif; cursor: pointer; box-shadow: 4px 4px 0 var(--ink)">Entrar no núcleo</button>
+<a class="hard-w" href="#dia" style="min-height: 50px; padding: 0 20px; border: 2px solid var(--ink); color: var(--ink); font: 700 16px 'Urbanist', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; box-shadow: 4px 4px 0 var(--ink)">Ver um dia na sua empresa <span class="arr" aria-hidden="true">↓</span></a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 0 18px; align-items: center; font-size: 15px; color: var(--mut)">
+<span>Ou entre direto em:</span>
+<sc-for list="{{secs}}" as="sx" hint-placeholder-count="7">
+<button class="ulink-w" type="button" onClick="{{sx.pick}}" style="min-height: 44px; padding: 0; border: 0; background-color: transparent; color: var(--ink); font: 600 15px 'Urbanist', system-ui, sans-serif; cursor: pointer">{{sx.name}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{isZoom}}" hint-placeholder-val="{{false}}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 20px">
+<button class="hard-w" type="button" onClick="{{back}}" style="align-self: flex-start; min-height: 46px; padding: 0 16px; border: 2px solid var(--ink); background: transparent; color: var(--ink); font: 700 15px 'Urbanist', system-ui, sans-serif; cursor: pointer; box-shadow: 4px 4px 0 var(--ink)">← Visão geral</button>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="mono" style="font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--acc2)">Você está em</span>
+<h3 style="margin: 0; font-size: clamp(40px, 4.600vw, 68px); line-height: .95; font-weight: 800; letter-spacing: -0.035em">{{zoomName}}</h3>
+<p style="margin: 0; font-size: 19px; line-height: 1.4; color: var(--mut)">{{zoomText}}</p>
+<span class="mono" style="font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--mut)">{{zoomPeople}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--ink); border: 2px solid var(--ink)">
+<div style="background: var(--bg); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px"><span class="mono" style="font-size: 34px; font-weight: 500; color: var(--acc2)">{{autoN}}</span><span style="font-size: 14px; color: var(--mut)">feitos pelo sistema</span></div>
+<div style="background: var(--bg); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px"><span class="mono" style="font-size: 34px; font-weight: 500; color: var(--ink)">{{pendN}}</span><span style="font-size: 14px; color: var(--mut)">esperando você</span></div>
+</div>
+<div aria-live="polite" style="display: flex; flex-direction: column; gap: 8px; min-height: 290px">
+<sc-for list="{{feed}}" as="f" hint-placeholder-count="3">
+<div class="{{f.cls}}" style="background: var(--bg); border: 1px solid var(--line2); padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px">
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--acc2)">{{f.who}}</span>
+<span style="font-size: 16px; line-height: 1.35">{{f.txt}}</span>
+</div>
+<sc-if value="{{f.need}}" hint-placeholder-val="{{false}}">
+<button class="hard-w" type="button" onClick="{{f.ok}}" style="min-height: 44px; padding: 0 16px; border: 2px solid var(--ink); background: var(--ink); color: var(--bg); font: 800 15px 'Urbanist', system-ui, sans-serif; cursor: pointer; box-shadow: 3px 3px 0 #6741D9">Aprovar</button>
+</sc-if>
+<sc-if value="{{f.done}}" hint-placeholder-val="{{false}}">
+<span class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ok)">Aprovado por você</span>
+</sc-if>
+<sc-if value="{{f.auto}}" hint-placeholder-val="{{true}}">
+<span class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--mut)">Automático</span>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<span class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--mut)">Simulação com dados fictícios</span>
+</div>
+</sc-if>
+</div>
+<div id="cerebro" style="flex: 1.35 1 520px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; scroll-margin-top: 90px">
+<canvas id="brain" role="img" aria-label="Cérebro em três dimensões que liga setores, pessoas e o aplicativo da empresa a um núcleo de inteligência. Use os botões ao lado para entrar em cada setor." onClick="{{brainClick}}" onMouseMove="{{brainMove}}" onMouseLeave="{{brainLeave}}" style="width: 100%; aspect-ratio: 5 / 4; min-height: 440px; max-height: 780px; display: block; box-sizing: border-box; background: #0B1020; border: 2px solid var(--ink); box-shadow: 12px 12px 0 var(--acc); will-change: transform, opacity"></canvas>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 15px; color: var(--mut); justify-content: center">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid #00D4C8; display: inline-block; box-sizing: border-box"></span>Setores</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: var(--ink); display: inline-block"></span>Pessoas</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 12px; border-radius: 2px; background: #00D4C8; display: inline-block"></span>Com o app no celular</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAIXA EM MOVIMENTO -->
+
+<section class="marqwrap" aria-label="Avisa antes, não depois. Acelera, não substitui. Conecta, não espalha. Você decide, sempre." style="background: var(--bg); color: var(--ink); padding: 26px 0; overflow: hidden; border-bottom: 2px solid var(--ink)">
+<div class="marq" aria-hidden="true" style="font-size: clamp(34px, 4.600vw, 64px); font-weight: 800; letter-spacing: -0.02em; white-space: nowrap">
+<span style="padding-right: 40px">Avisa antes, não depois <span style="color: var(--acc)">/</span> Acelera, não substitui <span style="color: var(--acc)">/</span> Conecta, não espalha <span style="color: var(--acc)">/</span> Você decide, sempre <span style="color: var(--acc)">/</span></span>
+<span style="padding-right: 40px">Avisa antes, não depois <span style="color: var(--acc)">/</span> Acelera, não substitui <span style="color: var(--acc)">/</span> Conecta, não espalha <span style="color: var(--acc)">/</span> Você decide, sempre <span style="color: var(--acc)">/</span></span>
+</div>
+</section>
+
+<!-- UM DIA -->
+<section id="dia" style="background: var(--bg2); color: var(--ink); padding: 120px 28px">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div class="rv" data-rv="1" style="display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 820px">
+<span class="mono" style="font-size: 14px; text-transform: uppercase; letter-spacing: .04em">(02) Um dia na sua empresa</span>
+<h2 style="margin: 0; font-size: clamp(38px, 5.600vw, 84px); line-height: .98; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance">O dia inteiro em um minuto.</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.45; color: var(--mut); max-width: 620px">Aperte o play ou arraste o relógio. A rotina anda sozinha, com a ajuda da IA. Quando algo precisa de você, ela para e espera.</p>
+</div>
+<span class="mono" style="font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--mut); max-width: 360px">{{daySeg}}</span>
+</div>
+<div class="rv d1" data-rv="1" style="border: 2px solid var(--ink); box-shadow: 12px 12px 0 var(--ink); background: var(--bg); min-width: 0">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; padding: 24px 28px; border-bottom: 2px solid var(--ink)">
+<span class="mono" style="font-size: clamp(48px, 6vw, 84px); line-height: 1; font-weight: 500; letter-spacing: -0.03em; min-width: 3.2em">{{dayClock}}</span>
+<button class="hard" type="button" onClick="{{dayToggle}}" style="min-height: 56px; padding: 0 22px; border: 2px solid var(--ink); background: var(--ink); color: var(--bg); font: 800 17px 'Urbanist', system-ui, sans-serif; cursor: pointer; box-shadow: 4px 4px 0 #6741D9; display: inline-flex; align-items: center; gap: 10px">
+<sc-if value="{{dayPlaying}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="1" width="4" height="14" fill="currentColor"></rect><rect x="10" y="1" width="4" height="14" fill="currentColor"></rect></svg></sc-if>
+<sc-if value="{{dayPaused}}" hint-placeholder-val="{{true}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z" fill="currentColor"></path></svg></sc-if>
+<span>{{dayBtn}}</span>
+</button>
+<label style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: .04em">Hora do dia</span>
+<input class="clock" type="range" min="8" max="18" step="0.05" value="{{dayVal}}" onChange="{{dayScrub}}" aria-valuetext="{{dayClock}}">
+</label>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 2px; background: var(--ink); border-bottom: 2px solid var(--ink)">
+<div style="background: var(--bg); padding: 18px 22px; display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 40px; font-weight: 500; line-height: 1">{{cP}}</span><span style="font-size: 15px; color: var(--mut)">pedidos lançados</span></div>
+<div style="background: var(--bg); padding: 18px 22px; display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 40px; font-weight: 500; line-height: 1">{{cN}}</span><span style="font-size: 15px; color: var(--mut)">pedidos aprovados</span></div>
+<div style="background: var(--bg); padding: 18px 22px; display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 40px; font-weight: 500; line-height: 1">{{cE}}</span><span style="font-size: 15px; color: var(--mut)">entregas feitas</span></div>
+<div class="{{waitCls}}" style="padding: 18px 22px; display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 40px; font-weight: 500; line-height: 1">{{cW}}</span><span class="wl" style="font-size: 15px">esperando você</span></div>
+</div>
+<div style="padding: 20px 28px 12px; overflow-x: auto">
+<div aria-hidden="true" style="min-width: 640px">
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr)">
+<span></span>
+<div class="mono" style="position: relative; height: 26px; font-size: 12px; color: var(--mut)">
+<span style="position: absolute; left: 0">08h</span>
+<span style="position: absolute; left: 20%; transform: translateX(-50%)">10h</span>
+<span style="position: absolute; left: 40%; transform: translateX(-50%)">12h</span>
+<span style="position: absolute; left: 60%; transform: translateX(-50%)">14h</span>
+<span style="position: absolute; left: 80%; transform: translateX(-50%)">16h</span>
+<span style="position: absolute; left: 100%; transform: translateX(-100%)">18h</span>
+</div>
+</div>
+<sc-for list="{{lanes}}" as="ln" hint-placeholder-count="7">
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); border-top: 1px solid var(--line2)">
+<span class="mono" style="font-size: 13px; text-transform: uppercase; letter-spacing: .04em; padding: 16px 12px 16px 0; align-self: center">{{ln.name}}</span>
+<div style="position: relative; min-height: 52px">
+<span style="position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line2)"></span>
+<span style="position: absolute; left: 0; top: 50%; height: 3px; margin-top: -1px; background: var(--ink); width: {{ln.now}}%"></span>
+<sc-for list="{{ln.ev}}" as="e" hint-placeholder-count="3">
+<span class="mk {{e.cls}}" style="left: {{e.pos}}%"></span>
+</sc-for>
+<span class="nowl" style="left: {{ln.now}}%"></span>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="padding: 20px 28px 28px; border-top: 2px solid var(--ink); display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
+<span class="mono" style="font-size: 13px; text-transform: uppercase; letter-spacing: .04em">Últimos acontecimentos</span>
+<span class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--mut)">Simulação com dados fictícios</span>
+</div>
+<div aria-live="polite" style="display: flex; flex-direction: column; gap: 8px; min-height: 272px">
+<sc-if value="{{dayEmpty}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; padding: 22px 0; font-size: 18px; color: var(--mut)">Aperte o play para começar o dia.</p>
+</sc-if>
+<sc-for list="{{dayFeed}}" as="d" hint-placeholder-count="4">
+<div class="dfeed {{d.cls}}" style="border: 2px solid var(--line2); padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px">
+<span class="mono" style="font-size: 15px; font-weight: 500; flex: none; width: 3.2em">{{d.time}}</span>
+<span class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--acc2); flex: none; width: 110px">{{d.who}}</span>
+<span style="flex: 1 1 260px; min-width: 0; font-size: 16px; line-height: 1.35">{{d.txt}}</span>
+<sc-if value="{{d.need}}" hint-placeholder-val="{{false}}">
+<button class="hard" type="button" onClick="{{d.ok}}" style="min-height: 44px; padding: 0 18px; border: 2px solid var(--ink); background: #6741D9; color: #FFFFFF; font: 800 15px 'Urbanist', system-ui, sans-serif; cursor: pointer; box-shadow: 3px 3px 0 var(--ink)">Aprovar</button>
+</sc-if>
+<sc-if value="{{d.done}}" hint-placeholder-val="{{false}}">
+<span class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ok)">Aprovado por você</span>
+</sc-if>
+<sc-if value="{{d.auto}}" hint-placeholder-val="{{true}}">
+<span class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--mut)">Automático</span>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DIFERENÇA: ligue a Hubdyn -->
+<section id="diferenca" style="background: var(--bg); padding: 120px 28px">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+<div class="rv" data-rv="1" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 820px">
+<span class="mono" style="font-size: 14px; text-transform: uppercase; letter-spacing: .04em">(03) Por que Hubdyn</span>
+<h2 style="margin: 0; font-size: clamp(38px, 5.600vw, 84px); line-height: .98; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance">Agora ligue a Hubdyn.</h2>
+</div>
+<div style="display: flex; align-items: center; gap: 18px">
+<span class="mono" style="font-size: 15px; text-transform: uppercase">{{swLabel}}</span>
+<button class="sw" type="button" role="switch" aria-checked="{{on}}" aria-label="Ligar a Hubdyn" onClick="{{toggle}}" style="width: 132px; height: 68px; border: 2px solid var(--ink); background: var(--bg); padding: 4px; cursor: pointer; box-shadow: 6px 6px 0 var(--ink); display: flex; align-items: center; transition: background-color .3s ease">
+<span class="knob" style="display: block; width: 56px; height: 56px; background: var(--ink)"></span>
+</button>
+</div>
+</div>
+<div class="cmp rv d1" data-rv="1" data-on="{{on}}" style="display: flex; flex-direction: column; border-top: 2px solid var(--ink)">
+<div class="r1" style="display: flex; flex-wrap: wrap; gap: 12px 40px; padding: 30px 0; border-bottom: 2px solid var(--ink); align-items: baseline">
+<span class="mono" style="font-size: 15px; text-transform: uppercase; flex: 1 1 220px">Informação</span>
+<div style="flex: 2.4 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 8px; font-size: clamp(24px, 2.800vw, 40px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em">
+<span><span class="old" style="color: var(--ink)">Relatório do mês passado</span></span>
+<span class="new"><span>Alerta hoje, antes do problema</span></span>
+</div>
+</div>
+<div class="r2" style="display: flex; flex-wrap: wrap; gap: 12px 40px; padding: 30px 0; border-bottom: 2px solid var(--ink); align-items: baseline">
+<span class="mono" style="font-size: 15px; text-transform: uppercase; flex: 1 1 220px">Trabalho repetitivo</span>
+<div style="flex: 2.4 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 8px; font-size: clamp(24px, 2.800vw, 40px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em">
+<span><span class="old" style="color: var(--ink)">Digitar e conferir na mão</span></span>
+<span class="new"><span>A IA prepara, você confere e aprova</span></span>
+</div>
+</div>
+<div class="r3" style="display: flex; flex-wrap: wrap; gap: 12px 40px; padding: 30px 0; border-bottom: 2px solid var(--ink); align-items: baseline">
+<span class="mono" style="font-size: 15px; text-transform: uppercase; flex: 1 1 220px">Campo e escritório</span>
+<div style="flex: 2.4 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 8px; font-size: clamp(24px, 2.800vw, 40px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em">
+<span><span class="old" style="color: var(--ink)">Planilhas paralelas e mensagens soltas</span></span>
+<span class="new"><span>Venda, estoque, campo e pós-venda no mesmo fluxo</span></span>
+</div>
+</div>
+<div class="r4" style="display: flex; flex-wrap: wrap; gap: 12px 40px; padding: 30px 0; border-bottom: 2px solid var(--ink); align-items: baseline">
+<span class="mono" style="font-size: 15px; text-transform: uppercase; flex: 1 1 220px">Onde funciona</span>
+<div style="flex: 2.4 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 8px; font-size: clamp(24px, 2.800vw, 40px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em">
+<span><span class="old" style="color: var(--ink)">Só no computador da empresa</span></span>
+<span class="new"><span>No navegador e no celular</span></span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MÓDULOS -->
+<section id="modulos" data-cut="120" style="background: #6741D9; color: #FFFFFF; padding: 240px 28px 120px; margin-top: -120px; position: relative">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div class="rv" data-rv="1" style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span class="mono" style="font-size: 14px; text-transform: uppercase; letter-spacing: .04em">(04) A plataforma</span>
+<h2 style="margin: 0; font-size: clamp(38px, 5.600vw, 84px); line-height: .98; font-weight: 800; letter-spacing: -0.035em">Sete pacotes.<br>Um só fluxo.</h2>
+</div>
+<p style="margin: 0; font-size: 20px; line-height: 1.45; max-width: 400px">Contrate só os pacotes que fazem sentido para você. Agenda, mensagens e auditoria vêm em todos.</p>
+</div>
+<div class="rv d1" data-rv="1" style="display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start">
+<div role="group" aria-label="Módulos" style="flex: 1.3 1 460px; min-width: 0; display: flex; flex-direction: column; border-top: 2px solid #FFFFFF">
+<sc-for list="{{mods}}" as="m" hint-placeholder-count="5">
+<button class="modbtn" type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}" onMouseEnter="{{m.pick}}" onFocus="{{m.pick}}" style="width: 100%; min-height: 104px; padding: 14px 0; border: 0; border-bottom: 2px solid #FFFFFF; background: transparent; color: #D9D0FF; cursor: pointer; display: flex; align-items: baseline; gap: 24px; text-align: left; font: 800 clamp(32px, 4.600vw, 68px)/1 'Urbanist', system-ui, sans-serif; letter-spacing: -0.035em">
+<span class="mono" style="font-size: 16px; font-weight: 400; letter-spacing: 0; flex: none">{{m.num}}</span>
+<span style="flex: 1 1 auto; min-width: 0">{{m.name}}</span>
+<span class="go" aria-hidden="true" style="flex: none; color: #00D4C8">→</span>
+</button>
+</sc-for>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; position: sticky; top: 110px; background: #FFFFFF; color: #0B1020; border: 2px solid #0B1020; box-shadow: 12px 12px 0 #0B1020; padding: 36px; min-height: 420px; box-sizing: border-box">
+<div class="{{panelClass}}" aria-live="polite" style="display: flex; flex-direction: column; gap: 20px">
+<span class="mono" style="font-size: 14px; color: #6741D9">{{curNum}} / 07</span>
+<h3 style="margin: 0; font-size: clamp(30px, 3vw, 42px); line-height: 1; font-weight: 800; letter-spacing: -0.03em">{{curName}}</h3>
+<p style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 500; text-wrap: pretty">{{curPromise}}</p>
+<ul style="margin: 0; padding: 20px 0 0; border-top: 2px solid #0B1020; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{curBullets}}" as="b" hint-placeholder-count="3">
+<li style="display: flex; gap: 14px; align-items: baseline; font-size: 17px; line-height: 1.4">
+<span aria-hidden="true" style="flex: none; width: 10px; height: 10px; background: #6741D9; display: inline-block"></span>
+<span>{{b.t}}</span>
+</li>
+</sc-for>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SEGURANÇA -->
+<section id="seguranca" data-cut="120" style="background: var(--bg2); color: var(--ink); padding: 240px 28px 120px; margin-top: -120px; position: relative">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+<div class="rv" data-rv="1" style="display: flex; flex-direction: column; gap: 18px; max-width: 1000px">
+<span class="mono" style="font-size: 14px; text-transform: uppercase; letter-spacing: .04em">(05) Segurança e controle</span>
+<h2 style="margin: 0; font-size: clamp(38px, 5.600vw, 84px); line-height: .98; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance">IA presente, com segurança. A decisão é sempre sua.</h2>
+</div>
+<div class="rv d1" data-rv="1" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); border: 2px solid var(--ink); background: var(--ink); gap: 2px">
+<div class="cell" style="background: var(--bg); padding: 36px 30px; display: flex; flex-direction: column; gap: 16px; min-height: 240px; box-sizing: border-box">
+<span class="mono" style="font-size: 15px">A</span>
+<h3 style="margin: 0; font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">A IA acelera, você aprova</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.45; color: var(--ink)">A Dyn IA propõe a ação em um cartão. Nada muda sem o clique de alguém da sua equipe.</p>
+</div>
+<div class="cell" style="background: var(--bg); padding: 36px 30px; display: flex; flex-direction: column; gap: 16px; min-height: 240px; box-sizing: border-box">
+<span class="mono" style="font-size: 15px">B</span>
+<h3 style="margin: 0; font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Acesso por cargo</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.45; color: var(--ink)">Permissão por tela e por ação. Cada pessoa vê só a sua parte: nas telas, na IA e nas planilhas baixadas.</p>
+</div>
+<div class="cell" style="background: var(--bg); padding: 36px 30px; display: flex; flex-direction: column; gap: 16px; min-height: 240px; box-sizing: border-box">
+<span class="mono" style="font-size: 15px">C</span>
+<h3 style="margin: 0; font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Histórico de tudo</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.45; color: var(--ink)">Trilha de auditoria: quem mudou o quê, quem abriu qual ficha e quem baixou qual arquivo.</p>
+</div>
+<div class="cell" style="background: var(--bg); padding: 36px 30px; display: flex; flex-direction: column; gap: 16px; min-height: 240px; box-sizing: border-box">
+<span class="mono" style="font-size: 15px">D</span>
+<h3 style="margin: 0; font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Dados protegidos</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.45; color: var(--ink)">Cada empresa tem a sua base separada. A sessão expira sem uso, e a IA não é treinada com os seus dados.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- IMPLANTAÇÃO -->
+<section id="implantacao" data-cut="120" style="background: var(--bg); color: var(--ink); padding: 240px 28px 120px; margin-top: -120px; position: relative">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
+<div class="rv" data-rv="1" style="display: flex; flex-direction: column; gap: 18px; max-width: 1000px">
+<span class="mono" style="font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--acc2)">(06) Implantação</span>
+<h2 style="margin: 0; font-size: clamp(38px, 5.600vw, 84px); line-height: .98; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance">Em operação em [PRAZO], sem parar a empresa.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 40px">
+<div class="rv" data-rv="1" style="display: flex; flex-direction: column; gap: 14px">
+<span class="grow" aria-hidden="true" style="display: block; height: 4px; background: #9A85FF; transform-origin: left center; margin-bottom: 18px"></span>
+<span style="font-size: clamp(72px, 9vw, 132px); line-height: .85; font-weight: 800; letter-spacing: -0.05em; color: var(--acc)">1</span>
+<h3 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em">Diagnóstico</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: var(--mut)">Entendemos como sua operação funciona hoje e onde ela mais perde tempo.</p>
+</div>
+<div class="rv d1" data-rv="1" style="display: flex; flex-direction: column; gap: 14px">
+<span class="grow" aria-hidden="true" style="display: block; height: 4px; background: #85A5FF; transform-origin: left center; margin-bottom: 18px"></span>
+<span style="font-size: clamp(72px, 9vw, 132px); line-height: .85; font-weight: 800; letter-spacing: -0.05em; color: var(--blu)">2</span>
+<h3 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em">Configuração</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: var(--mut)">Trazemos os dados do seu ERP e ajustamos os pacotes ao seu jeito de vender e entregar.</p>
+</div>
+<div class="rv d2" data-rv="1" style="display: flex; flex-direction: column; gap: 14px">
+<span class="grow" aria-hidden="true" style="display: block; height: 4px; background: #00D4C8; transform-origin: left center; margin-bottom: 18px"></span>
+<span style="font-size: clamp(72px, 9vw, 132px); line-height: .85; font-weight: 800; letter-spacing: -0.05em; color: var(--acc2)">3</span>
+<h3 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em">Operação acompanhada</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: var(--mut)">Sua equipe começa a usar com o nosso time ao lado, até tudo rodar sozinho.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section style="background: var(--bg2); padding: 120px 28px">
+<div class="rv" data-rv="1" style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px">
+<h2 style="flex: 1 1 300px; margin: 0; font-size: clamp(34px, 4.200vw, 60px); line-height: 1; font-weight: 800; letter-spacing: -0.03em">Perguntas diretas.</h2>
+<div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; border-top: 2px solid var(--ink)">
+<details style="border-bottom: 2px solid var(--ink)">
+<summary style="min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: clamp(20px, 2vw, 26px); font-weight: 700"><span>O sistema depende da IA para funcionar?</span><svg class="chev" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="square"><path d="M12 4v16M4 12h16"></path></svg></summary>
+<p style="margin: 0; padding: 0 0 28px; font-size: 19px; line-height: 1.5; color: var(--mut); max-width: 720px">Não. A Dyn IA é um pacote à parte, e o sistema funciona inteiro sem ela. Com ela, você ganha quem explique, resuma e proponha o próximo passo, sempre com a sua confirmação.</p>
+</details>
+<details style="border-bottom: 2px solid var(--ink)">
+<summary style="min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: clamp(20px, 2vw, 26px); font-weight: 700"><span>Para que tipo de empresa a Hubdyn foi feita?</span><svg class="chev" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="square"><path d="M12 4v16M4 12h16"></path></svg></summary>
+<p style="margin: 0; padding: 0 0 28px; font-size: 19px; line-height: 1.5; color: var(--mut); max-width: 720px">Para empresas de qualquer segmento que vendem, entregam e atendem clientes. Hoje a Hubdyn roda em operação real na indústria, e evolui a cada semana para novos segmentos, como o varejo.</p>
+</details>
+<details style="border-bottom: 2px solid var(--ink)">
+<summary style="min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: clamp(20px, 2vw, 26px); font-weight: 700"><span>A Hubdyn substitui o meu ERP?</span><svg class="chev" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="square"><path d="M12 4v16M4 12h16"></path></svg></summary>
+<p style="margin: 0; padding: 0 0 28px; font-size: 19px; line-height: 1.5; color: var(--mut); max-width: 720px">Não. Ela trabalha junto com o seu ERP: lê o faturamento, a carteira de pedidos, o estoque e o frete que ele já tem, por arquivo, de forma guiada e conferida. A nota fiscal continua sendo emitida no ERP.</p>
+</details>
+<details style="border-bottom: 2px solid var(--ink)">
+<summary style="min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: clamp(20px, 2vw, 26px); font-weight: 700"><span>Funciona no celular?</span><svg class="chev" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="square"><path d="M12 4v16M4 12h16"></path></svg></summary>
+<p style="margin: 0; padding: 0 0 28px; font-size: 19px; line-height: 1.5; color: var(--mut); max-width: 720px">Sim. Todas as telas se adaptam ao celular, e o sistema pode ser instalado na tela inicial como aplicativo. A visita de campo funciona mesmo com sinal fraco.</p>
+</details>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section id="demo" data-cut="120" style="background: #244AD9; color: #FFFFFF; padding: 240px 28px 120px; margin-top: -120px; position: relative">
+<div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 64px; align-items: center">
+<div class="rv" data-rv="1" style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: clamp(44px, 6.400vw, 96px); line-height: .95; font-weight: 800; letter-spacing: -0.04em; text-wrap: balance">Veja rodando com a sua realidade.</h2>
+<p style="margin: 0; font-size: 22px; line-height: 1.4; max-width: 500px">Em 30 minutos mostramos o sistema funcionando em um cenário parecido com o seu, do pedido à entrega.</p>
+</div>
+<div class="rv d1" data-rv="1" style="background: #FFFFFF; color: #0B1020; border: 2px solid #0B1020; box-shadow: 12px 12px 0 #0B1020; padding: 36px">
+<sc-if value="{{formOpen}}" hint-placeholder-val="{{true}}">
+<form onSubmit="{{submit}}" style="display: flex; flex-direction: column; gap: 18px">
+<sc-if value="{{cfgShow}}" hint-placeholder-val="{{false}}">
+<div style="background: #F5F7FB; border: 2px solid #0B1020; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+<span class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #6741D9">Sua empresa, como você montou</span>
+<span style="font-size: 17px; font-weight: 700">{{cfgSummary}}</span>
+<input type="hidden" name="perfil" value="{{cfgSummary}}">
+</div>
+</sc-if>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; font-weight: 700">Nome<input name="nome" type="text" required autocomplete="name" style="height: 54px; padding: 0 14px; border: 2px solid #0B1020; border-radius: 0; background: #FFFFFF; color: #0B1020; font: 500 18px 'Urbanist', system-ui, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; font-weight: 700">Empresa<input name="empresa" type="text" required autocomplete="organization" style="height: 54px; padding: 0 14px; border: 2px solid #0B1020; border-radius: 0; background: #FFFFFF; color: #0B1020; font: 500 18px 'Urbanist', system-ui, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; font-weight: 700">WhatsApp<input name="whatsapp" type="tel" required autocomplete="tel" style="height: 54px; padding: 0 14px; border: 2px solid #0B1020; border-radius: 0; background: #FFFFFF; color: #0B1020; font: 500 18px 'Urbanist', system-ui, sans-serif"></label>
+<button class="hard" type="submit" style="height: 62px; border: 2px solid #0B1020; background: #0B1020; color: #FFFFFF; font: 800 20px 'Urbanist', system-ui, sans-serif; cursor: pointer; box-shadow: 6px 6px 0 #00D4C8; margin-top: 6px">Agendar demonstração <span class="arr" aria-hidden="true">→</span></button>
+<span style="font-size: 15px; color: #4E5D75">Seus dados são usados só para este contato. [LINK DA POLÍTICA DE PRIVACIDADE]</span>
+</form>
+</sc-if>
+<sc-if value="{{formSent}}" hint-placeholder-val="{{false}}">
+<div class="pop" role="status" style="display: flex; flex-direction: column; gap: 16px; padding: 48px 0">
+<span class="mono" style="font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: #106C40">Recebido</span>
+<h3 style="margin: 0; font-size: 36px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">Falamos com você em breve.</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #4E5D75">Nosso time entra em contato pelo WhatsApp para combinar o melhor horário.</p>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<!-- RODAPÉ -->
+<footer style="background: var(--bg); border-top: 2px solid var(--ink); padding: 44px 28px">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+<img class="lg-l" src="/_blob/f7845076cc15725ceaa6eb7cdebd82f8" alt="Hubdyn" style="width: 156px; height: auto"><img class="lg-d" src="/_blob/6f2e9409e1101202e4bae00c9ffd1d94" alt="Hubdyn" style="width: 156px; height: auto">
+<nav aria-label="Rodapé" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 16px; font-weight: 600">
+<a class="ulink" href="#modulos">Módulos</a>
+<a class="ulink" href="#seguranca">Segurança</a>
+<a class="ulink" href="#implantacao">Implantação</a>
+<a class="ulink" href="#demo">Privacidade</a>
+<a class="ulink" href="#demo">Termos</a>
+</nav>
+<span class="mono" style="font-size: 14px">© 2026 Hubdyn Tech</span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { on: false, touched: false, mod: 0, sent: false, sec: 0, secT: false, view: 'over', feed: [], evPtr: 0, autoN: 0, seg: -1, size: -1, has: [true, true, true, true, true, true, true], cfg: false, dayT: 8, dayPlay: false, dayOk: {}, dayWait: -1, dayTouched: false, role: -1, navOpen: false, theme: 'light', thx: false, build: false };
+    this.seen = [];
+  }
+  componentDidMount() {
+    var self = this;
+    this.onScroll = function () {
+      var el = document.getElementById('prog');
+      if (!el) return;
+      var d = document.documentElement;
+      var max = d.scrollHeight - window.innerHeight;
+      el.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.setupReveal();
+    this.setupSpy();
+    this.setupBrain();
+    this.setupDay();
+    this.setupFx();
+    var th = null;
+    try { th = window.localStorage.getItem('hubdyn-tema'); } catch (e) {}
+    if (th !== 'dark' && th !== 'light') th = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    if (th === 'dark') this.setTheme('dark', true);
+    this.evTimer = setInterval(function () { self.tickFeed(); }, 1700);
+  }
+  componentDidUpdate() {
+    for (var i = 0; i < this.seen.length; i++) this.seen[i].classList.add('in');
+    if (this.fxScroll) this.fxScroll();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    if (this.fxScroll) { window.removeEventListener('scroll', this.fxScroll); window.removeEventListener('resize', this.fxScroll); }
+    if (this.fxMove) document.removeEventListener('mousemove', this.fxMove);
+    if (this.fxRaf) cancelAnimationFrame(this.fxRaf);
+    clearTimeout(this.safety); if (this.spyIO) this.spyIO.disconnect(); clearInterval(this.tSec); clearInterval(this.evTimer); clearInterval(this.dayTimer);
+    if (this.dayIO) this.dayIO.disconnect();
+    if (this.raf) cancelAnimationFrame(this.raf);
+    if (this.brainIO) this.brainIO.disconnect();
+    if (this.io) this.io.disconnect();
+  }
+  setupSpy() {
+    if (typeof IntersectionObserver === 'undefined') return;
+    var dots = document.querySelectorAll('[data-spy]');
+    this.spyIO = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        dots.forEach(function (d) { d.classList.toggle('on', d.getAttribute('data-spy') === e.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    var self = this;
+    ['topo', 'dia', 'diferenca', 'modulos', 'seguranca', 'implantacao', 'demo'].forEach(function (id) {
+      var el = document.getElementById(id); if (el) self.spyIO.observe(el);
+    });
+  }
+  setupFx() {
+    var self = this;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.fxOff = !!reduce;
+    if (reduce) return;
+    var cuts = [].slice.call(document.querySelectorAll('[data-cut]'));
+    var rows = [].slice.call(document.querySelectorAll('.cmp > div'));
+    var hero = document.getElementById('heroIn'), cv = document.getElementById('brain');
+    function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    this.fxRun = function () {
+      self.fxQ = false;
+      var vh = window.innerHeight || 800, y = window.scrollY || 0;
+      if (hero) {
+        var p = cl((y - 260) / 700);
+        hero.style.transform = 'translateY(' + (p * 90).toFixed(1) + 'px) scale(' + (1 - p * 0.07).toFixed(4) + ')';
+        hero.style.opacity = (1 - p * 0.6).toFixed(3);
+      }
+      if (cv) {
+        var q = cl((vh - cv.getBoundingClientRect().top) / (vh * 0.85));
+        cv.style.transform = 'scale(' + (0.8 + 0.2 * q).toFixed(4) + ')';
+        cv.style.opacity = (0.35 + 0.65 * q).toFixed(3);
+      }
+      cuts.forEach(function (el, i) {
+        var n = parseFloat(el.getAttribute('data-cut')), p2 = cl((vh - el.getBoundingClientRect().top) / (vh * 0.7)), h = ((1 - p2) * n).toFixed(1);
+        el.style.clipPath = i % 2 ? 'polygon(0 0, 100% ' + h + 'px, 100% 100%, 0 100%)' : 'polygon(0 ' + h + 'px, 100% 0, 100% 100%, 0 100%)';
+      });
+      if (!self.state.touched && rows.length) {
+        var all = true;
+        rows.forEach(function (rw) { var on = rw.getBoundingClientRect().top < vh * 0.68; rw.classList.toggle('sx', on); if (!on) all = false; });
+        if (all !== self.state.on) self.setState({ on: all });
+      } else rows.forEach(function (rw) { rw.classList.remove('sx'); });
+    };
+    this.fxScroll = function () { if (!self.fxQ) { self.fxQ = true; requestAnimationFrame(self.fxRun); } };
+    window.addEventListener('scroll', this.fxScroll, { passive: true });
+    window.addEventListener('resize', this.fxScroll);
+    this.fxRun();
+    var cur = document.getElementById('cur');
+    if (!cur || !window.matchMedia('(pointer: fine)').matches) return;
+    var cx = -100, cy = -100, tx = -100, ty = -100, sc = 1, ts = 1, rot = 0, tr = 0, mag = null;
+    this.fxMove = function (e) {
+      tx = e.clientX; ty = e.clientY; cur.style.opacity = '1';
+      var el = e.target && e.target.closest ? e.target : null;
+      var hit = el ? el.closest('a,button,summary,canvas,input') : null;
+      ts = hit ? 2.3 : 1; tr = hit ? 45 : 0;
+      var m = el ? el.closest('.hard,.hard-w') : null;
+      if (mag && mag !== m) mag.style.transform = '';
+      mag = m;
+      if (m) {
+        var b = m.getBoundingClientRect();
+        m.style.transform = 'translate(' + (((e.clientX - b.left) / b.width - 0.5) * 12 - 3).toFixed(1) + 'px,' + (((e.clientY - b.top) / b.height - 0.5) * 8 - 3).toFixed(1) + 'px)';
+      }
+    };
+    document.addEventListener('mousemove', this.fxMove, { passive: true });
+    (function loop() {
+      self.fxRaf = requestAnimationFrame(loop);
+      cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22; sc += (ts - sc) * 0.18; rot += (tr - rot) * 0.18;
+      cur.style.transform = 'translate(' + (cx - 11).toFixed(1) + 'px,' + (cy - 11).toFixed(1) + 'px) rotate(' + rot.toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
+    })();
+  }
+  setupReveal() {
+    if (typeof IntersectionObserver === 'undefined') return;
+    var self = this;
+    var nodes = document.querySelectorAll('[data-rv]');
+    if (!nodes.length) return;
+    document.documentElement.classList.add('js-rv');
+    this.io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        self.seen.push(e.target);
+        self.io.unobserve(e.target);
+        if (e.target.classList.contains('cmp') && !self.state.touched) {
+          setTimeout(function () { if (!self.state.touched && self.fxOff) self.setState({ on: true }); }, 1400);
+        }
+      });
+    }, { threshold: 0.12 });
+    nodes.forEach(function (n) { self.io.observe(n); });
+    this.safety = setTimeout(function () {
+      nodes.forEach(function (n) { n.classList.add('in'); self.seen.push(n); });
+    }, 6000);
+  }
+  segments() {
+    return [
+      { n: 'Indústria', cli: 'o cliente Aurora', stock: 'Consumo da matéria-prima A acelerou. Reposição sugerida.' },
+      { n: 'Distribuição', cli: 'a revenda Aurora', stock: 'Saída do item mais vendido subiu. Reposição sugerida.' },
+      { n: 'Comércio', cli: 'a loja Aurora', stock: 'Venda do produto mais vendido subiu. Reposição sugerida.' },
+      { n: 'Serviços', cli: 'o cliente Aurora', stock: 'Consumo de insumos de atendimento subiu. Reposição sugerida.' },
+      { n: 'Outro', cli: 'o cliente Aurora', stock: 'Saída do produto mais vendido subiu. Reposição sugerida.' }
+    ];
+  }
+  sizeNames() { return ['Até 20 pessoas', '20 a 100 pessoas', 'Mais de 100 pessoas']; }
+  cfgSummary() {
+    var s = this.state, parts = [];
+    parts.push(s.seg >= 0 ? this.segments()[s.seg].n : 'Segmento não informado');
+    if (s.size >= 0) parts.push(this.sizeNames()[s.size]);
+    var n = s.has.filter(function (h) { return h; }).length;
+    parts.push(n + (n === 1 ? ' setor' : ' setores'));
+    return parts.join(' · ');
+  }
+  toggleSec(i) {
+    var s = this.state, has = s.has.slice();
+    var count = has.filter(function (h) { return h; }).length;
+    if (has[i] && count <= 2) return;
+    has[i] = !has[i];
+    var sec = s.sec, view = s.view;
+    if (!has[sec]) { sec = has.indexOf(true); if (view === 'sec') view = 'over'; }
+    this.setState({ has: has, sec: sec, view: view, cfg: true });
+  }
+  dayEvents() {
+    var g = this.segments()[this.state.seg < 0 ? 4 : this.state.seg];
+    var raw = [
+      [8.2, 0, 'Primeiros pedidos do dia chegam, com o preço da tabela.', 1],
+      [8.5, 3, '{stock}', 1],
+      [8.9, 5, 'Equipe de campo começa as visitas, com a rota do dia.', 1],
+      [9.4, 1, 'Dados do ERP atualizados: o placar do mês já mostra a projeção.', 1],
+      [9.9, 0, 'Desconto acima do teto para {cli}. Aprovar?', 0],
+      [10.4, 2, 'Entregas do dia organizadas em rotas, com km e tempo.', 1],
+      [11.0, 4, 'Devolução aberta pelo cliente no portal entra na fila da triagem.', 1],
+      [11.6, 3, 'Pedido da carteira sem estoque no centro de distribuição. Mover de outro?', 0],
+      [12.3, 6, 'Cliente há mais de 60 dias sem comprar entra na lista de reativar.', 1],
+      [13.1, 5, 'A contagem de uma visita virou pedido sugerido para o vendedor.', 1],
+      [13.8, 4, 'Parecer sugerido pela Dyn IA para um chamado. Você concorda?', 0],
+      [14.4, 2, 'Baixa das entregas da manhã registrada.', 1],
+      [15.0, 1, 'A Dyn IA propõe desdobrar a meta por vendedor. Confirmar?', 0],
+      [15.6, 0, 'Pedidos dentro da política aprovados sozinhos.', 1],
+      [16.2, 6, 'Rota de amanhã montada para reativar clientes.', 1],
+      [16.8, 2, 'Rota de entrega de amanhã montada com os pedidos faturados.', 1],
+      [17.4, 1, 'Meta do mês: quem precisa de ajuda já aparece para o gestor.', 1],
+      [17.9, 1, 'Resumo do dia pronto para a diretoria.', 1]
+    ];
+    return raw.map(function (e, i) {
+      return { i: i, h: e[0], sec: e[1], txt: e[2].replace('{cli}', g.cli).replace('{stock}', g.stock), auto: !!e[3] };
+    });
+  }
+  dayStart() {
+    var self = this;
+    clearInterval(this.dayTimer);
+    this.dayTimer = setInterval(function () { self.dayTick(); }, 50);
+    var t = this.state.dayT >= 18 ? 8 : this.state.dayT;
+    this.setState({ dayPlay: true, dayWait: -1, dayT: t, dayOk: t === 8 ? {} : this.state.dayOk });
+  }
+  dayStop() {
+    clearInterval(this.dayTimer);
+    this.dayTimer = null;
+  }
+  dayTick() {
+    var s = this.state, t = s.dayT, nt = Math.min(18, t + 0.025), D = this.dayEvents(), hit = null;
+    for (var i = 0; i < D.length; i++) {
+      var e = D[i];
+      if (!e.auto && s.has[e.sec] && !s.dayOk[e.i] && e.h > t && e.h <= nt) { hit = e; break; }
+    }
+    if (hit) { this.dayStop(); this.setState({ dayT: hit.h, dayPlay: false, dayWait: hit.i }); return; }
+    if (nt >= 18) { this.dayStop(); this.setState({ dayT: 18, dayPlay: false }); return; }
+    this.setState({ dayT: nt });
+  }
+  setupDay() {
+    var self = this, el = document.getElementById('dia');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!el || reduce || typeof IntersectionObserver === 'undefined') return;
+    this.dayIO = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      self.dayIO.disconnect();
+      if (!self.state.dayTouched && !self.state.dayPlay) self.dayStart();
+    }, { threshold: 0.35 });
+    this.dayIO.observe(el);
+  }
+  sectors() {
+    return [
+      { name: 'Pedidos', p: [-0.9, 0.5, 0.6], links: [3, 1, 2], text: 'O preço vem da tabela, e o pedido aprova sozinho até o teto da política. Acima disso, chega a quem decide com o motivo pronto.' },
+      { name: 'Vendas', p: [0.9, 0.55, 0.5], links: [0, 6], text: 'Quanto vendemos e por quê, por qualquer recorte, em segundos. O mesmo número na tela, no relatório e na IA.' },
+      { name: 'Logística', p: [1, -0.2, -0.6], links: [0, 3, 4], text: 'Os pedidos faturados do dia viram a rota do dia seguinte, com km e tempo pelas ruas e baixa de cada entrega.' },
+      { name: 'Estoque', p: [-1, -0.25, -0.5], links: [0, 2], text: 'Cobertura em dias e a data em que cada produto zera. A carteira de pedidos é cruzada com o estoque, pedido a pedido.' },
+      { name: 'Pós-venda', p: [0, 0.95, -0.5], links: [2, 6], text: 'O cliente abre a devolução pela nota e acompanha por link. Cada área tem a sua fila, com prazo.' },
+      { name: 'Campo', p: [-0.25, -0.7, 0.9], links: [6, 0], text: 'A visita em seis passos no celular, com GPS e foto carimbada, mesmo com sinal fraco.' },
+      { name: 'Clientes', p: [0.35, 0.3, 1.1], links: [0, 4, 5], text: 'Quem está há tempo sem comprar aparece no mapa, com a rota do dia para reativar.' }
+    ];
+  }
+  roles() {
+    return [
+      { n: 'Diretoria', mod: 0, sec: 1, text: 'O placar do mês contra a meta, com a projeção e a explicação de por que o resultado está assim. Os pedidos que só você decide chegam com o motivo pronto, no computador ou no celular.' },
+      { n: 'Financeiro', mod: 4, sec: 1, text: 'A leitura gerencial do resultado e a previsão do que vai entrar, a partir dos pedidos aprovados. Bonificações, acordos e sell-out sob controle, com trilha de quem decidiu.' },
+      { n: 'Comercial', mod: 0, sec: 0, text: 'O pedido já vem com o preço da tabela, e você sabe antes de enviar se ele aprova sozinho. "Meu pedido sai?" responde na hora, pelo estoque.' },
+      { n: 'Operação', mod: 2, sec: 3, text: 'Cobertura do estoque e a data em que cada produto zera. A rota de entrega do dia seguinte pronta, e as devoluções com prazo para cada área.' }
+    ];
+  }
+  pickRole(i) {
+    var r = this.roles()[i], s = this.state;
+    if (s.role === i) { this.setState({ role: -1 }); return; }
+    var sec = s.has[r.sec] ? r.sec : s.sec;
+    if (s.view === 'over') this.aimBrain(sec);
+    this.setState({ role: i, mod: r.mod, sec: s.view === 'over' ? sec : s.sec });
+  }
+  setTheme(t, quiet) {
+    var self = this;
+    try { document.body.style.background = t === 'dark' ? '#0B1020' : '#FFFFFF'; } catch (e) {}
+    if (!quiet) { try { window.localStorage.setItem('hubdyn-tema', t); } catch (e) {} }
+    clearTimeout(this.thT);
+    this.setState({ theme: t, thx: !quiet });
+    if (!quiet) this.thT = setTimeout(function () { self.setState({ thx: false }); }, 500);
+  }
+  setNav(open) {
+    try { document.documentElement.style.overflow = open ? 'hidden' : ''; } catch (e) {}
+    this.setState({ navOpen: open });
+  }
+  aimBrain(i) {
+    var p = this.sectors()[i].p;
+    this.brainTarget = Math.atan2(-p[0], p[2]);
+    this.brainHold = Date.now() + 7000;
+  }
+  people() {
+    return [
+      { n: 'Diretoria', a: 0.3, app: true, s: [1, 6] },
+      { n: 'Vendedor', a: 1.35, app: true, s: [0, 6] },
+      { n: 'Equipe de campo', a: 2.4, app: true, s: [5] },
+      { n: 'Estoque', a: 3.45, app: false, s: [3] },
+      { n: 'Logística', a: 4.5, app: false, s: [2] },
+      { n: 'Qualidade', a: 5.55, app: false, s: [4] }
+    ];
+  }
+  events() {
+    var g = this.segments()[this.state.seg < 0 ? 4 : this.state.seg];
+    var raw = [
+      [['Pedidos', 'Pedido novo, com o preço puxado da tabela.', 1], ['Pedidos', 'Dentro do teto da política: aprovado sozinho.', 1], ['Pedidos', 'Desconto acima do teto para {cli}. Aprovar?', 0], ['Pedidos', 'Proposta confirmada pelo cliente, pelo link.', 1]],
+      [['Vendas', 'Dados do ERP atualizados e conferidos.', 1], ['Dyn IA', 'Resumo da semana pronto, com a explicação da variação.', 1], ['Dyn IA', 'Proposta de desdobrar a meta por vendedor. Confirmar?', 0]],
+      [['Logística', 'Os pedidos faturados ontem viraram a rota de hoje.', 1], ['Logística', 'Ordem das entregas sugerida pela janela de cada cliente.', 1], ['Logística', 'Entrega não realizada voltou para a fila. Reprogramar?', 0], ['Logística', 'Baixa da entrega registrada.', 1]],
+      [['Estoque', '{stock}', 1], ['Estoque', 'Pedido da carteira sem estoque no centro de distribuição. Mover de outro?', 0], ['Estoque', 'Posição de estoque atualizada pelo arquivo do ERP.', 1]],
+      [['Pós-venda', 'Devolução aberta pelo cliente no portal.', 1], ['Dyn IA', 'Parecer sugerido para o chamado. Você concorda?', 0], ['Pós-venda', 'Cliente avisado do andamento por e-mail.', 1]],
+      [['Campo', 'Equipe de campo registrou a chegada na loja, com GPS.', 1], ['Campo', 'A contagem da visita virou um pedido sugerido.', 1], ['Campo', 'Visita curta e fora do raio da loja. Conferir?', 0]],
+      [['Clientes', 'Cliente há mais de 60 dias sem comprar entrou em risco.', 1], ['Dyn IA', 'Reunião com {cli} proposta para quinta. Confirmar?', 0], ['Clientes', 'Rota do dia montada para reativar clientes.', 1]]
+    ];
+    return raw.map(function (sec) { return sec.map(function (e) { return [e[0], e[1].replace('{cli}', g.cli).replace('{stock}', g.stock), e[2]]; }); });
+  }
+  tickFeed() {
+    var s = this.state;
+    if (s.view === 'over' || (this.brain && !this.brain.vis)) return;
+    var pend = s.feed.filter(function (f) { return !f.auto && !f.done; }).length;
+    if (pend >= 2) return;
+    var EV = this.events(), si, ei;
+    if (s.view === 'core') { var en = []; s.has.forEach(function (h, i) { if (h) en.push(i); }); si = en[s.evPtr % en.length]; ei = Math.floor(s.evPtr / en.length) % EV[si].length; }
+    else { si = s.sec; ei = s.evPtr % EV[si].length; }
+    var e = EV[si][ei];
+    var item = { id: s.evPtr, who: e[0], txt: e[1], auto: !!e[2], done: false };
+    this.brainBurst = Date.now();
+    this.setState({ feed: [item].concat(s.feed).slice(0, 3), evPtr: s.evPtr + 1, autoN: s.autoN + (e[2] ? 1 : 0) });
+  }
+  enterSec(i) {
+    this.secTouched = true;
+    this.aimBrain(i);
+    this.brainHold = Date.now() + 1e10;
+    this.setState({ view: 'sec', sec: i, secT: true, feed: [], evPtr: 0 });
+  }
+  setupBrain() {
+
+    var cv = document.getElementById('brain');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d');
+    var self = this;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var SEC = this.sectors().map(function (o) {
+      var l = Math.sqrt(o.p[0] * o.p[0] + o.p[1] * o.p[1] + o.p[2] * o.p[2]);
+      return { name: o.name, links: o.links, p: [o.p[0] / l * 1.62, o.p[1] / l * 1.62, o.p[2] / l * 1.62] };
+    });
+    var seed = 11;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function col(t) {
+      var A = [132, 104, 255], B = [84, 130, 255], C = [0, 212, 200], u, X, Y;
+      if (t < 0.5) { u = t / 0.5; X = A; Y = B; } else { u = (t - 0.5) / 0.5; X = B; Y = C; }
+      return Math.round(X[0] + (Y[0] - X[0]) * u) + ',' + Math.round(X[1] + (Y[1] - X[1]) * u) + ',' + Math.round(X[2] + (Y[2] - X[2]) * u);
+    }
+    var pts = [];
+    function add(x, y, z, kind) {
+      var m = 2.2 + rnd() * 2;
+      pts.push({ p: [x, y, z], o: [x * m + rnd() - 0.5, y * m + rnd() - 0.5, z * m + rnd() - 0.5], c: col(clamp((x * 0.55 + y * 0.5 + z * 0.25 + 1.2) / 2.4)), k: kind, d: rnd() });
+    }
+    var ga = Math.PI * (3 - Math.sqrt(5)), i, j, N = 780;
+    for (i = 0; i < N; i++) {
+      var y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), th = i * ga;
+      var x = Math.cos(th) * r, z = Math.sin(th) * r;
+      if (Math.abs(x) < 0.05) continue;
+      var g = 1 + 0.055 * Math.sin(11 * x + 3 * y) * Math.sin(9 * y + 4 * z) + 0.03 * Math.sin(17 * z + 5 * x);
+      var Y = y * 0.8 * g;
+      if (Y < -0.4) Y = -0.4 + (Y + 0.4) * 0.3;
+      add(x * 0.95 * g * (1 - 0.1 * z) + (x > 0 ? 0.06 : -0.06), Y, z * 1.25 * g, 0);
+    }
+    for (i = 0; i < 110; i++) {
+      var y2 = 1 - 2 * (i + 0.5) / 110, r2 = Math.sqrt(1 - y2 * y2), t2 = i * ga;
+      add(Math.cos(t2) * r2 * 0.5, -0.54 + y2 * 0.2, -0.8 + Math.sin(t2) * r2 * 0.34, 0);
+    }
+    for (i = 0; i < 14; i++) add((rnd() - 0.5) * 0.1, -0.64 - i * 0.035, -0.45 + (rnd() - 0.5) * 0.08, 0);
+    i = 0;
+    while (i < 130) {
+      var a1 = rnd() * 2 - 1, b1 = rnd() * 2 - 1, c1 = rnd() * 2 - 1;
+      if (a1 * a1 + b1 * b1 + c1 * c1 > 1) continue;
+      add(a1 * 0.72, b1 * 0.5, c1 * 0.95, 1); i++;
+    }
+    var edges = [], adj = pts.map(function () { return []; }), seenE = {};
+    for (i = 0; i < pts.length; i++) {
+      var best = [[9, -1], [9, -1], [9, -1]], A0 = pts[i];
+      for (j = 0; j < pts.length; j++) {
+        var B0 = pts[j];
+        if (i === j || A0.k !== B0.k) continue;
+        if (A0.k === 0 && (A0.p[0] > 0) !== (B0.p[0] > 0)) continue;
+        var dx = A0.p[0] - B0.p[0], dy = A0.p[1] - B0.p[1], dz = A0.p[2] - B0.p[2], dd = dx * dx + dy * dy + dz * dz;
+        if (dd < best[2][0]) { best[2] = [dd, j]; best.sort(function (m, n) { return m[0] - n[0]; }); }
+      }
+      var kk = A0.k === 0 ? 3 : 2;
+      for (j = 0; j < kk; j++) {
+        if (best[j][1] < 0 || best[j][0] > 0.16) continue;
+        var e1 = Math.min(i, best[j][1]), e2 = Math.max(i, best[j][1]), key = e1 + '_' + e2;
+        if (!seenE[key]) { seenE[key] = 1; edges.push([e1, e2]); adj[e1].push(e2); adj[e2].push(e1); }
+      }
+    }
+    function bez(A, C, B, t) {
+      var u = 1 - t;
+      return [u * u * A[0] + 2 * u * t * C[0] + t * t * B[0], u * u * A[1] + 2 * u * t * C[1] + t * t * B[1], u * u * A[2] + 2 * u * t * C[2] + t * t * B[2]];
+    }
+    var SEG = 28;
+    var coreArcs = SEC.map(function (o) {
+      var arr = [], C = [o.p[0] * 0.5, o.p[1] * 0.5 + 0.4, o.p[2] * 0.5];
+      for (var q = 0; q <= SEG; q++) arr.push(bez([0, 0, 0], C, o.p, q / SEG));
+      return arr;
+    });
+    function linkArc(a, b) {
+      var A = SEC[a].p, B = SEC[b].p, m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2 + 0.001, (A[2] + B[2]) / 2];
+      var l = Math.sqrt(m[0] * m[0] + m[1] * m[1] + m[2] * m[2]) || 1, arr = [];
+      var C = [m[0] / l * 2.1, m[1] / l * 2.1, m[2] / l * 2.1];
+      for (var q = 0; q <= SEG; q++) arr.push(bez(A, C, B, q / SEG));
+      return arr;
+    }
+    var linkCache = {};
+    function ring(rad, tx, tz) {
+      var arr = [];
+      for (var q = 0; q < 120; q++) {
+        var an = q / 120 * Math.PI * 2, x = Math.cos(an) * rad, z = Math.sin(an) * rad, y = 0;
+        var y1 = y * Math.cos(tx) - z * Math.sin(tx), z1 = y * Math.sin(tx) + z * Math.cos(tx);
+        var x2 = x * Math.cos(tz) - y1 * Math.sin(tz), y2 = x * Math.sin(tz) + y1 * Math.cos(tz);
+        arr.push([x2, y2, z1]);
+      }
+      return arr;
+    }
+    function rp3(rad, tx, tz, an) {
+      var x = Math.cos(an) * rad, z = Math.sin(an) * rad;
+      var y1 = -z * Math.sin(tx), z1 = z * Math.cos(tx);
+      return [x * Math.cos(tz) - y1 * Math.sin(tz), x * Math.sin(tz) + y1 * Math.cos(tz), z1];
+    }
+    var rings = [ring(1.95, 0.35, 0.18), ring(2.35, -0.5, -0.3)];
+    var PEOPLE = this.people();
+    var dust = [];
+    for (i = 0; i < 180; i++) {
+      var du = rnd() * 2 - 1, dth = rnd() * 6.2832, dr = 2.7 + rnd() * 2.2, dq = Math.sqrt(1 - du * du);
+      dust.push({ p: [Math.cos(dth) * dq * dr * 1.5, du * dr * 0.8, Math.sin(dth) * dq * dr], d: rnd() });
+    }
+    var fibers = [];
+    for (i = 0; i < pts.length && fibers.length < 48; i += 7) {
+      var fpt = pts[i].p;
+      if (pts[i].k !== 0 || fpt[0] < 0.3 || fpt[1] < -0.3) continue;
+      var farr = [], fc = [0, fpt[1] * 0.25 + 0.12, fpt[2] * 0.55];
+      for (j = 0; j <= 12; j++) farr.push(bez(fpt, fc, [-fpt[0], fpt[1], fpt[2]], j / 12));
+      fibers.push(farr);
+    }
+    var gph = 1.618, IV0 = [[0, 1, gph], [0, -1, gph], [0, 1, -gph], [0, -1, -gph], [1, gph, 0], [-1, gph, 0], [1, -gph, 0], [-1, -gph, 0], [gph, 0, 1], [-gph, 0, 1], [gph, 0, -1], [-gph, 0, -1]], IE = [];
+    for (i = 0; i < 12; i++) for (j = i + 1; j < 12; j++) {
+      var idx = IV0[i][0] - IV0[j][0], idy = IV0[i][1] - IV0[j][1], idz = IV0[i][2] - IV0[j][2];
+      if (Math.abs(idx * idx + idy * idy + idz * idz - 4) < 0.01) IE.push([i, j]);
+    }
+    var BASEY = -1.22;
+    function flat(rad, n) { var arr = []; for (var q = 0; q < n; q++) { var an = q / n * 6.2832; arr.push([Math.cos(an) * rad, BASEY, Math.sin(an) * rad]); } return arr; }
+    var baseRings = [flat(0.7, 48), flat(1.4, 72), flat(2.1, 96)];
+    var sparks = [];
+    var st = { yaw: 0.5, mx: 0, my: 0, tx: 0, ty: 0, screen: [], start: 0, vis: true, sa: [1, 1, 1, 1, 1, 1, 1], zoom: 1, fx: 0, fy: 0, hover: -1, px: -999, py: -999, core: [0, 0], R: 1 };
+    this.brain = st;
+    if (typeof IntersectionObserver !== 'undefined') {
+      st.vis = false;
+      this.brainIO = new IntersectionObserver(function (en) {
+        st.vis = en[0].isIntersecting;
+        if (st.vis && !st.start) st.start = Date.now();
+      }, { threshold: 0.05 });
+      this.brainIO.observe(cv);
+    } else { st.start = Date.now(); }
+    this.tSec = setInterval(function () {
+      if (self.secTouched || reduce || !st.vis || self.state.view !== 'over') return;
+      var n = self.state.sec;
+      do { n = (n + 1) % SEC.length; } while (!self.state.has[n]);
+      self.aimBrain(n);
+      self.setState({ sec: n });
+    }, 4800);
+    function frame() {
+      self.raf = requestAnimationFrame(frame);
+      if (!st.vis) return;
+      var W = cv.clientWidth, H = cv.clientHeight;
+      if (!W || !H) return;
+      var M = Math.min(W, H);
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'source-over';
+      var now = Date.now(), tt = reduce ? 0 : now;
+      var ent = reduce ? 1 : clamp((now - st.start) / 2000), ease = 1 - Math.pow(1 - ent, 3);
+      st.mx += (st.tx - st.mx) * 0.07; st.my += (st.ty - st.my) * 0.07;
+      if (self.brainTarget != null && now < (self.brainHold || 0)) {
+        var dv = self.brainTarget - st.yaw;
+        st.yaw += Math.atan2(Math.sin(dv), Math.cos(dv)) * 0.05;
+      } else if (!reduce) { st.yaw += 0.003; }
+      var ya = st.yaw + st.mx * 0.55 + (1 - ease) * 1.6, ti = 0.2 + st.my * 0.32;
+      var c = Math.cos(ya), s = Math.sin(ya), ct = Math.cos(ti), sn = Math.sin(ti);
+      var R = M * 0.205, cx = W / 2, cy = H * 0.47;
+      function pr0(p) {
+        var x1 = p[0] * c + p[2] * s, z1 = -p[0] * s + p[2] * c;
+        var y1 = p[1] * ct - z1 * sn, z2 = p[1] * sn + z1 * ct, f = 3.6 / (3.6 - z2);
+        return [cx + x1 * R * f, cy - y1 * R * f, z2, f];
+      }
+      var vw = self.state.view, tz0 = 1, tfx = 0, tfy = 0;
+      if (vw === 'sec') { var fp = pr0(SEC[self.state.sec].p); tz0 = 1.7; tfx = (fp[0] - cx) * 0.7; tfy = (fp[1] - cy) * 0.7; }
+      else if (vw === 'core') { tz0 = 2.1; }
+      if (reduce) { st.zoom = tz0; st.fx = tfx; st.fy = tfy; }
+      else { st.zoom += (tz0 - st.zoom) * 0.05; st.fx += (tfx - st.fx) * 0.05; st.fy += (tfy - st.fy) * 0.05; }
+      var zf = 0.6 + 0.4 * st.zoom;
+      function pr(p) {
+        var a = pr0(p);
+        return [cx + (a[0] - cx - st.fx) * st.zoom, cy + (a[1] - cy - st.fy) * st.zoom, a[2], a[3] * zf];
+      }
+      var q, e, k;
+      var scanOn = !reduce && ease >= 1, tri = (tt * 0.00011) % 1, scanY = -0.62 + 1.45 * (tri < 0.5 ? tri * 2 : 2 - tri * 2);
+      // poeira de dados ao fundo
+      for (q = 0; q < dust.length; q++) {
+        var dp0 = pr(dust[q].p), da = (0.1 + 0.3 * clamp((dp0[2] + 4) / 8)) * ease * (reduce ? 1 : 0.6 + 0.4 * Math.sin(now * 0.001 + dust[q].d * 30));
+        ctx.fillStyle = 'rgba(184,194,217,' + da.toFixed(3) + ')';
+        ctx.fillRect(dp0[0], dp0[1], 1.4, 1.4);
+      }
+      // plataforma
+      var bA = clamp((ent - 0.5) / 0.5);
+      for (k = 0; k < baseRings.length; k++) {
+        var bp0 = baseRings[k].map(pr);
+        ctx.strokeStyle = 'rgba(' + (k === 2 ? '0,212,200' : '154,133,255') + ',' + ((k === 2 ? 0.4 : 0.22) * bA).toFixed(3) + ')'; ctx.lineWidth = 1;
+        if (k === 1) ctx.setLineDash([2, 5]);
+        ctx.beginPath();
+        for (q = 0; q <= bp0.length; q++) { var bq = bp0[q % bp0.length]; if (q === 0) ctx.moveTo(bq[0], bq[1]); else ctx.lineTo(bq[0], bq[1]); }
+        ctx.stroke(); ctx.setLineDash([]);
+        if (k === 2) for (q = 0; q < bp0.length; q += 4) {
+          var bo2 = baseRings[2][q], bt = pr([bo2[0] * (q % 12 === 0 ? 1.07 : 1.035), BASEY, bo2[2] * (q % 12 === 0 ? 1.07 : 1.035)]);
+          ctx.beginPath(); ctx.moveTo(bp0[q][0], bp0[q][1]); ctx.lineTo(bt[0], bt[1]); ctx.stroke();
+        }
+      }
+      var bc = pr([0, BASEY, 0]);
+      for (k = 0; k < 6; k++) {
+        var sw = tt * 0.0007 - k * 0.07, se = pr([Math.cos(sw) * 2.1, BASEY, Math.sin(sw) * 2.1]);
+        ctx.strokeStyle = 'rgba(0,212,200,' + ((0.55 - k * 0.09) * bA).toFixed(3) + ')';
+        ctx.beginPath(); ctx.moveTo(bc[0], bc[1]); ctx.lineTo(se[0], se[1]); ctx.stroke();
+      }
+      var bn = pr([0, -0.75, 0]);
+      ctx.setLineDash([2, 6]); ctx.lineDashOffset = -tt * 0.02;
+      ctx.strokeStyle = 'rgba(154,133,255,' + (0.5 * bA).toFixed(3) + ')';
+      ctx.beginPath(); ctx.moveTo(bc[0], bc[1]); ctx.lineTo(bn[0], bn[1]); ctx.stroke();
+      ctx.setLineDash([]);
+      // anéis orbitais
+      for (k = 0; k < rings.length; k++) {
+        var rp = rings[k].map(pr);
+        ctx.lineWidth = 1;
+        for (q = 0; q < rp.length; q++) {
+          var n1 = rp[(q + 1) % rp.length], d0 = clamp((rp[q][2] + 2.1) / 4.2);
+          if (k === 1 && q % 2) continue;
+          ctx.strokeStyle = 'rgba(184,194,217,' + ((0.06 + 0.26 * d0) * ease).toFixed(3) + ')';
+          ctx.beginPath(); ctx.moveTo(rp[q][0], rp[q][1]); ctx.lineTo(n1[0], n1[1]); ctx.stroke();
+        }
+        if (k === 0) {
+          var spin = Math.floor(tt * 0.004) % 120;
+          for (q = 0; q < 120; q += 5) {
+            var a2 = rings[0][(q + spin) % 120], lenT = q % 15 === 0 ? 1.06 : 1.03;
+            var t1 = pr(a2), t3 = pr([a2[0] * lenT, a2[1] * lenT, a2[2] * lenT]);
+            ctx.strokeStyle = 'rgba(244,246,252,' + ((0.15 + 0.5 * clamp((t1[2] + 2.1) / 4.2)) * ease).toFixed(3) + ')';
+            ctx.beginPath(); ctx.moveTo(t1[0], t1[1]); ctx.lineTo(t3[0], t3[1]); ctx.stroke();
+          }
+        }
+      }
+      // nuvem
+      var P = new Array(pts.length);
+      for (q = 0; q < pts.length; q++) {
+        var o = pts[q];
+        P[q] = ease >= 1 ? pr(o.p) : pr([o.o[0] + (o.p[0] - o.o[0]) * ease, o.o[1] + (o.p[1] - o.o[1]) * ease, o.o[2] + (o.p[2] - o.o[2]) * ease]);
+      }
+      ctx.lineWidth = 0.8;
+      var eA = clamp((ent - 0.45) / 0.55);
+      if (eA > 0) for (e = 0; e < edges.length; e++) {
+        var A = P[edges[e][0]], B = P[edges[e][1]], dp = clamp(((A[2] + B[2]) / 2 + 1.35) / 2.7);
+        ctx.strokeStyle = 'rgba(' + pts[edges[e][0]].c + ',' + ((0.04 + 0.34 * dp * dp) * eA).toFixed(3) + ')';
+        ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+      }
+      if (eA > 0) for (q = 0; q < fibers.length; q++) {
+        var fb = fibers[q].map(pr);
+        ctx.strokeStyle = 'rgba(132,104,255,' + (0.13 * eA).toFixed(3) + ')'; ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        for (k = 0; k < fb.length; k++) { if (k === 0) ctx.moveTo(fb[0][0], fb[0][1]); else ctx.lineTo(fb[k][0], fb[k][1]); }
+        ctx.stroke();
+        if (scanOn && q % 3 === 0) {
+          var fr0 = (tt * 0.0004 + q * 0.13) % 1, fi = Math.min(11, Math.floor(fr0 * 12)), fu = fr0 * 12 - fi;
+          ctx.fillStyle = 'rgba(190,240,255,.85)';
+          ctx.beginPath(); ctx.arc(fb[fi][0] + (fb[fi + 1][0] - fb[fi][0]) * fu, fb[fi][1] + (fb[fi + 1][1] - fb[fi][1]) * fu, 1.5, 0, 6.2832); ctx.fill();
+        }
+      }
+      for (q = 0; q < P.length; q++) {
+        var dep = clamp((P[q][2] + 1.35) / 2.7), o2 = pts[q];
+        var tw = reduce ? 1 : 0.72 + 0.28 * Math.sin(now * 0.0022 + o2.d * 40);
+        var bo = 0;
+        if (scanOn) { var sdv = Math.abs(o2.p[1] - scanY); if (sdv < 0.06) bo = 1 - sdv / 0.06; }
+        var mdx = P[q][0] - st.px, mdy = P[q][1] - st.py, md = mdx * mdx + mdy * mdy;
+        if (md < 8100) bo = Math.max(bo, 1 - Math.sqrt(md) / 90);
+        ctx.fillStyle = 'rgba(' + (bo > 0.5 ? '230,250,255' : o2.c) + ',' + Math.min(1, ((0.16 + 0.84 * dep * dep) * tw + bo * 0.7) * (0.3 + 0.7 * ease)).toFixed(3) + ')';
+        var sz = ((o2.k ? 0.9 : 1.1) + 1.5 * dep) * P[q][3] * (M / 620) * (1 + bo * 0.9);
+        ctx.beginPath(); ctx.arc(P[q][0], P[q][1], sz, 0, 6.2832); ctx.fill();
+      }
+      if (scanOn) {
+        var sr0 = Math.sqrt(Math.max(0, 1 - (scanY / 0.8) * (scanY / 0.8)));
+        ctx.strokeStyle = 'rgba(0,212,200,.38)'; ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (q = 0; q <= 44; q++) { var sa0 = q / 44 * 6.2832, sq = pr([Math.cos(sa0) * 1.02 * sr0, scanY, Math.sin(sa0) * 1.3 * sr0]); if (q === 0) ctx.moveTo(sq[0], sq[1]); else ctx.lineTo(sq[0], sq[1]); }
+        ctx.stroke();
+      }
+      // sinapses
+      ctx.globalCompositeOperation = 'lighter';
+      if (!reduce && ease >= 1) {
+        if (sparks.length < (vw === 'core' ? 70 : 34) && Math.random() < 0.7) {
+          var s0 = Math.floor(Math.random() * 780);
+          if (adj[s0] && adj[s0].length) sparks.push({ a: s0, b: adj[s0][Math.floor(Math.random() * adj[s0].length)], t: 0, h: 5 + Math.floor(Math.random() * 6) });
+        }
+        ctx.lineCap = 'round';
+        for (q = sparks.length - 1; q >= 0; q--) {
+          var sp = sparks[q]; sp.t += 0.085;
+          var SA = P[sp.a], SB = P[sp.b], u = Math.min(1, sp.t);
+          var hx = SA[0] + (SB[0] - SA[0]) * u, hy = SA[1] + (SB[1] - SA[1]) * u, sd = clamp((SA[2] + 1.35) / 2.7);
+          ctx.strokeStyle = 'rgba(190,240,255,' + (0.25 + 0.6 * sd).toFixed(3) + ')';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(SA[0], SA[1]); ctx.lineTo(hx, hy); ctx.stroke();
+          ctx.fillStyle = 'rgba(255,255,255,' + (0.4 + 0.6 * sd).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(hx, hy, 1.7, 0, 6.2832); ctx.fill();
+          if (sp.t >= 1) {
+            var nx = adj[sp.b], cand = nx[Math.floor(Math.random() * nx.length)];
+            sp.h--; if (sp.h <= 0 || nx.length < 2) { sparks.splice(q, 1); continue; }
+            if (cand === sp.a) cand = nx[(nx.indexOf(cand) + 1) % nx.length];
+            sp.a = sp.b; sp.b = cand; sp.t = 0;
+          }
+        }
+      }
+      // núcleo
+      var C0 = pr([0, 0, 0]), br = reduce ? 1 : 1 + 0.12 * Math.sin(now * 0.003);
+      var hg = ctx.createRadialGradient(C0[0], C0[1], 0, C0[0], C0[1], R * st.zoom * 0.62 * br);
+      hg.addColorStop(0, 'rgba(103,65,217,' + (0.55 * ease).toFixed(3) + ')');
+      hg.addColorStop(0.45, 'rgba(36,74,217,' + (0.16 * ease).toFixed(3) + ')');
+      hg.addColorStop(1, 'rgba(11,16,32,0)');
+      ctx.fillStyle = hg;
+      ctx.beginPath(); ctx.arc(C0[0], C0[1], R * st.zoom * 0.62 * br, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = 'rgba(0,212,200,' + ease.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(C0[0], C0[1], 5.5 * br, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(C0[0], C0[1], 2.2, 0, 6.2832); ctx.fill();
+      var ir = tt * 0.0006, icr = Math.cos(ir), isr = Math.sin(ir), isc = 0.34 / 1.902 * (reduce ? 1 : 1 + 0.05 * Math.sin(now * 0.003));
+      var IP = IV0.map(function (v) { return pr([(v[0] * icr - v[2] * isr) * isc, v[1] * isc, (v[0] * isr + v[2] * icr) * isc]); });
+      ctx.strokeStyle = 'rgba(244,246,252,' + ((vw === 'core' ? 0.85 : 0.5) * ease).toFixed(3) + ')'; ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (q = 0; q < IE.length; q++) { ctx.moveTo(IP[IE[q][0]][0], IP[IE[q][0]][1]); ctx.lineTo(IP[IE[q][1]][0], IP[IE[q][1]][1]); }
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(0,212,200,' + ease.toFixed(3) + ')';
+      for (q = 0; q < IP.length; q++) { ctx.beginPath(); ctx.arc(IP[q][0], IP[q][1], 1.8, 0, 6.2832); ctx.fill(); }
+      // arcos núcleo → setor
+      st.core = C0; st.R = R * st.zoom;
+      var aA = clamp((ent - 0.6) / 0.4);
+      var S = SEC.map(function (o3) { return pr(o3.p); });
+      var HAS = self.state.has, nOn = 0;
+      for (q = 0; q < SEC.length; q++) { var tg = HAS[q] ? 1 : 0; st.sa[q] = reduce ? tg : st.sa[q] + (tg - st.sa[q]) * 0.08; if (HAS[q]) nOn++; }
+      var hv = -1, hb = 30 * 30;
+      for (q = 0; q < S.length; q++) { if (st.sa[q] < 0.5) continue; var hd = (S[q][0] - st.px) * (S[q][0] - st.px) + (S[q][1] - st.py) * (S[q][1] - st.py); if (hd < hb) { hb = hd; hv = q; } }
+      st.hover = hv;
+      var overCore = vw === 'over' && (C0[0] - st.px) * (C0[0] - st.px) + (C0[1] - st.py) * (C0[1] - st.py) < st.R * st.R * 1.9;
+      cv.style.cursor = hv >= 0 || overCore ? 'pointer' : 'default';
+      var sel = vw === 'sec' ? self.state.sec : (hv >= 0 ? hv : (vw === 'over' ? self.state.sec : -1));
+      var L = sel >= 0 ? SEC[sel].links.filter(function (x) { return HAS[x]; }) : [];
+      if (vw === 'over' && ease >= 1) {
+        var hr = R * st.zoom * (overCore ? 1.62 : 1.55);
+        ctx.setLineDash([3, 8]); ctx.lineDashOffset = tt * 0.02;
+        ctx.strokeStyle = 'rgba(0,212,200,' + (overCore ? 0.95 : 0.5) + ')'; ctx.lineWidth = overCore ? 2 : 1.2;
+        ctx.beginPath(); ctx.arc(C0[0], C0[1], hr, 0, 6.2832); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      if (self.brainBurst && now - self.brainBurst < 800 && vw !== 'over') {
+        var bp = vw === 'sec' ? S[self.state.sec] : C0, bph = (now - self.brainBurst) / 800;
+        ctx.strokeStyle = 'rgba(255,255,255,' + ((1 - bph) * 0.9).toFixed(3) + ')'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(bp[0], bp[1], 10 + bph * 60, 0, 6.2832); ctx.stroke();
+      }
+
+      function poly(arr, from, to) {
+        ctx.beginPath();
+        for (var w = from; w <= to; w++) { if (w === from) ctx.moveTo(arr[w][0], arr[w][1]); else ctx.lineTo(arr[w][0], arr[w][1]); }
+        ctx.stroke();
+      }
+      function comet(arr, fr, rgb) {
+        var h = Math.floor(fr * SEG);
+        for (var w = Math.max(1, h - 8); w <= h; w++) {
+          ctx.strokeStyle = 'rgba(' + rgb + ',' + ((1 - (h - w) / 9) * 0.9 * aA).toFixed(3) + ')';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(arr[w - 1][0], arr[w - 1][1]); ctx.lineTo(arr[w][0], arr[w][1]); ctx.stroke();
+        }
+        ctx.fillStyle = 'rgba(255,255,255,' + aA.toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(arr[h][0], arr[h][1], 2.6, 0, 6.2832); ctx.fill();
+      }
+      for (q = 0; q < SEC.length; q++) {
+        if (st.sa[q] < 0.02) continue;
+        ctx.globalAlpha = st.sa[q];
+        var arc = coreArcs[q].map(pr), on = q === sel;
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = 'rgba(0,212,200,' + ((on ? 0.95 : (vw === 'core' ? 0.55 : 0.26)) * aA).toFixed(3) + ')';
+        ctx.lineWidth = on ? 1.6 : 1;
+        poly(arc, 0, SEG);
+        ctx.globalCompositeOperation = 'lighter';
+        if (!reduce) {
+          var f1 = (tt * 0.00035 + q * 0.37) % 1;
+          comet(arc, q % 2 ? 1 - f1 : f1, '0,212,200');
+          if (on) comet(arc, (tt * 0.0006 + 0.5) % 1, '154,133,255');
+        }
+      }
+      ctx.globalAlpha = 1;
+      // ligações do setor escolhido
+      for (q = 0; q < L.length; q++) {
+        var key2 = sel + '_' + L[q];
+        if (!linkCache[key2]) linkCache[key2] = linkArc(sel, L[q]);
+        var la = linkCache[key2].map(pr);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.setLineDash([5, 6]); ctx.lineDashOffset = -tt * 0.03;
+        ctx.strokeStyle = 'rgba(244,246,252,' + (0.75 * aA).toFixed(3) + ')'; ctx.lineWidth = 1.3;
+        poly(la, 0, SEG);
+        ctx.setLineDash([]);
+        ctx.globalCompositeOperation = 'lighter';
+        if (!reduce) comet(la, (tt * 0.0005 + q * 0.3) % 1, '0,212,200');
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      // nós e rótulos
+      var fs = Math.max(11, Math.min(14, W / 46));
+      ctx.font = '500 ' + fs + 'px "JetBrains Mono", ui-monospace, monospace';
+      ctx.textBaseline = 'middle';
+      for (q = 0; q < S.length; q++) {
+        if (st.sa[q] < 0.02) continue;
+        ctx.globalAlpha = st.sa[q];
+        var act = q === sel, lk = L.indexOf(q) >= 0, nd = clamp((S[q][2] + 1.7) / 3.4);
+        var na = (act || lk ? 1 : 0.45 + 0.55 * nd) * aA, rr = (act ? 9 : 6.5) * S[q][3];
+        if (act && !reduce) for (k = 0; k < 2; k++) {
+          var ph = ((now * 0.0008) + k * 0.5) % 1;
+          ctx.strokeStyle = 'rgba(0,212,200,' + ((1 - ph) * 0.7).toFixed(3) + ')'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(S[q][0], S[q][1], rr + ph * 26, 0, 6.2832); ctx.stroke();
+        }
+        var ft = pr([SEC[q].p[0], BASEY, SEC[q].p[2]]);
+        ctx.setLineDash([2, 5]);
+        ctx.strokeStyle = 'rgba(184,194,217,' + (0.4 * na).toFixed(3) + ')'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(S[q][0], S[q][1] + rr); ctx.lineTo(ft[0], ft[1]); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(0,212,200,' + (0.8 * na).toFixed(3) + ')';
+        ctx.beginPath(); ctx.moveTo(ft[0], ft[1] - 4); ctx.lineTo(ft[0] + 4, ft[1]); ctx.lineTo(ft[0], ft[1] + 4); ctx.lineTo(ft[0] - 4, ft[1]); ctx.fill();
+        for (k = 0; k < 3; k++) {
+          var sa1 = tt * 0.0012 * (q % 2 ? 1 : -1) + k * 2.094 + q, sp1 = pr([SEC[q].p[0] + Math.cos(sa1) * 0.19, SEC[q].p[1] + Math.sin(sa1) * 0.07, SEC[q].p[2] + Math.sin(sa1) * 0.19]);
+          ctx.fillStyle = 'rgba(244,246,252,' + (0.85 * na).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(sp1[0], sp1[1], 1.7, 0, 6.2832); ctx.fill();
+        }
+        if (act) {
+          var ga0 = tt * 0.002;
+          ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(S[q][0], S[q][1], rr + 7, ga0, ga0 + 1.7); ctx.stroke();
+          ctx.beginPath(); ctx.arc(S[q][0], S[q][1], rr + 7, ga0 + 3.14, ga0 + 4.84); ctx.stroke();
+        }
+        ctx.fillStyle = '#0B1020';
+        ctx.beginPath(); ctx.arc(S[q][0], S[q][1], rr, 0, 6.2832); ctx.fill();
+        ctx.strokeStyle = 'rgba(' + (act ? '255,255,255' : '0,212,200') + ',' + na.toFixed(3) + ')'; ctx.lineWidth = act ? 2.2 : 1.5;
+        ctx.beginPath(); ctx.arc(S[q][0], S[q][1], rr, 0, 6.2832); ctx.stroke();
+        ctx.fillStyle = 'rgba(' + (act ? '255,255,255' : '0,212,200') + ',' + na.toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(S[q][0], S[q][1], rr * 0.42, 0, 6.2832); ctx.fill();
+        var dir = S[q][0] >= cx ? 1 : -1, x1 = S[q][0] + dir * (rr + 5), x2 = x1 + dir * 20, txt = SEC[q].name.toUpperCase();
+        ctx.strokeStyle = 'rgba(244,246,252,' + (na * 0.6).toFixed(3) + ')'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(x1, S[q][1]); ctx.lineTo(x2, S[q][1]); ctx.stroke();
+        ctx.textAlign = dir > 0 ? 'left' : 'right';
+        if (act) {
+          var tw2 = ctx.measureText(txt).width, bx = dir > 0 ? x2 + 4 : x2 - 4 - tw2 - 16;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(bx, S[q][1] - fs * 0.5 - 6, tw2 + 16, fs + 12);
+          ctx.fillStyle = '#0B1020';
+          ctx.fillText(txt, x2 + dir * 12, S[q][1] + 1);
+        } else {
+          ctx.fillStyle = 'rgba(255,255,255,' + na.toFixed(3) + ')';
+          ctx.fillText(txt, x2 + dir * 8, S[q][1] + 1);
+        }
+      }
+      ctx.globalAlpha = 1;
+      // pessoas e app
+      var PP = PEOPLE.map(function (pe) { return pr(rp3(2.35, -0.5, -0.3, pe.a + (reduce ? 0 : now * 0.00006))); });
+      ctx.font = '400 ' + Math.max(10, fs - 2) + 'px "JetBrains Mono", ui-monospace, monospace';
+      for (q = 0; q < PEOPLE.length; q++) {
+        var pAl = 0;
+        for (k = 0; k < PEOPLE[q].s.length; k++) pAl = Math.max(pAl, st.sa[PEOPLE[q].s[k]]);
+        if (pAl < 0.02) continue;
+        ctx.globalAlpha = pAl;
+        var pe = PEOPLE[q], X = PP[q][0], Yp = PP[q][1], hot = vw === 'core' || (sel >= 0 && pe.s.indexOf(sel) >= 0);
+        var pa = (hot ? 1 : 0.35 + 0.35 * clamp((PP[q][2] + 2.4) / 4.8)) * aA;
+        for (k = 0; k < pe.s.length; k++) {
+          if (st.sa[pe.s[k]] < 0.5) continue;
+          var T = S[pe.s[k]], lit = vw === 'core' || pe.s[k] === sel;
+          var mx2 = (X + T[0]) / 2, my2 = (Yp + T[1]) / 2, vx = mx2 - C0[0], vy = my2 - C0[1], vl = Math.sqrt(vx * vx + vy * vy) || 1;
+          var qx = mx2 + vx / vl * 34, qy = my2 + vy / vl * 34;
+          ctx.strokeStyle = 'rgba(244,246,252,' + ((lit ? 0.7 : 0.12) * aA).toFixed(3) + ')'; ctx.lineWidth = lit ? 1.3 : 1;
+          ctx.beginPath(); ctx.moveTo(X, Yp); ctx.quadraticCurveTo(qx, qy, T[0], T[1]); ctx.stroke();
+          if (lit && !reduce) {
+            ctx.globalCompositeOperation = 'lighter';
+            for (var w2 = 0; w2 < 7; w2++) {
+              var u2 = ((tt * 0.00045 + q * 0.21 + k * 0.4) % 1) - w2 * 0.018;
+              if (u2 < 0) continue;
+              if ((q + k) % 2) u2 = 1 - u2;
+              var iu = 1 - u2, bx2 = iu * iu * X + 2 * iu * u2 * qx + u2 * u2 * T[0], by2 = iu * iu * Yp + 2 * iu * u2 * qy + u2 * u2 * T[1];
+              ctx.fillStyle = 'rgba(190,240,255,' + ((1 - w2 / 7) * 0.9 * aA).toFixed(3) + ')';
+              ctx.beginPath(); ctx.arc(bx2, by2, 2.3 - w2 * 0.22, 0, 6.2832); ctx.fill();
+            }
+            ctx.globalCompositeOperation = 'source-over';
+          }
+        }
+        var pr2 = 11 * zf;
+        ctx.fillStyle = '#0B1020';
+        ctx.beginPath(); ctx.arc(X, Yp, pr2, 0, 6.2832); ctx.fill();
+        ctx.strokeStyle = 'rgba(244,246,252,' + pa.toFixed(3) + ')'; ctx.lineWidth = hot ? 1.8 : 1.1;
+        ctx.beginPath(); ctx.arc(X, Yp, pr2, 0, 6.2832); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,' + pa.toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(X, Yp - pr2 * 0.3, pr2 * 0.3, 0, 6.2832); ctx.fill();
+        ctx.save(); ctx.beginPath(); ctx.arc(X, Yp, pr2 - 1.5, 0, 6.2832); ctx.clip();
+        ctx.beginPath(); ctx.arc(X, Yp + pr2 * 0.85, pr2 * 0.6, 0, 6.2832); ctx.fill();
+        ctx.restore();
+        if (pe.app) {
+          ctx.fillStyle = 'rgba(0,212,200,' + Math.min(1, pa + 0.25).toFixed(3) + ')';
+          ctx.fillRect(X + pr2 * 0.75, Yp - pr2 * 1.35, pr2 * 0.6, pr2 * 0.95);
+          ctx.fillStyle = '#0B1020';
+          ctx.fillRect(X + pr2 * 0.87, Yp - pr2 * 1.22, pr2 * 0.36, pr2 * 0.55);
+        }
+        var pd = X >= cx ? 1 : -1;
+        ctx.textAlign = pd > 0 ? 'left' : 'right';
+        ctx.fillStyle = 'rgba(255,255,255,' + (hot ? 1 : pa * 0.9).toFixed(3) + ')';
+        ctx.fillText(pe.n.toUpperCase(), X + pd * (pr2 + 16), Yp + 1);
+      }
+      ctx.globalAlpha = 1;
+      st.screen = S;
+
+      // moldura e leituras
+      var m = 10, bl = 22;
+      ctx.strokeStyle = 'rgba(184,194,217,' + (0.7 * ease).toFixed(3) + ')'; ctx.lineWidth = 1.5;
+      [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach(function (b) {
+        ctx.beginPath(); ctx.moveTo(b[0] + b[2] * bl, b[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(b[0], b[1] + b[3] * bl); ctx.stroke();
+      });
+      if (W > 560) {
+        ctx.strokeStyle = 'rgba(184,194,217,' + (0.45 * ease).toFixed(3) + ')'; ctx.lineWidth = 1;
+        var ry0 = H * 0.2, ry1 = H * 0.8, ti2 = 0;
+        ctx.beginPath();
+        for (var yy2 = ry0; yy2 <= ry1; yy2 += 10, ti2++) {
+          var tl = ti2 % 5 === 0 ? 12 : 6;
+          ctx.moveTo(m + 4, yy2); ctx.lineTo(m + 4 + tl, yy2); ctx.moveTo(W - m - 4, yy2); ctx.lineTo(W - m - 4 - tl, yy2);
+        }
+        var cw = Math.min(300, W * 0.3), cx0 = cx - cw / 2, off = ((st.yaw * 40) % 14 + 14) % 14;
+        for (var xx2 = off; xx2 <= cw; xx2 += 14) { ctx.moveTo(cx0 + xx2, m + 6); ctx.lineTo(cx0 + xx2, m + 13); }
+        ctx.stroke();
+        var yawN = ((st.yaw % 6.2832) + 6.2832) % 6.2832 / 6.2832, my1 = ry0 + (ry1 - ry0) * yawN, my2 = ry0 + (ry1 - ry0) * (1 - (scanY + 0.62) / 1.45);
+        ctx.fillStyle = 'rgba(0,212,200,' + ease.toFixed(3) + ')';
+        ctx.beginPath(); ctx.moveTo(m + 20, my1); ctx.lineTo(m + 29, my1 - 5); ctx.lineTo(m + 29, my1 + 5); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(W - m - 20, my2); ctx.lineTo(W - m - 29, my2 - 5); ctx.lineTo(W - m - 29, my2 + 5); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(cx, m + 16); ctx.lineTo(cx - 5, m + 24); ctx.lineTo(cx + 5, m + 24); ctx.fill();
+      }
+      ctx.font = '400 ' + Math.max(10, fs - 2) + 'px "JetBrains Mono", ui-monospace, monospace';
+      ctx.fillStyle = 'rgba(184,194,217,' + ease.toFixed(3) + ')';
+      ctx.textAlign = 'left'; ctx.fillText('HUBDYN / NÚCLEO', m + 12, m + 14);
+      ctx.textAlign = 'right'; ctx.fillText(nOn + ' SETORES · PESSOAS · APP · 1 FLUXO', W - m - 12, H - m - 14);
+      if (vw === 'over' && ease >= 1) {
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(0,212,200,' + (reduce ? 1 : 0.6 + 0.4 * Math.sin(now * 0.004)).toFixed(3) + ')';
+        ctx.fillText('CLIQUE PARA ENTRAR', cx, H - m - 14);
+      }
+    }
+    frame();
+  }
+  renderVals() {
+    var s = this.state;
+    var self = this;
+    var DAY = this.dayEvents();
+    var ROLES = this.roles();
+    var NAV = [['topo', 'Início', 'O começo de tudo'], ['dia', 'Um dia', 'A rotina em um minuto'], ['diferenca', 'Por que Hubdyn', 'O antes e o depois'], ['modulos', 'Módulos', 'Os sete pacotes'], ['seguranca', 'Segurança', 'IA com controle'], ['implantacao', 'Implantação', 'Três passos'], ['demo', 'Demonstração', 'Fale com a gente']];
+    var MODS = [
+      { name: 'Comercial', promise: 'Quanto vendemos, por quê, e quem precisa de ajuda para bater a meta.', bullets: ['Análise de vendas por qualquer recorte, em segundos', 'Pedidos com preço da tabela e aprovação por alçada', 'Carteira cruzada com o estoque: "Meu pedido sai?"'] },
+      { name: 'Trade Field', promise: 'A equipe de campo e a loja dentro do mesmo sistema do escritório.', bullets: ['Visita em seis passos no celular, com GPS e foto carimbada', 'Funciona com sinal fraco e envia quando o sinal volta', 'O combinado com a rede conferido loja a loja'] },
+      { name: 'Estoque e Logística', promise: 'Onde está o estoque, quando zera e como a entrega sai.', bullets: ['Cobertura em dias e a data em que cada produto zera', 'Rota de entrega do dia seguinte, com km e tempo pelas ruas', 'Frete por transportadora, comparado com o normal dela'] },
+      { name: 'Pós-venda e Qualidade', promise: 'Devolução com porta para o cliente, prazo para cada área e lote rastreado.', bullets: ['Portal do cliente pela nota e CNPJ, com acompanhamento por link', 'Fila de cada área, com prazo', 'Ficha do lote com quem recebeu, para recall'] },
+      { name: 'Financeiro', promise: 'A leitura gerencial do resultado e do que vai entrar.', bullets: ['DRE gerencial até a receita líquida', 'Previsão de recebimentos pelos pedidos aprovados', 'Dependência dos maiores clientes, mês a mês'] },
+      { name: 'Fiscal', promise: 'O imposto que some no preço, visível por estado e por produto.', bullets: ['Carga tributária por dentro e por fora', 'Radar de inconsistências', 'Dados fiscais de clientes e produtos em ordem'] },
+      { name: 'Dyn IA', promise: 'Uma IA que conhece os seus números, mostra de onde tirou e só age com o seu clique.', bullets: ['Perguntas em português, com gráficos e tabelas', 'Respeita o que cada pessoa pode ver', 'Relatórios agendados por e-mail ou Telegram'] }
+    ];
+    return {
+      on: s.on,
+      swLabel: s.on ? 'Hubdyn ligada' : 'Hubdyn desligada',
+      toggle: function () { self.setState({ on: !self.state.on, touched: true }); },
+      mods: MODS.map(function (m, i) {
+        return { name: m.name, num: '0' + (i + 1), on: i === s.mod, pick: function () { if (self.state.mod !== i) self.setState({ mod: i }); } };
+      }),
+      curNum: '0' + (s.mod + 1),
+      curName: MODS[s.mod].name,
+      curPromise: MODS[s.mod].promise,
+      curBullets: MODS[s.mod].bullets.map(function (t) { return { t: t }; }),
+      panelClass: s.mod % 2 === 0 ? 'pop' : 'popB',
+      secs: this.sectors().map(function (o, i) {
+        return { name: o.name, pick: function () { self.enterSec(i); } };
+      }).filter(function (x, i) { return s.has[i]; }),
+      isOver: s.view === 'over',
+      isIntro: s.view === 'over' && !s.build,
+      isBuild: s.view === 'over' && s.build,
+      openBuild: function () { self.setState({ build: true }); },
+      closeBuild: function () { self.setState({ build: false }); },
+      isZoom: s.view !== 'over',
+      zoomName: s.view === 'core' ? 'Núcleo' : this.sectors()[s.sec].name,
+      zoomText: s.view === 'core' ? 'Aqui chega tudo, de todos os setores. A rotina anda mais rápido com a ajuda da IA. As decisões continuam com você.' : this.sectors()[s.sec].text,
+      zoomPeople: s.view === 'core' ? s.has.filter(function (h) { return h; }).length + ' setores · pessoas · app' : 'Pessoas ligadas: ' + (this.people().filter(function (pe) { return pe.s.indexOf(s.sec) >= 0; }).map(function (pe) { return pe.n + (pe.app ? ' (app)' : ''); }).join(' · ') || 'toda a equipe'),
+      autoN: String(s.autoN),
+      pendN: String(s.feed.filter(function (f) { return !f.auto && !f.done; }).length),
+      feed: s.feed.map(function (f, ix) {
+        return { who: f.who, txt: f.txt, auto: f.auto, need: !f.auto && !f.done, done: !f.auto && f.done, cls: ix === 0 ? (f.id % 2 ? 'pop' : 'popB') : '', ok: function () {
+          self.brainBurst = Date.now();
+          self.setState({ feed: self.state.feed.map(function (g) { return g.id === f.id ? Object.assign({}, g, { done: true }) : g; }) });
+        } };
+      }),
+      enterCore: function () { self.secTouched = true; self.brainTarget = null; self.setState({ view: 'core', secT: true, feed: [], evPtr: 0 }); },
+      back: function () { self.brainTarget = null; self.setState({ view: 'over' }); },
+      brainMove: function (e) {
+        if (!self.brain) return;
+        var r = e.currentTarget.getBoundingClientRect(), k = e.currentTarget.clientWidth / r.width;
+        self.brain.tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        self.brain.ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        self.brain.px = (e.clientX - r.left) * k; self.brain.py = (e.clientY - r.top) * k;
+      },
+      brainLeave: function () { if (self.brain) { self.brain.tx = 0; self.brain.ty = 0; self.brain.px = -999; self.brain.py = -999; } },
+      brainClick: function (e) {
+        var b = self.brain;
+        if (!b || !b.screen.length) return;
+        var r = e.currentTarget.getBoundingClientRect(), k = e.currentTarget.clientWidth / r.width;
+        var x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k, best = -1, bd = 40 * 40;
+        b.screen.forEach(function (p, i) {
+          if (!self.state.has[i]) return;
+          var d = (p[0] - x) * (p[0] - x) + (p[1] - y) * (p[1] - y);
+          if (d < bd) { bd = d; best = i; }
+        });
+        if (best >= 0) { self.enterSec(best); return; }
+        if (self.state.view === 'over' && (b.core[0] - x) * (b.core[0] - x) + (b.core[1] - y) * (b.core[1] - y) < b.R * b.R * 2.1) {
+          self.secTouched = true; self.brainTarget = null; self.setState({ view: 'core', secT: true, feed: [], evPtr: 0 });
+        }
+      },
+      segs: this.segments().map(function (g, i) {
+        return { n: g.n, on: i === s.seg, pick: function () { self.setState({ seg: i, cfg: true }); } };
+      }),
+      sizes: this.sizeNames().map(function (n, i) {
+        return { n: n, on: i === s.size, pick: function () { self.setState({ size: i, cfg: true }); } };
+      }),
+      secToggles: this.sectors().map(function (o, i) {
+        return { name: o.name, on: !!s.has[i], toggle: function () { self.toggleSec(i); } };
+      }),
+      cfgShow: s.cfg,
+      cfgSummary: this.cfgSummary(),
+      daySeg: s.cfg ? 'Simulando: ' + this.cfgSummary() : 'Simulando uma empresa de exemplo. Monte a sua no topo da página.',
+      dayClock: (function () { var h = Math.floor(s.dayT + 1e-6), m = Math.floor((s.dayT - h) * 60 + 1e-6); return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m; })(),
+      dayVal: String(s.dayT),
+      dayPlaying: s.dayPlay,
+      dayPaused: !s.dayPlay,
+      dayBtn: s.dayPlay ? 'Pausar' : (s.dayT >= 18 ? 'Recomeçar o dia' : (s.dayT > 8 ? 'Continuar' : 'Começar o dia')),
+      dayToggle: function () {
+        self.setState({ dayTouched: true });
+        if (self.state.dayPlay) { self.dayStop(); self.setState({ dayPlay: false }); }
+        else self.dayStart();
+      },
+      dayScrub: function (e) {
+        var v = parseFloat(e.target.value);
+        self.dayStop();
+        self.setState({ dayT: v, dayPlay: false, dayWait: -1, dayTouched: true });
+      },
+      cP: String(Math.round([38, 214, 860][s.size < 0 ? 1 : s.size] * (s.dayT - 8) / 10)),
+      cN: String(Math.round([31, 188, 790][s.size < 0 ? 1 : s.size] * Math.max(0, s.dayT - 9) / 9)),
+      cE: String(Math.round([22, 140, 610][s.size < 0 ? 1 : s.size] * Math.max(0, s.dayT - 10) / 8)),
+      cW: String(DAY.filter(function (e) { return !e.auto && s.has[e.sec] && e.h <= s.dayT && !s.dayOk[e.i]; }).length),
+      waitCls: DAY.some(function (e) { return !e.auto && s.has[e.sec] && e.h <= s.dayT && !s.dayOk[e.i]; }) ? 'wc on' : 'wc',
+      lanes: this.sectors().map(function (o, i) {
+        return {
+          name: o.name,
+          on: !!s.has[i],
+          now: ((s.dayT - 8) * 10).toFixed(2),
+          ev: DAY.filter(function (e) { return e.sec === i; }).map(function (e) {
+            var past = e.h <= s.dayT + 1e-6;
+            var cls = e.auto ? (past ? 'auto' : 'fut') : (!past ? 'fdec' : (s.dayOk[e.i] ? 'ok' : 'wait'));
+            return { pos: ((e.h - 8) * 10).toFixed(2), cls: cls };
+          })
+        };
+      }).filter(function (l) { return l.on; }),
+      dayFeed: DAY.filter(function (e) { return s.has[e.sec] && e.h <= s.dayT + 1e-6; }).slice(-4).reverse().map(function (e) {
+        var h = Math.floor(e.h), m = Math.round((e.h - h) * 60);
+        var need = !e.auto && !s.dayOk[e.i];
+        return {
+          time: (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m,
+          who: self.sectors()[e.sec].name,
+          txt: e.txt,
+          auto: e.auto,
+          need: need,
+          done: !e.auto && !!s.dayOk[e.i],
+          cls: need ? 'need' : '',
+          ok: function () {
+            var ok = Object.assign({}, self.state.dayOk); ok[e.i] = true;
+            var resume = self.state.dayWait === e.i;
+            self.setState({ dayOk: ok, dayWait: resume ? -1 : self.state.dayWait });
+            if (resume) self.dayStart();
+          }
+        };
+      }),
+      dayEmpty: s.dayT <= 8.15,
+      personas: ROLES.map(function (r, i) { return { n: r.n, on: i === s.role, pick: function () { self.pickRole(i); } }; }),
+      heroText: s.role < 0 ? 'O seu ERP registra. A Hubdyn mostra o que fazer. Venda, pedidos, estoque, equipe de campo e pós-venda em um lugar só, com os dados que o seu ERP já tem. A Dyn IA explica, resume e propõe o próximo passo, sempre com a sua confirmação.' : ROLES[s.role].text,
+      heroCls: s.role < 0 ? '' : (s.role % 2 ? 'pop' : 'popB'),
+      theme: s.theme,
+      thx: s.thx,
+      isDark: s.theme === 'dark',
+      isLight: s.theme !== 'dark',
+      themeToggle: function () { self.setTheme(self.state.theme === 'dark' ? 'light' : 'dark'); },
+      navOpen: s.navOpen,
+      navOpenFn: function () { self.setNav(true); },
+      navClose: function () { self.setNav(false); },
+      navDemo: function (e) { e.preventDefault(); self.setNav(false); var el = document.getElementById('demo'); if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); },
+      navPath: NAV.map(function (n, i) { var a = (-90 + i * 360 / NAV.length) * Math.PI / 180; return 'M50 50 L' + (50 + 30 * Math.cos(a)).toFixed(2) + ' ' + (50 + 30 * Math.sin(a)).toFixed(2); }).join(' '),
+      navItems: NAV.map(function (n, i) {
+        var a = (-90 + i * 360 / NAV.length) * Math.PI / 180;
+        return {
+          num: '0' + i, name: n[1], desc: n[2], href: '#' + n[0],
+          x: (50 + 38 * Math.cos(a)).toFixed(2), y: (50 + 38 * Math.sin(a)).toFixed(2),
+          delay: (0.08 + i * 0.05).toFixed(2), cls: '',
+          go: function (e) {
+            e.preventDefault();
+            self.setNav(false);
+            var el = document.getElementById(n[0]);
+            if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
+          }
+        };
+      }),
+      formOpen: !s.sent,
+      formSent: s.sent,
+      submit: function (e) { e.preventDefault(); self.setState({ sent: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

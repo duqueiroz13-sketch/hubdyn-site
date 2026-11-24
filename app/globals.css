@@ -1,0 +1,381 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Temas. Valores do CLAUDE.md ("Tema claro e escuro").
+   O atributo data-theme é posto no <html> antes da pintura (layout.tsx).
+------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  --bg: #ffffff;
+  --bg2: #f5f7fb;
+  --ink: #0b1020;
+  --mut: #4e5d75;
+  --line2: #e3e7ef;
+  --acc: #6741d9;
+  --acc2: #00756e;
+  --ok: #106c40;
+  --blu: #244ad9;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1020;
+  --bg2: #141b2d;
+  --ink: #f4f6fc;
+  --mut: #b8c2d9;
+  --line2: #293449;
+  --acc: #9a85ff;
+  --acc2: #00d4c8;
+  --ok: #69d8a1;
+  --blu: #85a5ff;
+  color-scheme: dark;
+}
+
+/* Curvas e durações compartilhadas (espelhadas em lib/motion.ts). */
+:root {
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-pop: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-wipe: cubic-bezier(0.7, 0, 0.2, 1);
+  --dur-theme: 0.4s;
+}
+
+@theme inline {
+  /* Marca (fixas) */
+  --color-hd-ink: #0b1020;
+  --color-hd-purple: #6741d9;
+  --color-hd-blue: #244ad9;
+  --color-hd-cyan: #00d4c8;
+  --color-hd-white: #ffffff;
+  --color-hd-lilac: #9a85ff;
+
+  /* Tema (mudam com data-theme) */
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-line2: var(--line2);
+  --color-acc: var(--acc);
+  --color-acc2: var(--acc2);
+  --color-ok: var(--ok);
+  --color-blu: var(--blu);
+
+  --font-sans: var(--font-urbanist), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --text-hero: clamp(44px, 5.6vw, 96px);
+  --text-hero--line-height: 0.92;
+  --text-zoom: clamp(40px, 4.6vw, 68px);
+  --text-zoom--line-height: 0.95;
+  --text-panel: clamp(24px, 2.2vw, 34px);
+  --text-panel--line-height: 0.98;
+  --text-lede: clamp(18px, 1.5vw, 22px);
+  --text-lede--line-height: 1.4;
+
+  --tracking-hero: -0.045em;
+  --tracking-title: -0.035em;
+  --tracking-label: 0.04em;
+
+  --shadow-hard-3: 3px 3px 0 var(--ink);
+  --shadow-hard-4: 4px 4px 0 var(--ink);
+  --shadow-hard-6: 6px 6px 0 var(--ink);
+  --shadow-stage: 12px 12px 0 var(--acc);
+  --shadow-cyan-5: 5px 5px 0 #00d4c8;
+  --shadow-purple-3: 3px 3px 0 #6741d9;
+
+  --text-nav: 17px;
+  --text-cta: 19px;
+  --text-meta: 15px;
+  --text-btn: 15px;
+  --text-body: 19px;
+  --text-body--line-height: 1.45;
+  --text-count: 34px;
+
+  --aspect-stage: 5 / 4;
+
+  --breakpoint-nav: 820px;
+
+  --container-page: 1320px;
+  --container-hero: 1720px;
+  --container-copy: 520px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #00d4c8;
+    color: #0b1020;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* Troca de tema: anima cor de fundo, texto e bordas por 0,4 s. */
+[data-thx="true"] * {
+  transition:
+    background-color var(--dur-theme) ease,
+    color var(--dur-theme) ease,
+    border-color var(--dur-theme) ease,
+    box-shadow var(--dur-theme) ease !important;
+}
+
+/* Logo: assinatura "claro" no tema claro, "escuro" no tema escuro. */
+.logo-dark {
+  display: none;
+}
+[data-theme="dark"] .logo-light {
+  display: none;
+}
+[data-theme="dark"] .logo-dark {
+  display: block;
+}
+
+/* Ícone do botão de tema */
+.theme-sun {
+  display: none;
+}
+[data-theme="dark"] .theme-sun {
+  display: block;
+}
+[data-theme="dark"] .theme-moon {
+  display: none;
+}
+
+@layer components {
+  .label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Colunas da primeira tela (quebram sozinhas para uma coluna) */
+  .hero-copy {
+    flex: 1 1 460px;
+  }
+  .hero-stage {
+    flex: 1.35 1 520px;
+  }
+  .feed-copy {
+    flex: 1 1 220px;
+  }
+  .lede-box {
+    min-height: 5.6em;
+  }
+
+  /* Botões de sombra dura */
+  .hard {
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .hard:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 var(--ink) !important;
+  }
+  .hard:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--ink) !important;
+  }
+  .hard:focus-visible {
+    outline: 4px solid #244ad9;
+    outline-offset: 4px;
+  }
+  .hard .arr {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+  .hard:hover .arr {
+    transform: translateX(6px);
+  }
+
+  /* Botões quadrados do cabeçalho */
+  .xbtn {
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .xbtn:hover {
+    background: var(--ink) !important;
+    color: var(--bg) !important;
+  }
+  .xbtn:focus-visible {
+    outline: 4px solid #244ad9;
+    outline-offset: 3px;
+  }
+
+  /* Sublinhado que cresce */
+  .ulink {
+    background: linear-gradient(var(--ink), var(--ink)) left bottom / 0 2px no-repeat;
+    transition: background-size 0.25s ease;
+    padding-bottom: 3px;
+  }
+  .ulink:hover {
+    background-size: 100% 2px;
+  }
+  .ulink:focus-visible {
+    outline: 4px solid #244ad9;
+    outline-offset: 4px;
+  }
+  .ulink-w {
+    background-image: linear-gradient(var(--ink), var(--ink));
+    background-position: left 78%;
+    background-size: 0 2px;
+    background-repeat: no-repeat;
+    transition: background-size 0.25s ease;
+  }
+  .ulink-w:hover {
+    background-size: 100% 2px;
+  }
+  .ulink-w:focus-visible {
+    outline: 3px solid #00d4c8;
+    outline-offset: 3px;
+  }
+
+  /* "Ver como" */
+  .pchip {
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.15s ease;
+  }
+  .pchip:hover {
+    background: var(--bg2);
+  }
+  .pchip:active {
+    transform: scale(0.97);
+  }
+  .pchip[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .pchip:focus-visible {
+    outline: 4px solid #244ad9;
+    outline-offset: 3px;
+  }
+
+  /* Seletores do montador */
+  .chip {
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.15s ease;
+  }
+  .chip:hover {
+    border-color: #00d4c8;
+  }
+  .chip:active {
+    transform: scale(0.97);
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .chip .box {
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .chip[aria-pressed="true"] .box {
+    background: #6741d9;
+    border-color: #6741d9;
+  }
+  .chip:focus-visible {
+    outline: 3px solid #00d4c8;
+    outline-offset: 3px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Entradas
+------------------------------------------------------------------- */
+@keyframes word-up {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes wipe {
+  to {
+    background-size: 100% 100%;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+}
+.word > span {
+  display: inline-block;
+  animation: word-up 0.8s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 0.08s);
+}
+.word > span.hl {
+  color: #0b1020;
+  padding: 0 0.12em;
+  background: linear-gradient(#00d4c8, #00d4c8) left center / 0% 100% no-repeat;
+  animation:
+    word-up 0.8s var(--ease-out) calc(var(--i, 0) * 0.08s) both,
+    wipe 0.7s var(--ease-wipe) 1.15s both;
+}
+
+.pop {
+  animation: pop 0.45s var(--ease-pop) both;
+}
+.blink {
+  animation: blink 1.2s steps(2) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .word > span,
+  .pop,
+  .blink {
+    animation: none !important;
+  }
+  .word > span.hl {
+    background-size: 100% 100% !important;
+  }
+}
