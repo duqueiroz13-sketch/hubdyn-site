@@ -1,9 +1,9 @@
 import { SITE_LINKS } from "@/lib/site-links";
 
 const LINKS = [
-  { href: "#modulos", label: "Pacotes" },
-  { href: "#confianca", label: "Controle" },
-  { href: "#perguntas", label: "Perguntas" },
+  { href: "/#modulos", label: "Pacotes" },
+  { href: "/seguranca", label: "Segurança" },
+  { href: "/#perguntas", label: "Perguntas" },
   { href: SITE_LINKS.privacy, label: "Privacidade" },
   { href: SITE_LINKS.terms, label: "Termos" },
 ];

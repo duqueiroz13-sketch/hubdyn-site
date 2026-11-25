@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { CloudSlot } from "@/components/cloud/CloudSlot";
+import { setCloudState } from "@/components/cloud/state";
 import { profileSummary } from "@/components/company/CompanyProfile";
 import { clockText, DAY_END, DAY_SCRUB_STEP, DAY_START, dayCounters } from "@/components/day/data";
 import { DayFeed } from "@/components/day/DayFeed";
@@ -52,6 +53,9 @@ export const DaySection = () => {
   const { t, playing, approved, settledUntil } = state;
   const counters = dayCounters(t, profile.size);
   const clock = clockText(t);
+
+  // Os ponteiros do relógio de pontos acompanham a hora da simulação.
+  useEffect(() => setCloudState({ hour: t }), [t]);
 
   return (
     <section id="dia" ref={sectionRef} className="bg-bg px-7 py-30 text-ink max-nav:px-4 max-nav:py-20">

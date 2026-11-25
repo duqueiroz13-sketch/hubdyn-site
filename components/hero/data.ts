@@ -6,6 +6,9 @@
 
 export type Vec3 = [number, number, number];
 
+/** Pacote (índice de MODULES) que cuida de cada setor, na ordem de SECTORS. */
+export const SECTOR_MODULE = [0, 0, 2, 2, 3, 1, 0];
+
 export type Sector = { name: string; p: Vec3; links: number[]; text: string };
 
 export const SECTORS: Sector[] = [

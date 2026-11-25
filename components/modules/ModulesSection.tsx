@@ -1,9 +1,12 @@
 "use client";
 
+import { useEffect } from "react";
 import { CloudSlot } from "@/components/cloud/CloudSlot";
+import { setCloudState } from "@/components/cloud/state";
 import { CompanyBuilder } from "@/components/company/CompanyBuilder";
 import { MODULES, moduleNumber } from "@/components/modules/data";
 import { useOpenModule } from "@/components/modules/OpenModule";
+import { packageHref } from "@/components/pages/data";
 import { Reveal } from "@/components/motion/Reveal";
 
 /**
@@ -14,6 +17,9 @@ import { Reveal } from "@/components/motion/Reveal";
 export const ModulesSection = () => {
   const { mod, setMod } = useOpenModule();
   const current = MODULES[mod];
+
+  // O bloco do pacote aberto acende na nuvem.
+  useEffect(() => setCloudState({ block: mod }), [mod]);
   const pick = (i: number) => {
     if (i !== mod) setMod(i);
   };
@@ -68,7 +74,12 @@ export const ModulesSection = () => {
                   </li>
                 ))}
               </ul>
-              <span className="label text-xs text-hd-muted">Valores de exemplo, fictícios</span>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="label text-xs text-hd-muted">Valores de exemplo, fictícios</span>
+                <a className="text-base font-bold underline" href={packageHref(mod)}>
+                  Ver o pacote completo <span aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
           </div>
         </Reveal>

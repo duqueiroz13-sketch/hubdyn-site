@@ -98,13 +98,25 @@ Componentes globais: barra de progresso da rolagem, cabeçalho fixo, indicador l
 
 Fora da home, por decisão do roteiro: faixa de frases, "Agora ligue a Hubdyn", seção de telas em 3D, camada "Explorar" no computador, cursor próprio, botões magnéticos, cortes diagonais, grão, abertura em camada e som.
 
+## Páginas internas
+
+- `/pacotes/[slug]`: uma página por pacote (`comercial`, `trade-field`, `estoque-e-logistica`, `pos-venda-e-qualidade`, `financeiro`, `fiscal`, `dyn-ia`).
+- `/seguranca`: segurança e controle.
+
+O conteúdo fica em `components/pages/data.ts` e sai só do que está marcado **(no ar)** no documento do sistema, com os termos gerais. Todas usam a mesma moldura (`components/pages/InnerPage.tsx`), sem a nuvem, e terminam na chamada para a demonstração.
+
+## Medição
+
+`lib/track.ts` registra seis eventos pela convenção `dataLayer` (cliques em "Agendar demonstração", uso do montador, início do dia, decisão aprovada, formulário iniciado e enviado). Nenhum leva dado pessoal, e nada é registrado sem o "Aceitar" do banner de consentimento. A ferramenta de medição continua por confirmar.
+
 ## Interações (especificação)
 
 Cada uma é um componente isolado, com a lógica num hook ou módulo separado da renderização.
 
 1. **Nuvem de pontos.** Um canvas fixo sobre a página, sem receber cliques. Cada capítulo reserva um espaço (`data-cloud-slot`); a nuvem ocupa o espaço do capítulo atual e, quando o próximo chega a 85% da tela, viaja até o espaço dele mudando de forma. Segue o mouse com suavidade. Só lê a posição da rolagem. WebGL (three.js, importação dinâmica) com reserva em canvas 2D para aparelhos fracos ou sem WebGL. O símbolo do capítulo 6 é amostrado do SVG oficial, nunca redesenhado.
 2. **Título do topo:** palavras sobem uma a uma; "relatório." ganha uma faixa ciano que desliza por trás.
-3. **Setores em volta do cérebro:** sete botões discretos; no hover, foco ou clique, o setor mostra a sua frase. Somem no celular.
+3. **O cérebro é um sistema vivo:** cada região do cérebro é um setor. O setor escolhido acende na nuvem e vira para a frente. Arcos ligam os setores entre si e ao núcleo da Dyn IA, no centro, e sinais correm por eles (`components/cloud/synapses.ts`). Um cartão mostra o que acontece naquele setor agora, um acontecimento por vez (`components/hero/events.ts`): **Automático** (um sinal vai a um setor vizinho), **Alerta** (o sinal sobe ao núcleo e o setor pulsa) ou **Dyn IA sugere** (o sinal desce do núcleo). Alertas e sugestões têm "Aprovar"; nada é aprovado sozinho. Enquanto ninguém mexe, um passeio automático percorre os sete setores (com botão para pausar; nunca com movimento reduzido). No celular os setores viram uma fileira de botões abaixo do cérebro.
+   A nuvem também responde nos outros capítulos: os ponteiros do relógio marcam a hora do dia simulado, e o bloco do pacote aberto acende. A página escreve em `components/cloud/state.ts` e a nuvem lê a cada quadro.
 4. **Três perguntas:** "Meu pedido sai?" (lista de pedidos; tocar mostra se sai e por quê), "Por que veio a você" (cartão de aprovação com "Desfazer" por alguns segundos) e Dyn IA (quatro perguntas prontas; resposta com gráfico, "De onde tirei" e uma ação com "Confirmar").
 5. **Um dia na sua empresa:** relógio de 08:00 a 18:00 (play ou arrastar), uma faixa por setor, contadores proporcionais ao tamanho, lista dos últimos acontecimentos. Pausa e espera "Aprovar" nas decisões. Começa sozinho na primeira vez que aparece. Abre na hora local do visitante quando ela cai no expediente; as decisões anteriores aparecem como "Já decidido". "Ver como" (Diretoria, Financeiro, Comercial, Operação) filtra as faixas e os acontecimentos e abre o pacote do papel no capítulo 4.
 6. **Os sete pacotes:** lista de nomes grandes à esquerda; cartão fixo à direita troca no hover, foco ou clique e mostra os três tópicos com um valor de exemplo cada.
@@ -133,7 +145,7 @@ Poucos movimentos, grandes. O principal é a nuvem; o resto apoia.
 
 ## Requisitos não negociáveis
 
-- **Acessibilidade:** `<button>` e `<a href>` reais, `aria-pressed` nos seletores, rótulos em campos, foco visível, alvos de 44 px. A nuvem é decorativa (`aria-hidden`): nenhuma informação existe só nela.
+- **Acessibilidade:** `<button>` e `<a href>` reais, `aria-pressed` nos seletores, rótulos em campos, foco visível, alvos de 44 px. O canvas da nuvem é `aria-hidden`: tudo o que ela mostra (setor, hora, pacote) também existe em texto e botões ao lado.
 - **Movimento reduzido:** com `prefers-reduced-motion`, nada se move sozinho (sem rotação, sem autoplay do dia, sem faixa correndo). O conteúdo continua todo acessível.
 - **Desempenho:** Core Web Vitals no verde. Canvas com `devicePixelRatio` limitado a 2 e pausado quando a aba fica oculta. Fontes com `display: swap`.
 - **Celular:** tudo funciona em 360 px de largura. Grades viram uma coluna, a linha do tempo rola na horizontal dentro da própria caixa.

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { NAV_SECTIONS, scrollToSection } from "@/components/nav/sections";
@@ -15,8 +16,10 @@ export const MobileMenu = () => {
   const { open, openDialog, close, dialogRef, triggerRef } = useDialog();
 
   const go = (id: string) => (e: MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
     close();
+    // Nas páginas internas o capítulo não existe: o link segue para a home.
+    if (!document.getElementById(id)) return;
+    e.preventDefault();
     scrollToSection(id);
   };
 
@@ -55,7 +58,7 @@ export const MobileMenu = () => {
 
             <nav aria-label="Capítulos" className="flex flex-col border-t-2 border-ink">
               {NAV_SECTIONS.map((s, i) => (
-                <a key={s.id} href={`#${s.id}`} onClick={go(s.id)} className="menu-link flex min-h-18 items-baseline gap-4 border-b-2 border-ink py-4">
+                <a key={s.id} href={`/#${s.id}`} onClick={go(s.id)} className="menu-link flex min-h-18 items-baseline gap-4 border-b-2 border-ink py-4">
                   <span className="font-mono text-sm text-acc2">{String(i + 1).padStart(2, "0")}</span>
                   <span className="flex flex-col gap-1">
                     <span className="text-item font-extrabold tracking-marquee">{s.name}</span>
@@ -66,9 +69,9 @@ export const MobileMenu = () => {
             </nav>
 
             <div className="flex flex-col gap-3.5 pt-4 pb-7">
-              <a href="#demo" onClick={go("demo")} className="hard flex min-h-14 items-center justify-center bg-hd-purple px-5 text-lg font-bold text-hd-white shadow-hard-5">
+              <Link href="/#demo" onClick={go("demo")} className="hard flex min-h-14 items-center justify-center bg-hd-purple px-5 text-lg font-bold text-hd-white shadow-hard-5">
                 Agendar demonstração
-              </a>
+              </Link>
               <a href={SITE_LINKS.login} className="flex min-h-13 items-center justify-center border-2 border-ink px-5 text-lg font-bold text-ink">
                 Entrar
               </a>

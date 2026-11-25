@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Urbanist } from "next/font/google";
 import Script from "next/script";
 import { ConsentBanner } from "@/components/consent/ConsentBanner";
+import { Measure } from "@/components/consent/Measure";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { THEME_STORAGE_KEY } from "@/lib/theme-key";
 import "./globals.css";
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <ConsentBanner />
+        <Measure />
         <Script id="tema" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: themeScript }} />
       </body>
     </html>

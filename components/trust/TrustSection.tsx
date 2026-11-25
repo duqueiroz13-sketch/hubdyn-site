@@ -43,13 +43,18 @@ export const TrustSection = () => (
       </Reveal>
 
       <Reveal delay={0.1} className="trust-grid gap-5">
-        {SECURITY.map((cell) => (
-          <div key={cell.key} className={`${BOX} trust-cell`}>
-            <span className="font-mono text-meta">{cell.key}</span>
-            <h3 className="m-0 text-item font-extrabold tracking-marquee">{cell.title}</h3>
-            <p className="m-0 text-nav leading-relaxed text-mut">{cell.text}</p>
-          </div>
-        ))}
+        <div className="trust-cells gap-5">
+          {SECURITY.map((cell) => (
+            <div key={cell.key} className={`${BOX} trust-cell`}>
+              <span className="font-mono text-meta">{cell.key}</span>
+              <h3 className="m-0 text-item font-extrabold tracking-marquee">{cell.title}</h3>
+              <p className="m-0 text-nav leading-relaxed text-mut">{cell.text}</p>
+            </div>
+          ))}
+        </div>
+        <a className="trust-more ulink text-nav font-bold" href="/seguranca">
+          Tudo sobre segurança e controle <span aria-hidden="true">→</span>
+        </a>
 
         <div id="implantacao" className={`${BOX} trust-rollout scroll-mt-28 gap-7`}>
           <div className="flex flex-col gap-3">
@@ -82,7 +87,7 @@ export const TrustSection = () => (
         </div>
       </Reveal>
 
-      <Reveal delay={0.1} className="flex flex-wrap gap-12" >
+      <Reveal delay={0.1} className="flex flex-wrap gap-12">
         <h3 id="perguntas-titulo" className="faq-title m-0 text-faq font-extrabold tracking-card">
           Perguntas diretas.
         </h3>

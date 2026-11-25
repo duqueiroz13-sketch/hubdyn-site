@@ -1,11 +1,11 @@
 import { CloudSlot } from "@/components/cloud/CloudSlot";
 import { HeroTitle } from "@/components/hero/HeroTitle";
-import { SectorRing } from "@/components/hero/SectorRing";
+import { BrainGuide } from "@/components/hero/BrainGuide";
 
 /**
- * Capítulo 1, "A empresa viva": título, uma frase e um botão à esquerda; o
- * cérebro (a nuvem) à direita, sem moldura. No celular o cérebro vem logo
- * depois do título.
+ * Capítulo 1, "A empresa viva": título, uma frase e os botões à esquerda; à
+ * direita, o cérebro (a nuvem) com o guia dos sete setores por cima. No
+ * celular vêm em ordem: título, cérebro, guia e texto.
  */
 export const Hero = () => (
   <section id="topo" className="box-border px-7 pt-11 pb-24 max-nav:px-4 max-nav:pb-16">
@@ -20,8 +20,8 @@ export const Hero = () => (
 
       <div className="hero-stage relative min-w-0">
         <CloudSlot shape="brain" className="absolute inset-0" />
-        <SectorRing />
       </div>
+      <BrainGuide />
 
       <div className="hero-body flex min-w-0 flex-col gap-7">
         <p className="m-0 max-w-copy text-hero-lede font-extrabold tracking-card text-balance">O seu ERP registra. A Hubdyn mostra o que fazer.</p>

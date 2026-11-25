@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { MIN_SECTORS_ON, SECTORS, SEGMENTS, SIZE_NAMES } from "@/components/hero/data";
+import { track } from "@/lib/track";
 
 /**
  * Perfil de "Monte a sua empresa": segmento, tamanho e setores ligados.
@@ -50,17 +51,27 @@ export const CompanyProfileProvider = ({ children }: { children: ReactNode }) =>
   const value = useMemo<ProfileContext>(
     () => ({
       profile,
-      pickSeg: (seg) => setProfile((p) => ({ ...p, seg, configured: true })),
-      pickSize: (size) => setProfile((p) => ({ ...p, size, configured: true })),
+      pickSeg: (seg) => {
+        if (!profile.configured) track("montador_usado");
+        setProfile((p) => ({ ...p, seg, configured: true }));
+      },
+      pickSize: (size) => {
+        if (!profile.configured) track("montador_usado");
+        setProfile((p) => ({ ...p, size, configured: true }));
+      },
       toggleSector: (index) => {
         const has = profile.has.slice();
         if (has[index] && has.filter(Boolean).length <= MIN_SECTORS_ON) return profile.has;
         has[index] = !has[index];
+        if (!profile.configured) track("montador_usado");
         setProfile((p) => ({ ...p, has, configured: true }));
         return has;
       },
       decisions,
-      addDecision: () => setDecisions((n) => n + 1),
+      addDecision: () => {
+        track("decisao_aprovada");
+        setDecisions((n) => n + 1);
+      },
     }),
     [profile, decisions],
   );

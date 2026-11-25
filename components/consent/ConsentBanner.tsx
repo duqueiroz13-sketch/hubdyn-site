@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { PRIVACY_PLACEHOLDER, PRIVACY_READY, SITE_LINKS } from "@/lib/site-links";
+import { CONSENT_KEY } from "@/lib/track";
 
-const CONSENT_KEY = "hubdyn-consentimento";
 type Choice = "aceito" | "recusado";
 
 /**

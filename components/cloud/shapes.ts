@@ -1,4 +1,5 @@
 import { buildBrain } from "@/components/cloud/brain";
+import { SECTORS } from "@/components/hero/data";
 
 /**
  * As seis formas da nuvem, uma por capítulo da home. Todas têm o mesmo número
@@ -8,7 +9,25 @@ import { buildBrain } from "@/components/cloud/brain";
 export const SHAPES = ["brain", "grid", "ring", "blocks", "rest", "symbol"] as const;
 export type ShapeName = (typeof SHAPES)[number];
 
-export type CloudData = { count: number; positions: Float32Array[]; tone: Float32Array; seed: Float32Array };
+/** `meta` guarda, por ponto: o setor mais próximo no cérebro, a parte do relógio e o bloco. */
+export type CloudData = { count: number; positions: Float32Array[]; tone: Float32Array; seed: Float32Array; meta: Float32Array };
+
+/** Partes do relógio. Os ponteiros nascem apontando para cima e giram no desenho. */
+export const RING_PART = { rim: 0, tick: 1, hourHand: 2, minuteHand: 3 };
+
+const nearestSector = (x: number, y: number, z: number) => {
+  let best = 0;
+  let bestDot = -Infinity;
+  SECTORS.forEach((sector, i) => {
+    const [sx, sy, sz] = sector.p;
+    const dot = (x * sx + y * sy + z * sz) / Math.hypot(sx, sy, sz);
+    if (dot > bestDot) {
+      bestDot = dot;
+      best = i;
+    }
+  });
+  return best;
+};
 
 /** Máscara do símbolo oficial: pontos (x, y) em [-1, 1] dentro do desenho. */
 export type SymbolMask = Float32Array;
@@ -39,6 +58,7 @@ export const buildCloud = (target: number, mask: SymbolMask | null): CloudData =
   const brain = dense.base;
   const [grid, ring, blocks, rest, symbol] = [0, 1, 2, 3, 4].map(() => new Float32Array(n * 3));
   const tone = new Float32Array(n);
+  const meta = new Float32Array(n * 3);
   const maskCount = mask ? mask.length / 2 : 0;
 
   for (let i = 0; i < n; i++) {
@@ -52,23 +72,26 @@ export const buildCloud = (target: number, mask: SymbolMask | null): CloudData =
 
     // Relógio: aro, doze marcas e dois ponteiros.
     const pick = rnd();
+    let part = RING_PART.rim;
     if (pick < 0.62) {
       const a = rnd() * Math.PI * 2;
       const r = RING.radius + (rnd() - 0.5) * 0.035;
       ring[o] = Math.cos(a) * r;
       ring[o + 1] = Math.sin(a) * r;
-    } else if (pick < 0.84) {
+    } else if (pick < 0.8) {
+      part = RING_PART.tick;
       const a = (Math.floor(rnd() * 12) / 12) * Math.PI * 2;
       const r = RING.tickIn + rnd() * (RING.tickOut - RING.tickIn);
       ring[o] = Math.cos(a) * r + (rnd() - 0.5) * 0.02;
       ring[o + 1] = Math.sin(a) * r + (rnd() - 0.5) * 0.02;
     } else {
-      const hour = pick < 0.91;
-      const a = hour ? Math.PI * (5 / 6) : Math.PI / 6;
-      const r = rnd() * (hour ? RING.hourHand : RING.minuteHand);
-      ring[o] = Math.cos(a) * r + (rnd() - 0.5) * 0.025;
-      ring[o + 1] = Math.sin(a) * r + (rnd() - 0.5) * 0.025;
+      part = pick < 0.89 ? RING_PART.hourHand : RING_PART.minuteHand;
+      ring[o] = (rnd() - 0.5) * 0.03;
+      ring[o + 1] = rnd() * (part === RING_PART.hourHand ? RING.hourHand : RING.minuteHand);
     }
+    meta[o] = nearestSector(brain[o], brain[o + 1], brain[o + 2]);
+    meta[o + 1] = part;
+    meta[o + 2] = i % BLOCK_CENTERS.length;
     ring[o + 2] = (rnd() - 0.5) * 0.04;
 
     // Sete blocos.
@@ -98,7 +121,7 @@ export const buildCloud = (target: number, mask: SymbolMask | null): CloudData =
     symbol[o + 2] = (rnd() - 0.5) * 0.02;
   }
 
-  return { count: n, positions: [brain, grid, ring, blocks, rest, symbol], tone, seed: dense.seed };
+  return { count: n, positions: [brain, grid, ring, blocks, rest, symbol], tone, seed: dense.seed, meta };
 };
 
 const MASK_SIZE = 160;

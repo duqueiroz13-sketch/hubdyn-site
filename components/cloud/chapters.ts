@@ -37,6 +37,6 @@ export const PALETTES = {
 /** A troca de forma começa quando o próximo capítulo chega a 85% da tela e dura 60% dela. */
 export const TRANSITION = { start: 0.85, span: 0.6 };
 export const INTRO_MS = 1600;
-export const POINTS = { desktop: 26000, compact: 12000, fallback: 1800 };
+export const POINTS = { desktop: 26000, compact: 12000, fallback: 3200 };
 export const COMPACT_WIDTH = 820;
 export const MAX_DPR = 2;

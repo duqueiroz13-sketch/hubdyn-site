@@ -6,6 +6,7 @@ import { DAY_END, DAY_START, DAY_TICK_HOURS, DAY_TICK_MS, dayEvents, type DayEve
 import { ROLES } from "@/components/hero/data";
 import { useOpenModule } from "@/components/modules/OpenModule";
 import { prefersReducedMotion } from "@/lib/motion";
+import { track } from "@/lib/track";
 
 type State = {
   t: number;
@@ -135,7 +136,10 @@ export const useDay = (sectionRef: RefObject<HTMLElement | null>) => {
       .filter((e) => visible(e) && e.h <= state.t + 1e-6)
       .slice(-4)
       .reverse(),
-    toggle: () => dispatch(state.playing ? { type: "pause" } : { type: "start", byUser: true }),
+    toggle: () => {
+      if (!state.playing) track("dia_iniciado");
+      dispatch(state.playing ? { type: "pause" } : { type: "start", byUser: true });
+    },
     scrub: (t: number) => dispatch({ type: "scrub", t }),
     approve: (index: number) => {
       dispatch({ type: "approve", index });

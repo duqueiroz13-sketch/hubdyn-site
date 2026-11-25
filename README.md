@@ -27,7 +27,7 @@ Veja `.env.example`. As três dependem de decisão do dono:
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | domínio público (canonical, sitemap, dados estruturados) | aponta para `http://localhost:3000` |
 | `DEMO_WEBHOOK_URL` | destino do formulário de demonstração | em produção o formulário mostra erro, nunca "Recebido" |
-| `NEXT_PUBLIC_MEASUREMENT_SCRIPT` | medição de visitas (opcional) | não mede nada e o banner de consentimento não aparece |
+| `NEXT_PUBLIC_MEASUREMENT_SCRIPT` | medição de visitas (opcional). O site envia os eventos pelo `dataLayer`, só depois do "Aceitar" | não mede nada e o banner de consentimento não aparece |
 
 ## Publicar
 

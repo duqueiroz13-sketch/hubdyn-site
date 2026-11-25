@@ -22,6 +22,12 @@ export type CloudView = {
   py: number;
   alpha: number;
   size: number;
+  /** Setor em destaque no cérebro e bloco em destaque nos pacotes (-1 = nenhum). */
+  hiSector: number;
+  hiBlock: number;
+  /** Ângulos dos ponteiros do relógio, em radianos a partir do alto. */
+  hourAngle: number;
+  minuteAngle: number;
   /** Três cores (r, g, b em 0..1) do degradê por ponto. */
   colors: [number[], number[], number[]];
 };
@@ -32,3 +38,7 @@ export type CloudRenderer = { render: (v: CloudView) => void; dispose: () => voi
 export const CAMERA = 3.6;
 /** Quanto a partida de cada ponto atrasa em relação aos outros. */
 export const STAGGER = 0.35;
+/** Destaque: o grupo escolhido cresce e clareia; o resto recua. */
+export const HIGHLIGHT = { grow: 0.5, lift: 0.3, dim: 0.62 };
+/** Índices das formas que respondem ao estado da página. */
+export const SHAPE_INDEX = { brain: 0, ring: 2, blocks: 3 };

@@ -29,7 +29,7 @@ export const DemoSection = () => {
   const company = profile.configured ? profileSummary(profile) : null;
   const visit = decisions > 0 ? decisionsSummary(decisions) : null;
   const perfil = [company, visit].filter(Boolean).join(" · ") || null;
-  const { status, invalid, submit } = useDemoForm(perfil);
+  const { status, invalid, submit, begin } = useDemoForm(perfil);
 
   return (
     <section id="demo" className="bg-hd-blue px-7 py-30 text-hd-white max-nav:px-4 max-nav:py-20">
@@ -46,7 +46,7 @@ export const DemoSection = () => {
           {status === "sent" ? (
             <Sent />
           ) : (
-            <form onSubmit={submit} noValidate className="flex flex-col gap-4.5">
+            <form onSubmit={submit} onFocus={begin} noValidate className="flex flex-col gap-4.5">
               {perfil && (
                 <div className="flex flex-col gap-1 border-2 border-hd-ink bg-hd-soft px-3.5 py-3">
                   <span className="label text-xs text-hd-purple">Resumo da sua visita</span>

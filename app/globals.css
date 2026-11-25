@@ -664,18 +664,65 @@ summary:focus-visible {
   .hero-stage {
     grid-area: stage;
     align-self: stretch;
-    min-height: clamp(440px, 68vh, 760px);
-    margin-bottom: 72px;
+    min-height: clamp(440px, 62vh, 700px);
+    margin-bottom: 214px;
+  }
+  /* O guia ocupa a mesma área do cérebro: setores em volta, cartão embaixo. */
+  .hero-guide {
+    grid-area: stage;
+    position: relative;
+    align-self: stretch;
+    pointer-events: none;
+  }
+  .hero-guide > * {
+    pointer-events: auto;
+  }
+  .guide-chips {
+    position: absolute;
+    inset: 0 0 214px;
+    pointer-events: none;
+  }
+  .guide-chips > .sector-chip {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+  }
+  .guide-card {
+    position: absolute;
+    inset: auto 0 0;
+    min-height: 190px;
+    max-width: 640px;
+    margin-inline: auto;
   }
   @media (max-width: 819px) {
     .hero-grid {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "head" "stage" "body";
+      grid-template-areas: "head" "stage" "guide" "body";
       row-gap: 24px;
     }
     .hero-stage {
-      min-height: 280px;
+      min-height: 260px;
       margin-bottom: 0;
+    }
+    .hero-guide {
+      grid-area: guide;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .guide-chips {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .guide-chips > .sector-chip {
+      position: static;
+      transform: none;
+    }
+    .guide-card {
+      position: static;
+      min-height: 0;
     }
   }
 
@@ -715,9 +762,6 @@ summary:focus-visible {
       border-color 0.2s ease,
       box-shadow 0.2s ease;
   }
-  .sector-note {
-    min-height: 3.2em;
-  }
 
   /* Capítulo 2: as três telas. */
   .questions-grid {
@@ -754,8 +798,14 @@ summary:focus-visible {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
-  .trust-cell {
-    grid-column: span 3;
+  .trust-cells {
+    grid-column: span 12;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .trust-more {
+    grid-column: span 12;
+    justify-self: start;
   }
   .trust-rollout {
     grid-column: span 7;
@@ -768,8 +818,8 @@ summary:focus-visible {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   @media (max-width: 1099px) {
-    .trust-cell {
-      grid-column: span 6;
+    .trust-cells {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .trust-rollout,
     .trust-not {
@@ -777,8 +827,16 @@ summary:focus-visible {
     }
   }
   @media (max-width: 639px) {
+    /* No celular as quatro caixas rolam de lado dentro da própria faixa. */
+    .trust-cells {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 8px;
+    }
     .trust-cell {
-      grid-column: span 12;
+      flex: 0 0 82%;
+      scroll-snap-align: start;
     }
     .rollout-steps {
       grid-template-columns: minmax(0, 1fr);
@@ -787,14 +845,12 @@ summary:focus-visible {
 }
 
 /* Estados da home v2 (fora das camadas, para vencer os utilitários). */
-.sector-ring:hover .sector-chip {
-  opacity: 0.85;
-}
 .sector-chip:hover,
 .sector-chip[aria-pressed="true"] {
   opacity: 1;
   border-color: var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
+  background-color: var(--ink);
+  color: var(--bg);
 }
 .sector-chip:focus-visible,
 .rowbtn:focus-visible,

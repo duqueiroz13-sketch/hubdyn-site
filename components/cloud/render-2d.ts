@@ -1,5 +1,5 @@
-import type { CloudData } from "@/components/cloud/shapes";
-import { CAMERA, STAGGER, type CloudRenderer, type CloudView } from "@/components/cloud/view";
+import { RING_PART, type CloudData } from "@/components/cloud/shapes";
+import { CAMERA, HIGHLIGHT, SHAPE_INDEX, STAGGER, type CloudRenderer, type CloudView } from "@/components/cloud/view";
 
 const turn = (x: number, y: number, z: number, yaw: number, tilt: number): [number, number, number] => {
   const c = Math.cos(yaw);
@@ -26,6 +26,24 @@ export const createCloud2D = (canvas: HTMLCanvasElement, data: CloudData): Cloud
   let size = { w: 0, h: 0, dpr: 0 };
   const xs = new Float32Array(data.count);
   const ys = new Float32Array(data.count);
+  /** Destaque por ponto: 1 no grupo escolhido, -1 fora dele, 0 sem destaque. */
+  const his = new Float32Array(data.count);
+
+  const highlight = (shape: number, i: number, v: CloudView) => {
+    if (shape === SHAPE_INDEX.brain && v.hiSector >= 0) return data.meta[i * 3] === v.hiSector ? 1 : -1;
+    if (shape === SHAPE_INDEX.blocks && v.hiBlock >= 0) return data.meta[i * 3 + 2] === v.hiBlock ? 1 : -1;
+    return 0;
+  };
+
+  /** Posição do ponto na forma; no relógio, os ponteiros giram até a hora. */
+  const shapePoint = (shape: number, i: number, v: CloudView): [number, number, number] => {
+    const P = data.positions[shape];
+    const o = i * 3;
+    const part = data.meta[o + 1];
+    if (shape !== SHAPE_INDEX.ring || part < RING_PART.hourHand) return [P[o], P[o + 1], P[o + 2]];
+    const a = part === RING_PART.minuteHand ? v.minuteAngle : v.hourAngle;
+    return [P[o] * Math.cos(a) + P[o + 1] * Math.sin(a), -P[o] * Math.sin(a) + P[o + 1] * Math.cos(a), P[o + 2]];
+  };
 
   return {
     render: (v: CloudView) => {
@@ -36,14 +54,12 @@ export const createCloud2D = (canvas: HTMLCanvasElement, data: CloudData): Cloud
       }
       ctx.setTransform(v.dpr, 0, 0, v.dpr, 0, 0);
       ctx.clearRect(0, 0, v.w, v.h);
-      const A = data.positions[v.a];
-      const B = data.positions[v.b];
       for (let i = 0; i < data.count; i++) {
-        const o = i * 3;
         let tt = Math.min(1, Math.max(0, v.t * (1 + STAGGER) - data.seed[i] * STAGGER));
         tt = tt * tt * (3 - 2 * tt);
-        const pa = turn(A[o], A[o + 1], A[o + 2], v.yawA, v.tiltA);
-        const pb = turn(B[o], B[o + 1], B[o + 2], v.yawB, v.tiltB);
+        const pa = turn(...shapePoint(v.a, i, v), v.yawA, v.tiltA);
+        const pb = turn(...shapePoint(v.b, i, v), v.yawB, v.tiltB);
+        his[i] = highlight(v.a, i, v) * (1 - tt) + highlight(v.b, i, v) * tt;
         const spread = 1 + (1 - v.ease) * 1.4;
         const x = (pa[0] + (pb[0] - pa[0]) * tt) * spread;
         const y = (pa[1] + (pb[1] - pa[1]) * tt) * spread;
@@ -60,7 +76,8 @@ export const createCloud2D = (canvas: HTMLCanvasElement, data: CloudData): Cloud
         ctx.fillStyle = `rgb(${rgb.join(",")})`;
         for (let i = 0; i < data.count; i++) {
           if (Math.min(BANDS - 1, Math.floor(data.tone[i] * BANDS)) !== band) continue;
-          ctx.fillRect(xs[i] - dot / 2, ys[i] - dot / 2, dot, dot);
+          const d = dot * (his[i] > 0 ? 1 + his[i] * HIGHLIGHT.grow * 2 : 1 + his[i] * HIGHLIGHT.dim);
+          ctx.fillRect(xs[i] - d / 2, ys[i] - d / 2, d, d);
         }
       }
       ctx.globalAlpha = 1;
