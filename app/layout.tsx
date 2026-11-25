@@ -2,8 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Urbanist } from "next/font/google";
 import Script from "next/script";
 import { ConsentBanner } from "@/components/consent/ConsentBanner";
-import { SiteIntro } from "@/components/finish/SiteIntro";
-import { INTRO_SESSION_KEY } from "@/lib/intro-key";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { THEME_STORAGE_KEY } from "@/lib/theme-key";
 import "./globals.css";
@@ -49,13 +47,12 @@ export const viewport: Viewport = {
 
 // Antes da primeira pintura: aplica o tema (sem piscar) e decide se a
 // abertura aparece (primeira visita da sessão, sem movimento reduzido).
-const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t)}catch(e){d.setAttribute('data-theme','light')}try{if(!sessionStorage.getItem('${INTRO_SESSION_KEY}')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.setAttribute('data-intro','')}}catch(e){}})();`;
+const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t)}catch(e){d.setAttribute('data-theme','light')}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" data-theme="light" suppressHydrationWarning className={`${urbanist.variable} ${jetbrains.variable}`}>
       <body>
-        <SiteIntro />
         {children}
         <ConsentBanner />
         <Script id="tema" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: themeScript }} />

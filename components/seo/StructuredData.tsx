@@ -30,7 +30,8 @@ const graph = {
     },
     {
       "@type": "FAQPage",
-      mainEntity: FAQ.map((item) => ({
+      // Respostas ainda em placeholder (entre colchetes) ficam fora dos dados estruturados.
+      mainEntity: FAQ.filter((item) => !item.a.startsWith("[")).map((item) => ({
         "@type": "Question",
         name: item.q,
         acceptedAnswer: { "@type": "Answer", text: item.a },

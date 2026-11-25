@@ -1,13 +1,13 @@
 import { AXIS_HOURS, dayPosition, type DayEvent } from "@/components/day/data";
 import { SECTORS } from "@/components/hero/data";
 
-type Props = { t: number; events: DayEvent[]; has: boolean[]; approved: Record<number, true> };
+type Props = { t: number; events: DayEvent[]; has: boolean[]; approved: Record<number, true>; settledUntil: number };
 
-const markClass = (e: DayEvent, t: number, approved: Record<number, true>) => {
+const markClass = (e: DayEvent, t: number, approved: Record<number, true>, settledUntil: number) => {
   const past = e.h <= t + 1e-6;
   if (e.auto) return past ? "auto" : "";
   if (!past) return "fdec";
-  return approved[e.i] ? "ok" : "wait";
+  return approved[e.i] || e.h <= settledUntil ? "ok" : "wait";
 };
 
 const axisAlign = (i: number) => (i === 0 ? "" : i === AXIS_HOURS.length - 1 ? "-translate-x-full" : "-translate-x-1/2");
@@ -17,7 +17,7 @@ const axisAlign = (i: number) => (i === 0 ? "" : i === AXIS_HOURS.length - 1 ? "
  * a mesma informação está na lista de acontecimentos. No celular rola na
  * horizontal dentro da própria caixa.
  */
-export const DayTimeline = ({ t, events, has, approved }: Props) => {
+export const DayTimeline = ({ t, events, has, approved, settledUntil }: Props) => {
   const now = `${dayPosition(t).toFixed(2)}%`;
 
   return (
@@ -43,7 +43,7 @@ export const DayTimeline = ({ t, events, has, approved }: Props) => {
                 {events
                   .filter((e) => e.sec === si)
                   .map((e) => (
-                    <span key={e.i} className={`mk ${markClass(e, t, approved)}`} style={{ left: `${dayPosition(e.h).toFixed(2)}%` }} />
+                    <span key={e.i} className={`mk ${markClass(e, t, approved, settledUntil)}`} style={{ left: `${dayPosition(e.h).toFixed(2)}%` }} />
                   ))}
                 <span className="now-line" style={{ left: now }} />
               </div>

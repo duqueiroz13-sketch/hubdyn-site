@@ -16,6 +16,7 @@ export const useDemoForm = (perfil: string | null) => {
     const payload = {
       nome: form.get("nome"),
       empresa: form.get("empresa"),
+      email: form.get("email"),
       whatsapp: form.get("whatsapp"),
       site: form.get("site"),
       ...(perfil ? { perfil } : {}),

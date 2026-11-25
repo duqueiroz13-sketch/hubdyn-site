@@ -5,8 +5,9 @@ import { MIN_SECTORS_ON, SECTORS, SEGMENTS, SIZE_NAMES } from "@/components/hero
 
 /**
  * Perfil de "Monte a sua empresa": segmento, tamanho e setores ligados.
- * Nasce na primeira tela e é lido por "Um dia na sua empresa" e, depois,
- * pelo formulário de demonstração (campo `perfil`).
+ * Nasce em "Os sete pacotes" e é lido por "Um dia na sua empresa" e pelo
+ * formulário de demonstração (campo `perfil`). Também conta as decisões que
+ * o visitante aprovou nas simulações.
  */
 export type CompanyProfile = {
   seg: number;
@@ -22,6 +23,9 @@ type ProfileContext = {
   pickSize: (size: number) => void;
   /** Liga ou desliga um setor, respeitando o mínimo. Devolve a lista nova. */
   toggleSector: (index: number) => boolean[];
+  /** Decisões aprovadas pelo visitante nas simulações da página. */
+  decisions: number;
+  addDecision: () => void;
 };
 
 const initialProfile: CompanyProfile = { seg: -1, size: -1, has: SECTORS.map(() => true), configured: false };
@@ -37,8 +41,11 @@ export const profileSummary = ({ seg, size, has }: CompanyProfile) => {
   ].join(" · ");
 };
 
+export const decisionsSummary = (n: number) => `${n} ${n === 1 ? "decisão aprovada" : "decisões aprovadas"} na simulação`;
+
 export const CompanyProfileProvider = ({ children }: { children: ReactNode }) => {
   const [profile, setProfile] = useState(initialProfile);
+  const [decisions, setDecisions] = useState(0);
 
   const value = useMemo<ProfileContext>(
     () => ({
@@ -52,8 +59,10 @@ export const CompanyProfileProvider = ({ children }: { children: ReactNode }) =>
         setProfile((p) => ({ ...p, has, configured: true }));
         return has;
       },
+      decisions,
+      addDecision: () => setDecisions((n) => n + 1),
     }),
-    [profile],
+    [profile, decisions],
   );
 
   return <Context.Provider value={value}>{children}</Context.Provider>;

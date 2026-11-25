@@ -1,10 +1,9 @@
-import { SoundToggle } from "@/components/finish/SoundToggle";
 import { SITE_LINKS } from "@/lib/site-links";
 
 const LINKS = [
-  { href: "#modulos", label: "Módulos" },
-  { href: "#seguranca", label: "Segurança" },
-  { href: "#implantacao", label: "Implantação" },
+  { href: "#modulos", label: "Pacotes" },
+  { href: "#confianca", label: "Controle" },
+  { href: "#perguntas", label: "Perguntas" },
   { href: SITE_LINKS.privacy, label: "Privacidade" },
   { href: SITE_LINKS.terms, label: "Termos" },
 ];
@@ -23,10 +22,7 @@ export const SiteFooter = () => (
           </a>
         ))}
       </nav>
-      <div className="flex flex-wrap items-center gap-5">
-        <SoundToggle />
-        <span className="font-mono text-sm">© 2026 Hubdyn Tech</span>
-      </div>
+      <span className="font-mono text-sm">© 2026 Hubdyn Tech</span>
     </div>
   </footer>
 );

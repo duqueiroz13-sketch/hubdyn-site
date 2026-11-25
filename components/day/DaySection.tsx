@@ -1,11 +1,13 @@
 "use client";
 
 import { useRef } from "react";
+import { CloudSlot } from "@/components/cloud/CloudSlot";
 import { profileSummary } from "@/components/company/CompanyProfile";
 import { clockText, DAY_END, DAY_SCRUB_STEP, DAY_START, dayCounters } from "@/components/day/data";
 import { DayFeed } from "@/components/day/DayFeed";
 import { DayTimeline } from "@/components/day/DayTimeline";
 import { useDay } from "@/components/day/useDay";
+import { ROLES } from "@/components/hero/data";
 import { Reveal } from "@/components/motion/Reveal";
 import { RollingNumber } from "@/components/motion/RollingNumber";
 
@@ -15,6 +17,12 @@ const buttonLabel = (playing: boolean, t: number) => {
   if (playing) return "Pausar";
   if (t >= DAY_END) return "Recomeçar o dia";
   return t > DAY_START ? "Continuar" : "Começar o dia";
+};
+
+const roleNote = (role: number, openedAt: number | null) => {
+  if (role >= 0) return ROLES[role].text;
+  if (openedAt !== null) return `São ${clockText(openedAt)}. Veja o que já aconteceu hoje.`;
+  return "Escolha um papel para ver só a parte dele.";
 };
 
 const PlayIcon = ({ playing }: { playing: boolean }) => (
@@ -37,18 +45,18 @@ const Stat = ({ value, label }: { value: number; label: string }) => (
   </div>
 );
 
-/** (02) Um dia na sua empresa: relógio de 08:00 a 18:00 que pausa nas decisões. */
+/** Capítulo 3, "Um dia na sua empresa": relógio de 08:00 a 18:00 que pausa nas decisões. */
 export const DaySection = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const { state, profile, events, pendingCount, feed, toggle, scrub, approve } = useDay(sectionRef);
-  const { t, playing, approved } = state;
+  const { state, profile, events, shown, role, openedAt, pickRole, pendingCount, feed, toggle, scrub, approve } = useDay(sectionRef);
+  const { t, playing, approved, settledUntil } = state;
   const counters = dayCounters(t, profile.size);
   const clock = clockText(t);
 
   return (
-    <section id="dia" ref={sectionRef} className="bg-bg2 px-7 py-30 text-ink">
+    <section id="dia" ref={sectionRef} className="bg-bg px-7 py-30 text-ink max-nav:px-4 max-nav:py-20">
       <div className="mx-auto flex max-w-page flex-col gap-12">
-        <Reveal className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+        <Reveal className="chapter-head">
           <div className="flex max-w-title flex-col gap-4.5">
             <span className="label text-sm">(02) Um dia na sua empresa</span>
             <h2 data-split className="m-0 text-section font-extrabold tracking-title text-balance">O dia inteiro em um minuto.</h2>
@@ -56,10 +64,31 @@ export const DaySection = () => {
               Aperte o play ou arraste o relógio. A rotina anda sozinha, com a ajuda da IA. Quando algo precisa de você, ela para e espera.
             </p>
           </div>
-          <span className="label max-w-note text-mut">
-            {profile.configured ? `Simulando: ${profileSummary(profile)}` : "Simulando uma empresa de exemplo. Monte a sua no topo da página."}
-          </span>
+          <CloudSlot shape="ring" className="chapter-slot" />
         </Reveal>
+
+        <div className="flex flex-col gap-4">
+          <div role="group" aria-label="Ver o dia como" className="flex flex-wrap items-center gap-2">
+            <span className="label mr-1.5">Ver como</span>
+            {ROLES.map((r, i) => (
+              <button
+                key={r.n}
+                type="button"
+                aria-pressed={i === role}
+                onClick={() => pickRole(i)}
+                className="pchip min-h-11 cursor-pointer border-2 border-ink bg-bg px-4 text-base font-bold text-ink"
+              >
+                {r.n}
+              </button>
+            ))}
+          </div>
+          <p key={role} aria-live="polite" className={`m-0 min-h-14 max-w-wide text-lead text-pretty ${role >= 0 ? "pop" : "text-mut"}`}>
+            {roleNote(role, openedAt)}
+          </p>
+          <span className="label text-mut">
+            {profile.configured ? `Simulando: ${profileSummary(profile)}` : "Simulando uma empresa de exemplo. Monte a sua em “Os sete pacotes”."}
+          </span>
+        </div>
 
         <Reveal delay={0.1} className="min-w-0 border-2 border-ink bg-bg shadow-hard-12">
           <div className="flex flex-wrap items-center gap-x-8 gap-y-5 border-b-2 border-ink px-7 py-6">
@@ -97,8 +126,8 @@ export const DaySection = () => {
             </div>
           </div>
 
-          <DayTimeline t={t} events={events} has={profile.has} approved={approved} />
-          <DayFeed feed={feed} approved={approved} empty={t <= EMPTY_UNTIL} onApprove={approve} />
+          <DayTimeline t={t} events={events} has={shown} approved={approved} settledUntil={settledUntil} />
+          <DayFeed feed={feed} approved={approved} settledUntil={settledUntil} empty={t <= EMPTY_UNTIL} onApprove={approve} />
         </Reveal>
       </div>
     </section>

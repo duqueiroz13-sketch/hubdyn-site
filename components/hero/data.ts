@@ -18,32 +18,15 @@ export const SECTORS: Sector[] = [
   { name: "Clientes", p: [0.35, 0.3, 1.1], links: [0, 4, 5], text: "Quem está há tempo sem comprar aparece no mapa, com a rota do dia para reativar." },
 ];
 
-export type Person = { n: string; a: number; app: boolean; s: number[] };
-
-export const PEOPLE: Person[] = [
-  { n: "Diretoria", a: 0.3, app: true, s: [1, 6] },
-  { n: "Vendedor", a: 1.35, app: true, s: [0, 6] },
-  { n: "Equipe de campo", a: 2.4, app: true, s: [5] },
-  { n: "Estoque", a: 3.45, app: false, s: [3] },
-  { n: "Logística", a: 4.5, app: false, s: [2] },
-  { n: "Qualidade", a: 5.55, app: false, s: [4] },
-];
-
-/** `mod` aponta o pacote aberto em "Módulos" (seção de etapa futura). */
-export type Role = { n: string; mod: number; sec: number; text: string };
+/** `mod` é o pacote aberto em "Os sete pacotes"; `secs` são os setores que o papel acompanha em "Um dia". */
+export type Role = { n: string; mod: number; secs: number[]; text: string };
 
 export const ROLES: Role[] = [
-  { n: "Diretoria", mod: 0, sec: 1, text: "O placar do mês contra a meta, com a projeção e a explicação de por que o resultado está assim. Os pedidos que só você decide chegam com o motivo pronto, no computador ou no celular." },
-  { n: "Financeiro", mod: 4, sec: 1, text: "A leitura gerencial do resultado e a previsão do que vai entrar, a partir dos pedidos aprovados. Bonificações, acordos e sell-out sob controle, com trilha de quem decidiu." },
-  { n: "Comercial", mod: 0, sec: 0, text: "O pedido já vem com o preço da tabela, e você sabe antes de enviar se ele aprova sozinho. \"Meu pedido sai?\" responde na hora, pelo estoque." },
-  { n: "Operação", mod: 2, sec: 3, text: "Cobertura do estoque e a data em que cada produto zera. A rota de entrega do dia seguinte pronta, e as devoluções com prazo para cada área." },
+  { n: "Diretoria", mod: 0, secs: [0, 1, 6], text: "O placar do mês contra a meta, com a projeção e a explicação de por que o resultado está assim. Os pedidos que só você decide chegam com o motivo pronto, no computador ou no celular." },
+  { n: "Financeiro", mod: 4, secs: [0, 1], text: "A leitura gerencial do resultado e a previsão do que vai entrar, a partir dos pedidos aprovados. Bonificações, acordos e sell-out sob controle, com trilha de quem decidiu." },
+  { n: "Comercial", mod: 0, secs: [0, 1, 5, 6], text: "O pedido já vem com o preço da tabela, e você sabe antes de enviar se ele aprova sozinho. \"Meu pedido sai?\" responde na hora, pelo estoque." },
+  { n: "Operação", mod: 2, secs: [2, 3, 4, 5], text: "Cobertura do estoque e a data em que cada produto zera. A rota de entrega do dia seguinte pronta, e as devoluções com prazo para cada área." },
 ];
-
-export const HERO_DEFAULT_TEXT =
-  "O seu ERP registra. A Hubdyn mostra o que fazer. Venda, pedidos, estoque, equipe de campo e pós-venda em um lugar só, com os dados que o seu ERP já tem. A Dyn IA explica, resume e propõe o próximo passo, sempre com a sua confirmação.";
-
-export const CORE_TEXT =
-  "Aqui chega tudo, de todos os setores. A rotina anda mais rápido com a ajuda da IA. As decisões continuam com você.";
 
 export type Segment = { n: string; cli: string; stock: string };
 
@@ -59,27 +42,5 @@ export const SEGMENTS: Segment[] = [
 export const DEFAULT_SEGMENT = 4;
 
 export const SIZE_NAMES = ["Até 20 pessoas", "20 a 100 pessoas", "Mais de 100 pessoas"];
-
-/** [quem, texto, automático?] por setor, na ordem de SECTORS. */
-type RawEvent = [string, string, boolean];
-
-const RAW_EVENTS: RawEvent[][] = [
-  [["Pedidos", "Pedido novo, com o preço puxado da tabela.", true], ["Pedidos", "Dentro do teto da política: aprovado sozinho.", true], ["Pedidos", "Desconto acima do teto para {cli}. Aprovar?", false], ["Pedidos", "Proposta confirmada pelo cliente, pelo link.", true]],
-  [["Vendas", "Dados do ERP atualizados e conferidos.", true], ["Dyn IA", "Resumo da semana pronto, com a explicação da variação.", true], ["Dyn IA", "Proposta de desdobrar a meta por vendedor. Confirmar?", false]],
-  [["Logística", "Os pedidos faturados ontem viraram a rota de hoje.", true], ["Logística", "Ordem das entregas sugerida pela janela de cada cliente.", true], ["Logística", "Entrega não realizada voltou para a fila. Reprogramar?", false], ["Logística", "Baixa da entrega registrada.", true]],
-  [["Estoque", "{stock}", true], ["Estoque", "Pedido da carteira sem estoque no centro de distribuição. Mover de outro?", false], ["Estoque", "Posição de estoque atualizada pelo arquivo do ERP.", true]],
-  [["Pós-venda", "Devolução aberta pelo cliente no portal.", true], ["Dyn IA", "Parecer sugerido para o chamado. Você concorda?", false], ["Pós-venda", "Cliente avisado do andamento por e-mail.", true]],
-  [["Campo", "Equipe de campo registrou a chegada na loja, com GPS.", true], ["Campo", "A contagem da visita virou um pedido sugerido.", true], ["Campo", "Visita curta e fora do raio da loja. Conferir?", false]],
-  [["Clientes", "Cliente há mais de 60 dias sem comprar entrou em risco.", true], ["Dyn IA", "Reunião com {cli} proposta para quinta. Confirmar?", false], ["Clientes", "Rota do dia montada para reativar clientes.", true]],
-];
-
-export type SectorEvent = { who: string; txt: string; auto: boolean };
-
-export const sectorEvents = (segmentIndex: number): SectorEvent[][] => {
-  const seg = SEGMENTS[segmentIndex < 0 ? DEFAULT_SEGMENT : segmentIndex];
-  return RAW_EVENTS.map((list) =>
-    list.map(([who, txt, auto]) => ({ who, auto, txt: txt.replace("{cli}", seg.cli).replace("{stock}", seg.stock) })),
-  );
-};
 
 export const MIN_SECTORS_ON = 2;

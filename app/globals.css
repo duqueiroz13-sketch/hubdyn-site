@@ -156,9 +156,14 @@
   --container-note: 360px;
 
   --breakpoint-nav: 820px;
-  /* Abaixo disto a camada Explorar vira lista. */
-  --breakpoint-list: 760px;
 
+  /* Home v2 (seis capítulos) */
+  --text-hero-lede: clamp(24px, 2.3vw, 36px);
+  --text-hero-lede--line-height: 1.08;
+  --text-step-sm: 56px;
+  --text-step-sm--line-height: 0.9;
+  --container-profile: 420px;
+  --shadow-ink-4: 4px 4px 0 #0b1020;
   --container-page: 1320px;
   --container-hero: 1720px;
   --container-copy: 520px;
@@ -233,52 +238,6 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Colunas da primeira tela (quebram sozinhas para uma coluna) */
-  .hero-copy {
-    flex: 1 1 460px;
-  }
-  .hero-stage {
-    flex: 1.35 1 520px;
-  }
-  .feed-copy {
-    flex: 1 1 220px;
-  }
-  .lede-box {
-    min-height: 5.6em;
-  }
-
-  /* Por que Hubdyn: interruptor e linhas antes/depois */
-  .sw {
-    transition: background-color 0.3s ease;
-  }
-  .sw .knob {
-    transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
-  }
-  .cmp-label {
-    flex: 1 1 220px;
-  }
-  .cmp-text {
-    flex: 2.4 1 440px;
-  }
-  .cmp-row .old {
-    color: var(--ink);
-    background: linear-gradient(var(--ink), var(--ink)) left 55% / 0 3px no-repeat;
-    transition:
-      background-size 0.5s ease var(--row-delay, 0s),
-      color 0.4s ease var(--row-delay, 0s);
-  }
-  .cmp-row .new {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    transition:
-      grid-template-rows 0.5s ease var(--row-delay, 0s),
-      opacity 0.5s ease calc(var(--row-delay, 0s) + 0.1s);
-  }
-  .cmp-row .new > span {
-    overflow: hidden;
-  }
-
   /* Os sete pacotes */
   .modules-list {
     flex: 1.3 1 460px;
@@ -298,28 +257,10 @@
       opacity 0.25s ease,
       transform 0.25s ease;
   }
-
-  /* Segurança */
-  .security-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-  }
   .cell {
     transition:
       background-color 0.25s ease,
       color 0.25s ease;
-  }
-
-  /* Implantação */
-  .rollout-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  }
-  .grow {
-    transition: transform 1.1s var(--ease-out) 0.25s;
-  }
-  [data-reveal="hidden"] .grow {
-    transform: scaleX(0);
   }
 
   /* Perguntas frequentes */
@@ -359,74 +300,6 @@
     opacity: 0;
   }
 
-  /* Explorar: camada com as seções em círculo */
-  .ncore {
-    width: 22%;
-  }
-  .ncore-mark {
-    width: 46%;
-  }
-  .nline {
-    stroke-dasharray: 100;
-    animation: line-in 0.9s var(--ease-out) both;
-  }
-  .norbit {
-    transform-origin: 50px 50px;
-    animation: orbit 60s linear infinite;
-  }
-  .nring {
-    animation: ring-pulse 2.4s ease-out infinite;
-  }
-  .nring2 {
-    animation-delay: 1.2s;
-  }
-  .nnode {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    width: 22%;
-    min-width: 150px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 4px;
-    padding: 12px;
-    animation: node-in 0.55s var(--ease-out) both;
-  }
-  .nnode .nlabel {
-    background-image: linear-gradient(#00d4c8, #00d4c8);
-    background-position: left 92%;
-    background-size: 0 3px;
-    background-repeat: no-repeat;
-    transition: background-size 0.25s ease;
-    padding-bottom: 2px;
-  }
-  .mnav {
-    display: none;
-  }
-  @media (max-width: 820px) {
-    .mnav {
-      display: flex;
-    }
-  }
-  @media (max-width: 760px) {
-    .nstage {
-      aspect-ratio: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .nnode {
-      position: static;
-      transform: none;
-      width: 100%;
-      align-items: flex-start;
-      text-align: left;
-      border-bottom: 1px solid var(--line2);
-      animation: pop 0.45s var(--ease-pop) both;
-    }
-  }
-
   /* Indicador lateral de seções */
   .spy {
     mix-blend-mode: difference;
@@ -460,22 +333,6 @@
     transform-origin: left center;
     transform: scaleX(0);
   }
-
-  /* Cursor com presença */
-  .site-cursor {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 60;
-    width: 22px;
-    height: 22px;
-    border: 2px solid #ffffff;
-    mix-blend-mode: difference;
-    pointer-events: none;
-    opacity: 0;
-    transform: translate(-100px, -100px);
-    will-change: transform;
-  }
   .hard {
     transition:
       transform 0.15s ease,
@@ -504,67 +361,6 @@
   .rolling {
     display: inline-block;
     line-height: 1em;
-  }
-
-  /* Telas do produto em 3D */
-  .screens {
-    perspective: 1600px;
-  }
-  .screen-scroll {
-    transform-style: preserve-3d;
-    will-change: transform;
-  }
-  .screen-tilt {
-    transition: transform 0.25s var(--ease-out);
-    will-change: transform;
-  }
-
-  /* Cérebro: arrastar na horizontal gira; a rolagem vertical continua livre. */
-  .brain-canvas {
-    touch-action: pan-y;
-  }
-
-  /* Grão sutil sobre os blocos de cor (SVG estático, sem animação) */
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.09;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  }
-  .grain > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  /* Abertura: só quando o script do <head> marca data-intro */
-  .site-intro {
-    display: none;
-  }
-  html[data-intro] .site-intro {
-    position: fixed;
-    inset: 0;
-    z-index: 70;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #0b1020;
-    pointer-events: none;
-    animation: intro-out 0.3s ease 0.7s forwards;
-  }
-  .site-intro-mark {
-    width: 96px;
-    height: auto;
-    animation: intro-draw 0.6s var(--ease-out) both;
-  }
-
-  /* Faixa de frases */
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee 26s linear infinite;
   }
 
   /* Um dia na sua empresa: relógio */
@@ -710,13 +506,6 @@
     transition: background-size 0.25s ease;
     padding-bottom: 3px;
   }
-  .ulink-w {
-    background-image: linear-gradient(var(--ink), var(--ink));
-    background-position: left 78%;
-    background-size: 0 2px;
-    background-repeat: no-repeat;
-    transition: background-size 0.25s ease;
-  }
 
   /* "Ver como" */
   .pchip {
@@ -743,28 +532,6 @@
     outline: 3px solid #00d4c8;
     outline-offset: 3px;
   }
-}
-
-/* Estados interativos (hover, foco, pressionado, ligado). Ficam fora das
-   camadas de propósito: assim vencem as classes utilitárias do Tailwind
-   (fundo, cor e borda de base) sem precisar de !important. */
-.sw[aria-checked="true"] {
-  background: #00d4c8;
-}
-.sw[aria-checked="true"] .knob {
-  transform: translateX(64px);
-}
-.sw:focus-visible {
-  outline: 4px solid #244ad9;
-  outline-offset: 4px;
-}
-.cmp-row[data-on="true"] .old {
-  color: var(--mut);
-  background-size: 100% 3px;
-}
-.cmp-row[data-on="true"] .new {
-  grid-template-rows: 1fr;
-  opacity: 1;
 }
 .modbtn:hover,
 .modbtn[aria-pressed="true"] {
@@ -794,19 +561,9 @@ summary:focus-visible {
 .field[aria-invalid="true"] {
   border-color: #b42318;
 }
-.nnode:hover .nlabel {
-  background-size: 100% 3px;
-}
-.nnode:focus-visible {
-  outline: 3px solid #00d4c8;
-  outline-offset: 2px;
-}
 .spydot:focus-visible {
   outline: 3px solid #ffffff;
   outline-offset: 4px;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
 }
 .clock:focus-visible {
   outline: 4px solid #244ad9;
@@ -853,13 +610,6 @@ summary:focus-visible {
   outline: 4px solid #244ad9;
   outline-offset: 4px;
 }
-.ulink-w:hover {
-  background-size: 100% 2px;
-}
-.ulink-w:focus-visible {
-  outline: 3px solid #00d4c8;
-  outline-offset: 3px;
-}
 .pchip:hover {
   background: var(--bg2);
 }
@@ -891,6 +641,195 @@ summary:focus-visible {
 }
 
 /* ------------------------------------------------------------------
+   Home v2: seis capítulos e os espaços da nuvem.
+------------------------------------------------------------------- */
+@layer components {
+  /* Capítulo 1: título e texto à esquerda, cérebro à direita. */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-areas:
+      "head stage"
+      "body stage";
+    column-gap: 56px;
+    row-gap: 32px;
+    align-items: start;
+  }
+  .hero-head {
+    grid-area: head;
+  }
+  .hero-body {
+    grid-area: body;
+  }
+  .hero-stage {
+    grid-area: stage;
+    align-self: stretch;
+    min-height: clamp(440px, 68vh, 760px);
+    margin-bottom: 72px;
+  }
+  @media (max-width: 819px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "head" "stage" "body";
+      row-gap: 24px;
+    }
+    .hero-stage {
+      min-height: 280px;
+      margin-bottom: 0;
+    }
+  }
+
+  /* Cabeçalho de capítulo: texto à esquerda, espaço da nuvem à direita. */
+  .chapter-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 48px;
+  }
+  .chapter-slot {
+    flex: 0 1 360px;
+    height: 210px;
+    min-width: 0;
+  }
+  .demo-slot {
+    width: 100%;
+    max-width: 420px;
+    height: clamp(200px, 26vw, 340px);
+  }
+  @media (max-width: 819px) {
+    .chapter-slot {
+      flex: 1 1 100%;
+      height: 150px;
+    }
+    .demo-slot {
+      height: 190px;
+    }
+  }
+
+  /* Setores em volta do cérebro. */
+  .sector-chip {
+    opacity: 0.6;
+    transition:
+      opacity 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .sector-note {
+    min-height: 3.2em;
+  }
+
+  /* Capítulo 2: as três telas. */
+  .questions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  }
+  .rowbtn {
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+  .ai-bar {
+    height: 100%;
+    transform: scaleY(var(--v, 1));
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  /* Capítulo 4: cartão do pacote e montador. */
+  .module-row + .module-row {
+    border-top: 2px solid #0b1020;
+  }
+  .builder-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  }
+  .chip-ink {
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  /* Capítulo 5: grade de confiança. */
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .trust-cell {
+    grid-column: span 3;
+  }
+  .trust-rollout {
+    grid-column: span 7;
+  }
+  .trust-not {
+    grid-column: span 5;
+  }
+  .rollout-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (max-width: 1099px) {
+    .trust-cell {
+      grid-column: span 6;
+    }
+    .trust-rollout,
+    .trust-not {
+      grid-column: span 12;
+    }
+  }
+  @media (max-width: 639px) {
+    .trust-cell {
+      grid-column: span 12;
+    }
+    .rollout-steps {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* Estados da home v2 (fora das camadas, para vencer os utilitários). */
+.sector-ring:hover .sector-chip {
+  opacity: 0.85;
+}
+.sector-chip:hover,
+.sector-chip[aria-pressed="true"] {
+  opacity: 1;
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.sector-chip:focus-visible,
+.rowbtn:focus-visible,
+.menu-link:focus-visible {
+  opacity: 1;
+  outline: 3px solid #244ad9;
+  outline-offset: 2px;
+}
+.rowbtn:hover {
+  background-color: var(--bg2);
+}
+.rowbtn[aria-pressed="true"] {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+.rowbtn[aria-pressed="true"] .dot {
+  outline: 2px solid var(--bg);
+}
+.chip-ink:hover {
+  background-color: #f5f7fb;
+}
+.chip-ink[aria-pressed="true"] {
+  background-color: #0b1020;
+  color: #ffffff;
+}
+.chip-ink[aria-pressed="true"] .box {
+  background-color: #00d4c8;
+  border-color: #00d4c8;
+}
+.chip-ink:focus-visible {
+  outline: 3px solid #244ad9;
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------
    Entradas
 ------------------------------------------------------------------- */
 @keyframes word-up {
@@ -916,63 +855,9 @@ summary:focus-visible {
     transform: none;
   }
 }
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
 @keyframes wait-pulse {
   50% {
     transform: scale(1.6);
-  }
-}
-@keyframes line-in {
-  from {
-    stroke-dashoffset: 100;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes ring-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  100% {
-    transform: scale(1.9);
-    opacity: 0;
-  }
-}
-@keyframes orbit {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes node-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.6);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, -50%);
-  }
-}
-@keyframes intro-draw {
-  from {
-    clip-path: inset(100% 0 0 0);
-    transform: scale(0.85);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-    transform: none;
-  }
-}
-@keyframes intro-out {
-  to {
-    opacity: 0;
-    visibility: hidden;
   }
 }
 @keyframes blink {
@@ -1023,26 +908,13 @@ summary:focus-visible {
   html {
     scroll-behavior: auto;
   }
-  html[data-intro] .site-intro {
-    display: none;
-  }
   .word > span,
   .pop,
   .blink,
-  .marquee-track,
-  .mk.wait,
-  .nline,
-  .norbit,
-  .nring,
-  .nnode {
+  .mk.wait {
     animation: none !important;
   }
-  .roll-strip,
-  .screen-tilt,
-  .grow,
-  .cmp-row .old,
-  .cmp-row .new,
-  .sw .knob {
+  .roll-strip {
     transition: none !important;
   }
   [data-reveal] {

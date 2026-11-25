@@ -1,8 +1,9 @@
 # Site da Hubdyn
 
 Site institucional da Hubdyn. Next.js 16 (App Router), TypeScript, Tailwind 4,
-GSAP (rolagem) e Three.js (cérebro em WebGL, carregado sob demanda).
-O briefing completo está em `CLAUDE.md`; o protótipo aprovado, em `referencia/`.
+GSAP (títulos) e Three.js (nuvem de pontos em WebGL, carregada sob demanda).
+O briefing completo está em `CLAUDE.md`; o roteiro aprovado da home, em
+`referencia/ROTEIRO_home_v2.md`.
 
 ## Rodar no computador
 
@@ -39,7 +40,6 @@ Depois de publicar, aponte o domínio e confira `/robots.txt` e `/sitemap.xml`.
 
 ## Pendências do conteúdo (placeholders visíveis no site)
 
-- `[PRAZO]` na seção de implantação.
+- `[PRAZO]` na implantação e na pergunta "Quanto tempo leva para começar?".
 - `[LINK DA POLÍTICA DE PRIVACIDADE]` no formulário e no banner; links de Privacidade, Termos e "Entrar" em `lib/site-links.ts`.
-- Seção de telas: título, rótulo e as capturas (3 a 5, com dados fictícios). Coloque as imagens em `public/telas/` e preencha `src` em `components/screens/ScreensSection.tsx`.
 - Favicon e ícones da pasta `05-Produto` da identidade (ainda não estão em `public/brand/`).

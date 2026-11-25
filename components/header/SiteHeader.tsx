@@ -1,12 +1,12 @@
 import { ThemeToggle } from "@/components/header/ThemeToggle";
-import { ExploreMenu } from "@/components/nav/ExploreMenu";
+import { MobileMenu } from "@/components/nav/MobileMenu";
 import { SITE_LINKS } from "@/lib/site-links";
 
 const NAV_LINKS = [
-  { href: "#modulos", label: "Módulos" },
-  { href: "#diferenca", label: "Por que Hubdyn" },
-  { href: "#seguranca", label: "Segurança" },
-  { href: "#implantacao", label: "Implantação" },
+  { href: "#perguntas-do-dia", label: "Como funciona" },
+  { href: "#dia", label: "Um dia" },
+  { href: "#modulos", label: "Pacotes" },
+  { href: "#confianca", label: "Controle" },
 ];
 
 
@@ -31,7 +31,7 @@ export const SiteHeader = () => (
 
       <div className="flex items-center gap-5 max-nav:gap-2.5">
         <ThemeToggle />
-        <ExploreMenu />
+        <MobileMenu />
         <a className="ulink text-nav font-semibold max-nav:hidden" href={SITE_LINKS.login}>
           Entrar
         </a>

@@ -1,6 +1,7 @@
 "use client";
 
-import { profileSummary, useCompanyProfile } from "@/components/company/CompanyProfile";
+import { CloudSlot } from "@/components/cloud/CloudSlot";
+import { decisionsSummary, profileSummary, useCompanyProfile } from "@/components/company/CompanyProfile";
 import { useDemoForm } from "@/components/demo/useDemoForm";
 import { Reveal } from "@/components/motion/Reveal";
 import { PRIVACY_PLACEHOLDER, PRIVACY_READY, SITE_LINKS } from "@/lib/site-links";
@@ -8,10 +9,11 @@ import { PRIVACY_PLACEHOLDER, PRIVACY_READY, SITE_LINKS } from "@/lib/site-links
 const FIELDS = [
   { name: "nome", label: "Nome", type: "text", autoComplete: "name" },
   { name: "empresa", label: "Empresa", type: "text", autoComplete: "organization" },
+  { name: "email", label: "E-mail", type: "email", autoComplete: "email" },
   { name: "whatsapp", label: "WhatsApp", type: "tel", autoComplete: "tel" },
 ] as const;
 
-const INVALID_HINT = { nome: "Informe o seu nome.", empresa: "Informe a empresa.", whatsapp: "Informe um WhatsApp com DDD.", perfil: "" };
+const INVALID_HINT = { nome: "Informe o seu nome.", empresa: "Informe a empresa.", email: "Informe um e-mail válido.", whatsapp: "Informe um WhatsApp com DDD.", perfil: "" };
 
 const Sent = () => (
   <div className="pop flex flex-col gap-4 py-12" role="status">
@@ -21,31 +23,35 @@ const Sent = () => (
   </div>
 );
 
-/** (07) Demonstração: o perfil montado no topo segue junto no campo `perfil`. */
+/** Capítulo 6, "Demonstração": o perfil montado e as decisões aprovadas seguem no campo `perfil`. */
 export const DemoSection = () => {
-  const { profile } = useCompanyProfile();
-  const perfil = profile.configured ? profileSummary(profile) : null;
+  const { profile, decisions } = useCompanyProfile();
+  const company = profile.configured ? profileSummary(profile) : null;
+  const visit = decisions > 0 ? decisionsSummary(decisions) : null;
+  const perfil = [company, visit].filter(Boolean).join(" · ") || null;
   const { status, invalid, submit } = useDemoForm(perfil);
 
   return (
-    <section id="demo" data-cut="120" className="grain relative -mt-30 bg-hd-blue px-7 pt-60 pb-30 text-hd-white">
+    <section id="demo" className="bg-hd-blue px-7 py-30 text-hd-white max-nav:px-4 max-nav:py-20">
       <div className="demo-grid mx-auto max-w-page items-center gap-16">
         <Reveal className="flex flex-col gap-6">
           <h2 data-split className="m-0 text-demo font-extrabold tracking-demo text-balance">Veja rodando com a sua realidade.</h2>
           <p className="m-0 max-w-demo text-demo-lead">
             Em 30 minutos mostramos o sistema funcionando em um cenário parecido com o seu, do pedido à entrega.
           </p>
+          <CloudSlot shape="symbol" className="demo-slot" />
         </Reveal>
 
-        <Reveal delay={0.1} className="border-2 border-hd-ink bg-hd-white p-9 text-hd-ink shadow-ink-12">
+        <Reveal delay={0.1} className="border-2 border-hd-ink bg-hd-white p-9 text-hd-ink shadow-ink-12 max-nav:p-5">
           {status === "sent" ? (
             <Sent />
           ) : (
             <form onSubmit={submit} noValidate className="flex flex-col gap-4.5">
               {perfil && (
                 <div className="flex flex-col gap-1 border-2 border-hd-ink bg-hd-soft px-3.5 py-3">
-                  <span className="label text-xs text-hd-purple">Sua empresa, como você montou</span>
-                  <span className="text-nav font-bold">{perfil}</span>
+                  <span className="label text-xs text-hd-purple">Resumo da sua visita</span>
+                  {company && <span className="text-nav font-bold">{company}</span>}
+                  {visit && <span className="text-meta font-semibold">Você tem {visit}.</span>}
                 </div>
               )}
               {FIELDS.map((f) => (

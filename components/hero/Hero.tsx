@@ -1,67 +1,42 @@
-"use client";
-
-import { useMemo } from "react";
-import { BrainStage } from "@/components/hero/BrainStage";
-import { BuilderPanel } from "@/components/hero/BuilderPanel";
-import { CORE_TEXT, SECTORS } from "@/components/hero/data";
+import { CloudSlot } from "@/components/cloud/CloudSlot";
 import { HeroTitle } from "@/components/hero/HeroTitle";
-import { IntroPanel } from "@/components/hero/IntroPanel";
-import { useHero } from "@/components/hero/useHero";
-import { ZoomPanel } from "@/components/hero/ZoomPanel";
+import { SectorRing } from "@/components/hero/SectorRing";
 
 /**
- * Primeira tela: título e painel à esquerda, cérebro à direita.
- * No celular as colunas empilham: título, painel, cérebro.
+ * Capítulo 1, "A empresa viva": título, uma frase e um botão à esquerda; o
+ * cérebro (a nuvem) à direita, sem moldura. No celular o cérebro vem logo
+ * depois do título.
  */
-export const Hero = () => {
-  const { state, profile, actions, engineRef, pending, sectorsOn, peopleInSector } = useHero();
-  const { view, sec } = state;
-  const { has } = profile;
-  const brainState = useMemo(() => ({ view, sec, has }), [view, sec, has]);
-  const inCore = view === "core";
-
-  return (
-    <section id="topo" className="box-border px-7 pt-11 pb-18">
-      <div data-hero-inner className="mx-auto flex max-w-hero origin-top-left flex-wrap items-start gap-x-14 gap-y-10 will-change-transform">
-        <div className="hero-copy flex min-w-0 flex-col gap-7 pt-3">
-          <div className="label flex items-center gap-3 text-sm text-ink">
-            <span className="blink inline-block size-3 bg-hd-purple" aria-hidden="true" />
-            <span>Plataforma de gestão · além do ERP · para todo tipo de empresa</span>
-          </div>
-          <HeroTitle />
-
-          {view === "over" && !state.build && (
-            <IntroPanel role={state.role} onPickRole={actions.pickRole} onOpenBuild={actions.openBuild} />
-          )}
-          {view === "over" && state.build && (
-            <BuilderPanel
-              seg={profile.seg}
-              size={profile.size}
-              has={has}
-              onClose={actions.closeBuild}
-              onPickSeg={actions.pickSeg}
-              onPickSize={actions.pickSize}
-              onToggleSec={actions.toggleSec}
-              onEnterCore={actions.enterCore}
-              onEnterSec={actions.enterSec}
-            />
-          )}
-          {view !== "over" && (
-            <ZoomPanel
-              name={inCore ? "Núcleo" : SECTORS[sec].name}
-              text={inCore ? CORE_TEXT : SECTORS[sec].text}
-              people={inCore ? `${sectorsOn} setores · pessoas · app` : `Pessoas ligadas: ${peopleInSector}`}
-              autoN={state.autoN}
-              pending={pending}
-              feed={state.feed}
-              onBack={actions.back}
-              onApprove={actions.approve}
-            />
-          )}
+export const Hero = () => (
+  <section id="topo" className="box-border px-7 pt-11 pb-24 max-nav:px-4 max-nav:pb-16">
+    <div className="hero-grid mx-auto max-w-hero">
+      <div className="hero-head flex min-w-0 flex-col gap-7 pt-3">
+        <div className="label flex items-center gap-3 text-sm text-ink">
+          <span className="blink inline-block size-3 flex-none bg-hd-purple" aria-hidden="true" />
+          <span>Plataforma de gestão · além do ERP · para todo tipo de empresa</span>
         </div>
-
-        <BrainStage engineRef={engineRef} brainState={brainState} onSector={actions.enterSec} onCore={actions.enterCore} />
+        <HeroTitle />
       </div>
-    </section>
-  );
-};
+
+      <div className="hero-stage relative min-w-0">
+        <CloudSlot shape="brain" className="absolute inset-0" />
+        <SectorRing />
+      </div>
+
+      <div className="hero-body flex min-w-0 flex-col gap-7">
+        <p className="m-0 max-w-copy text-hero-lede font-extrabold tracking-card text-balance">O seu ERP registra. A Hubdyn mostra o que fazer.</p>
+        <p className="m-0 max-w-copy text-lede font-medium text-pretty text-mut">
+          Venda, pedidos, estoque, equipe de campo e pós-venda no mesmo lugar, com os dados que o seu ERP já tem.
+        </p>
+        <div className="flex flex-wrap items-center gap-4.5">
+          <a className="hard bg-hd-purple px-6.5 py-4.5 text-cta font-bold text-hd-white shadow-hard-6" href="#demo">
+            Agendar demonstração <span className="arr" aria-hidden="true">→</span>
+          </a>
+          <a className="hard border-2 border-ink bg-bg px-6 py-4 text-cta font-bold text-ink shadow-hard-6" href="#perguntas-do-dia">
+            Ver funcionando <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+);

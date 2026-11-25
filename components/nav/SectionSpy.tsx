@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { NAV_SECTIONS, SPY_LABELS } from "@/components/nav/sections";
+import { NAV_SECTIONS } from "@/components/nav/sections";
 
 /** Faixa do meio da tela que decide qual seção está "atual". */
 const SPY_MARGIN = "-45% 0px -45% 0px";
@@ -25,8 +25,8 @@ export const SectionSpy = () => {
 
   return (
     <nav aria-label="Seções da página" className="spy fixed top-1/2 right-4.5 z-25 flex -translate-y-1/2 flex-col gap-3 max-nav:hidden">
-      {NAV_SECTIONS.map(({ id }) => (
-        <a key={id} className="spydot" href={`#${id}`} aria-label={SPY_LABELS[id]} aria-current={current === id ? "true" : undefined} />
+      {NAV_SECTIONS.map(({ id, name }) => (
+        <a key={id} className="spydot" href={`#${id}`} aria-label={name} aria-current={current === id ? "true" : undefined} />
       ))}
     </nav>
   );
