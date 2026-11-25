@@ -1,4 +1,5 @@
 import type { FeedItem } from "@/components/hero/useHero";
+import { RollingNumber } from "@/components/motion/RollingNumber";
 
 type Props = {
   name: string;
@@ -45,11 +46,11 @@ export const ZoomPanel = ({ name, text, people, autoN, pending, feed, onBack, on
 
     <div className="grid grid-cols-2 gap-0.5 border-2 border-ink bg-ink">
       <div className="flex flex-col gap-0.5 bg-bg px-4 py-3.5">
-        <span className="tabular font-mono text-count font-medium text-acc2">{autoN}</span>
+        <RollingNumber value={autoN} className="font-mono text-count font-medium text-acc2" />
         <span className="text-sm text-mut">feitos pelo sistema</span>
       </div>
       <div className="flex flex-col gap-0.5 bg-bg px-4 py-3.5">
-        <span className="tabular font-mono text-count font-medium text-ink">{pending}</span>
+        <RollingNumber value={pending} className="font-mono text-count font-medium text-ink" />
         <span className="text-sm text-mut">esperando você</span>
       </div>
     </div>

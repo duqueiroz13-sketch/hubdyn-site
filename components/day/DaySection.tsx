@@ -7,6 +7,7 @@ import { DayFeed } from "@/components/day/DayFeed";
 import { DayTimeline } from "@/components/day/DayTimeline";
 import { useDay } from "@/components/day/useDay";
 import { Reveal } from "@/components/motion/Reveal";
+import { RollingNumber } from "@/components/motion/RollingNumber";
 
 const EMPTY_UNTIL = 8.15;
 
@@ -31,7 +32,7 @@ const PlayIcon = ({ playing }: { playing: boolean }) => (
 
 const Stat = ({ value, label }: { value: number; label: string }) => (
   <div className="flex flex-col gap-1 bg-bg px-5.5 py-4.5">
-    <span className="tabular font-mono text-stat font-medium">{value}</span>
+    <RollingNumber value={value} className="font-mono text-stat font-medium" />
     <span className="text-meta text-mut">{label}</span>
   </div>
 );
@@ -50,7 +51,7 @@ export const DaySection = () => {
         <Reveal className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
           <div className="flex max-w-title flex-col gap-4.5">
             <span className="label text-sm">(02) Um dia na sua empresa</span>
-            <h2 className="m-0 text-section font-extrabold tracking-title text-balance">O dia inteiro em um minuto.</h2>
+            <h2 data-split className="m-0 text-section font-extrabold tracking-title text-balance">O dia inteiro em um minuto.</h2>
             <p className="m-0 max-w-lead text-lead text-mut">
               Aperte o play ou arraste o relógio. A rotina anda sozinha, com a ajuda da IA. Quando algo precisa de você, ela para e espera.
             </p>
@@ -62,7 +63,7 @@ export const DaySection = () => {
 
         <Reveal delay={0.1} className="min-w-0 border-2 border-ink bg-bg shadow-hard-12">
           <div className="flex flex-wrap items-center gap-x-8 gap-y-5 border-b-2 border-ink px-7 py-6">
-            <span className="day-clock tabular font-mono text-clock font-medium tracking-clock">{clock}</span>
+            <RollingNumber value={clock} className="day-clock font-mono text-clock font-medium tracking-clock" />
             <button
               type="button"
               onClick={toggle}
@@ -91,7 +92,7 @@ export const DaySection = () => {
             <Stat value={counters.approved} label="pedidos aprovados" />
             <Stat value={counters.delivered} label="entregas feitas" />
             <div className={`wait-cell flex flex-col gap-1 px-5.5 py-4.5 ${pendingCount ? "on" : ""}`}>
-              <span className="tabular font-mono text-stat font-medium">{pendingCount}</span>
+              <RollingNumber value={pendingCount} className="font-mono text-stat font-medium" />
               <span className="wait-label text-meta">esperando você</span>
             </div>
           </div>

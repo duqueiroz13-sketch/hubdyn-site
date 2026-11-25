@@ -22,7 +22,7 @@ export const Hero = () => {
 
   return (
     <section id="topo" className="box-border px-7 pt-11 pb-18">
-      <div className="mx-auto flex max-w-hero flex-wrap items-start gap-x-14 gap-y-10">
+      <div data-hero-inner className="mx-auto flex max-w-hero origin-top-left flex-wrap items-start gap-x-14 gap-y-10 will-change-transform">
         <div className="hero-copy flex min-w-0 flex-col gap-7 pt-3">
           <div className="label flex items-center gap-3 text-sm text-ink">
             <span className="blink inline-block size-3 bg-hd-purple" aria-hidden="true" />

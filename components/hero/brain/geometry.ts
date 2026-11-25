@@ -58,6 +58,62 @@ const flatRing = (rad: number, n: number): Vec3[] =>
     return [Math.cos(an) * rad, BASE_Y, Math.sin(an) * rad] as Vec3;
   });
 
+/** Deformação do córtex: a mesma usada na nuvem 2D e na nuvem densa (WebGL). */
+const cortexPoint = (x: number, y: number, z: number): Vec3 => {
+  const g = 1 + 0.055 * Math.sin(11 * x + 3 * y) * Math.sin(9 * y + 4 * z) + 0.03 * Math.sin(17 * z + 5 * x);
+  let Y = y * 0.8 * g;
+  if (Y < -0.4) Y = -0.4 + (Y + 0.4) * 0.3;
+  return [x * 0.95 * g * (1 - 0.1 * z) + (x > 0 ? 0.06 : -0.06), Y, z * 1.25 * g];
+};
+
+/**
+ * Nuvem densa para o cérebro em WebGL (frente 6): ~30 mil pontos com a mesma
+ * forma da nuvem 2D, em arrays prontos para a GPU.
+ */
+export const buildDenseCloud = (surface = 26000, cerebellum = 3600, inner = 2400) => {
+  const rnd = makeRandom(29);
+  const total = surface + cerebellum + inner;
+  const base = new Float32Array(total * 3);
+  const scatter = new Float32Array(total * 3);
+  const color = new Float32Array(total * 3);
+  const seed = new Float32Array(total);
+  let n = 0;
+  const push = ([x, y, z]: Vec3) => {
+    const m = 2.2 + rnd() * 2;
+    base.set([x, y, z], n * 3);
+    scatter.set([x * m + rnd() - 0.5, y * m + rnd() - 0.5, z * m + rnd() - 0.5], n * 3);
+    const rgb = gradient(clamp01((x * 0.55 + y * 0.5 + z * 0.25 + 1.2) / 2.4)).split(",").map((v) => Number(v) / 255);
+    color.set(rgb, n * 3);
+    seed[n] = rnd();
+    n++;
+  };
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  // Córtex com espessura leve (pontos um pouco para dentro da superfície).
+  for (let i = 0; i < surface; i++) {
+    const y = 1 - (2 * (i + 0.5)) / surface;
+    const r = Math.sqrt(1 - y * y);
+    const x = Math.cos(i * golden) * r;
+    if (Math.abs(x) < 0.05) continue;
+    const depth = 1 - rnd() * 0.06;
+    push(cortexPoint(x * depth, y * depth, Math.sin(i * golden) * r * depth));
+  }
+  for (let i = 0; i < cerebellum; i++) {
+    const y = 1 - (2 * (i + 0.5)) / cerebellum;
+    const r = Math.sqrt(1 - y * y);
+    push([Math.cos(i * golden) * r * 0.5, -0.54 + y * 0.2, -0.8 + Math.sin(i * golden) * r * 0.34]);
+  }
+  let k = 0;
+  while (k < inner) {
+    const a = rnd() * 2 - 1;
+    const b = rnd() * 2 - 1;
+    const c = rnd() * 2 - 1;
+    if (a * a + b * b + c * c > 1) continue;
+    push([a * 0.72, b * 0.5, c * 0.95]);
+    k++;
+  }
+  return { count: n, base: base.subarray(0, n * 3), scatter: scatter.subarray(0, n * 3), color: color.subarray(0, n * 3), seed: seed.subarray(0, n) };
+};
+
 const buildPoints = (rnd: () => number) => {
   const pts: Point[] = [];
   const add = (x: number, y: number, z: number, k: 0 | 1) => {
@@ -79,10 +135,7 @@ const buildPoints = (rnd: () => number) => {
     const x = Math.cos(th) * r;
     const z = Math.sin(th) * r;
     if (Math.abs(x) < 0.05) continue;
-    const g = 1 + 0.055 * Math.sin(11 * x + 3 * y) * Math.sin(9 * y + 4 * z) + 0.03 * Math.sin(17 * z + 5 * x);
-    let Y = y * 0.8 * g;
-    if (Y < -0.4) Y = -0.4 + (Y + 0.4) * 0.3;
-    add(x * 0.95 * g * (1 - 0.1 * z) + (x > 0 ? 0.06 : -0.06), Y, z * 1.25 * g, 0);
+    add(...cortexPoint(x, y, z), 0);
   }
   // Cerebelo
   for (let i = 0; i < 110; i++) {

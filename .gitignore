@@ -42,3 +42,4 @@ next-env.d.ts
 
 # kit original
 hubdyn-site-kit.zip
+!.env.example

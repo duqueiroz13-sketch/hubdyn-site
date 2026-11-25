@@ -1,5 +1,6 @@
 import { PEOPLE, SECTORS, type Vec3 } from "@/components/hero/data";
 import { ARC_STEPS, BASE_Y, buildGeometry, ringPoint, SURFACE_POINTS, type BrainGeometry } from "@/components/hero/brain/geometry";
+import type { BrainGL } from "@/components/hero/brain/gl";
 import { BRAIN_AIM_HOLD_MS, BRAIN_BURST_MS, BRAIN_INTRO_MS } from "@/lib/motion";
 
 /**
@@ -18,6 +19,12 @@ type Spark = { a: number; b: number; t: number; h: number };
 const TAU = 6.2832;
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const HOLD_FOREVER = 1e12;
+/** Arrastar para girar: px de tela por radiano e atrito da inércia. */
+const DRAG_PX_PER_RAD = 260;
+const DRAG_FRICTION = 0.94;
+const DRAG_MIN_SPEED = 0.0004;
+/** Deslocamento a partir do qual o gesto vira arrasto (e não clique). */
+const DRAG_THRESHOLD = 5;
 
 let sharedGeometry: BrainGeometry | null = null;
 const geometry = () => (sharedGeometry ??= buildGeometry());
@@ -48,6 +55,9 @@ export class BrainEngine {
   private target: number | null = null;
   private holdUntil = 0;
   private burstAt = 0;
+  private gl: BrainGL | null = null;
+  private drag: { lastX: number; startX: number; moved: boolean } | null = null;
+  private yawVel = 0;
 
   constructor(
     private canvas: HTMLCanvasElement,
@@ -77,6 +87,41 @@ export class BrainEngine {
   destroy() {
     cancelAnimationFrame(this.raf);
     this.io?.disconnect();
+    this.gl?.dispose();
+  }
+
+  /** Nuvem densa em WebGL por baixo; o 2D passa a desenhar só o resto. */
+  attachGL(gl: BrainGL) {
+    this.gl = gl;
+  }
+
+  dragStart(clientX: number) {
+    this.drag = { lastX: clientX, startX: clientX, moved: false };
+    this.yawVel = 0;
+  }
+
+  /** Devolve true se o gesto já virou arrasto. */
+  dragMove(clientX: number) {
+    const d = this.drag;
+    if (!d) return false;
+    if (!d.moved && Math.abs(clientX - d.startX) > DRAG_THRESHOLD) {
+      d.moved = true;
+      this.target = null;
+    }
+    if (d.moved) {
+      const delta = (clientX - d.lastX) / DRAG_PX_PER_RAD;
+      this.yaw += delta;
+      this.yawVel = delta;
+    }
+    d.lastX = clientX;
+    return d.moved;
+  }
+
+  /** Solta o arrasto; devolve true se houve arrasto (para ignorar o clique). */
+  dragEnd() {
+    const moved = !!this.drag?.moved;
+    this.drag = null;
+    return moved;
   }
 
   /** Gira o cérebro até o setor. `hold` mantém lá até nova ordem. */
@@ -159,7 +204,12 @@ export class BrainEngine {
 
     this.mx += (this.tx - this.mx) * 0.07;
     this.my += (this.ty - this.my) * 0.07;
-    if (this.target != null && now < this.holdUntil) {
+    if (this.drag?.moved) {
+      // Enquanto arrasta, quem gira é a pessoa.
+    } else if (Math.abs(this.yawVel) > DRAG_MIN_SPEED) {
+      this.yaw += this.yawVel;
+      this.yawVel *= DRAG_FRICTION;
+    } else if (this.target != null && now < this.holdUntil) {
       const dv = this.target - this.yaw;
       this.yaw += Math.atan2(Math.sin(dv), Math.cos(dv)) * 0.05;
     } else if (!reduced) this.yaw += 0.003;
@@ -230,6 +280,10 @@ export class BrainEngine {
     const scanOn = !reduced && ease >= 1;
     const tri = (tt * 0.00011) % 1;
     const scanY = -0.62 + 1.45 * (tri < 0.5 ? tri * 2 : 2 - tri * 2);
+
+    this.gl?.render({
+      W, H, dpr, yaw: ya, tilt: ti, R, cx, cy, zoom, fx: this.fx, fy: this.fy, zf, ease, time: now, px: this.px, py: this.py, scanY, scanOn,
+    });
 
     // Poeira de dados ao fundo
     for (const d of g.dust) {
@@ -313,7 +367,8 @@ export class BrainEngine {
         dot(fb[fi][0] + (fb[fi + 1][0] - fb[fi][0]) * fu, fb[fi][1] + (fb[fi + 1][1] - fb[fi][1]) * fu, 1.5);
       });
     }
-    for (let q = 0; q < P.length; q++) {
+    // Com WebGL, os pontos vêm da nuvem densa na GPU.
+    for (let q = 0; q < (this.gl ? 0 : P.length); q++) {
       const dep = clamp01((P[q][2] + 1.35) / 2.7);
       const o = g.points[q];
       const tw = reduced ? 1 : 0.72 + 0.28 * Math.sin(now * 0.0022 + o.d * 40);

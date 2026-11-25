@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Site da Hubdyn
 
-## Getting Started
+Site institucional da Hubdyn. Next.js 16 (App Router), TypeScript, Tailwind 4,
+GSAP (rolagem) e Three.js (cérebro em WebGL, carregado sob demanda).
+O briefing completo está em `CLAUDE.md`; o protótipo aprovado, em `referencia/`.
 
-First, run the development server:
+## Rodar no computador
 
-```bash
+```powershell
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra http://localhost:3000. Para conferir o build de produção:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```powershell
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Variáveis de ambiente
 
-## Learn More
+Veja `.env.example`. As três dependem de decisão do dono:
 
-To learn more about Next.js, take a look at the following resources:
+| Variável | Para quê | Sem ela |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | domínio público (canonical, sitemap, dados estruturados) | aponta para `http://localhost:3000` |
+| `DEMO_WEBHOOK_URL` | destino do formulário de demonstração | em produção o formulário mostra erro, nunca "Recebido" |
+| `NEXT_PUBLIC_MEASUREMENT_SCRIPT` | medição de visitas (opcional) | não mede nada e o banner de consentimento não aparece |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Publicar
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Funciona em Vercel ou Railway (a escolha está pendente).
 
-## Deploy on Vercel
+- **Vercel:** importe o repositório, cadastre as variáveis acima e publique. Não precisa de configuração extra.
+- **Railway:** crie um serviço a partir do repositório, cadastre as variáveis, use `npm run build` como build e `npm start` como início. A porta vem da variável `PORT`, que o Next já respeita.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Depois de publicar, aponte o domínio e confira `/robots.txt` e `/sitemap.xml`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Pendências do conteúdo (placeholders visíveis no site)
+
+- `[PRAZO]` na seção de implantação.
+- `[LINK DA POLÍTICA DE PRIVACIDADE]` no formulário e no banner; links de Privacidade, Termos e "Entrar" em `lib/site-links.ts`.
+- Seção de telas: título, rótulo e as capturas (3 a 5, com dados fictícios). Coloque as imagens em `public/telas/` e preencha `src` em `components/screens/ScreensSection.tsx`.
+- Favicon e ícones da pasta `05-Produto` da identidade (ainda não estão em `public/brand/`).

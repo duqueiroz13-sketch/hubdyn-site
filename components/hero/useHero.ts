@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
 import { useCompanyProfile } from "@/components/company/CompanyProfile";
 import type { BrainEngine } from "@/components/hero/brain/engine";
 import { PEOPLE, ROLES, SECTORS, sectorEvents } from "@/components/hero/data";
+import { useOpenModule } from "@/components/modules/OpenModule";
 import { FEED_INTERVAL_MS, SECTOR_ROTATE_MS, useReducedMotion } from "@/lib/motion";
 
 export type HeroView = "over" | "core" | "sec";
@@ -94,6 +95,7 @@ const reducer = (s: State, a: Action): State => {
  */
 export const useHero = () => {
   const { profile, pickSeg, pickSize, toggleSector } = useCompanyProfile();
+  const { setMod } = useOpenModule();
   const [state, dispatch] = useReducer(reducer, initialState);
   const engineRef = useRef<BrainEngine | null>(null);
   const liveRef = useRef({ state, profile });
@@ -143,8 +145,10 @@ export const useHero = () => {
     const wanted = ROLES[i].sec;
     const sec = s.view === "over" ? (p.has[wanted] ? wanted : s.sec) : s.sec;
     if (s.view === "over") engineRef.current?.aim(sec);
+    // "Ver como" também abre o pacote do papel em "Os sete pacotes".
+    setMod(ROLES[i].mod);
     dispatch({ type: "role", role: i, sec });
-  }, []);
+  }, [setMod]);
 
   const enterSec = useCallback((i: number) => {
     engineRef.current?.aim(i, true);

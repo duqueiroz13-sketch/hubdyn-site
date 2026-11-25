@@ -1,4 +1,6 @@
 import { ThemeToggle } from "@/components/header/ThemeToggle";
+import { ExploreMenu } from "@/components/nav/ExploreMenu";
+import { SITE_LINKS } from "@/lib/site-links";
 
 const NAV_LINKS = [
   { href: "#modulos", label: "Módulos" },
@@ -7,8 +9,6 @@ const NAV_LINKS = [
   { href: "#implantacao", label: "Implantação" },
 ];
 
-// [CONFIRMAR] destino real do botão "Entrar". O protótipo aponta para o topo.
-const LOGIN_HREF = "#topo";
 
 export const SiteHeader = () => (
   <header className="sticky top-0 z-20 border-b-2 border-ink bg-bg">
@@ -31,18 +31,8 @@ export const SiteHeader = () => (
 
       <div className="flex items-center gap-5 max-nav:gap-2.5">
         <ThemeToggle />
-        {/* A camada "Explorar" (e o menu do celular) entra na etapa 6. */}
-        <button
-          type="button"
-          aria-label="Explorar o site"
-          className="xbtn inline-flex min-h-11.5 cursor-pointer items-center gap-2.5 border-2 border-ink bg-bg px-3.5 text-base font-bold text-ink"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/hubdyn-fluxo-cor.svg" alt="" width={20} height={21} className="block h-auto w-5" />
-          <span className="max-nav:hidden">Explorar</span>
-          <span className="nav:hidden">Menu</span>
-        </button>
-        <a className="ulink text-nav font-semibold max-nav:hidden" href={LOGIN_HREF}>
+        <ExploreMenu />
+        <a className="ulink text-nav font-semibold max-nav:hidden" href={SITE_LINKS.login}>
           Entrar
         </a>
         <a

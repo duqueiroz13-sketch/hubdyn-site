@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Urbanist } from "next/font/google";
+import Script from "next/script";
+import { ConsentBanner } from "@/components/consent/ConsentBanner";
+import { SiteIntro } from "@/components/finish/SiteIntro";
+import { INTRO_SESSION_KEY } from "@/lib/intro-key";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { THEME_STORAGE_KEY } from "@/lib/theme-key";
 import "./globals.css";
 
@@ -18,9 +23,21 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Hubdyn — plataforma de gestão que vai além do ERP",
-  description:
-    "A Hubdyn trabalha junto com o ERP da sua empresa: venda, pedidos, estoque, equipe de campo e pós-venda em um lugar só, com a Dyn IA propondo o próximo passo.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: "/",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
@@ -30,21 +47,19 @@ export const viewport: Viewport = {
   ],
 };
 
-// Aplica o tema antes da primeira pintura, para não piscar.
-const themeScript = `(function(){try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();`;
+// Antes da primeira pintura: aplica o tema (sem piscar) e decide se a
+// abertura aparece (primeira visita da sessão, sem movimento reduzido).
+const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t)}catch(e){d.setAttribute('data-theme','light')}try{if(!sessionStorage.getItem('${INTRO_SESSION_KEY}')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.setAttribute('data-intro','')}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="pt-BR"
-      data-theme="light"
-      suppressHydrationWarning
-      className={`${urbanist.variable} ${jetbrains.variable}`}
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
-      <body>{children}</body>
+    <html lang="pt-BR" data-theme="light" suppressHydrationWarning className={`${urbanist.variable} ${jetbrains.variable}`}>
+      <body>
+        <SiteIntro />
+        {children}
+        <ConsentBanner />
+        <Script id="tema" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </body>
     </html>
   );
 }
